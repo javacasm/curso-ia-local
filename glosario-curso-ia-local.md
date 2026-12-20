@@ -16,6 +16,7 @@ Este glosario crece con el curso. Cada vez que aparezca un término nuevo en un 
 | **Benchmark** | Prueba estándar para comparar modelos con las mismas preguntas y puntuación. Orienta, pero no sustituye probar con nuestras preguntas. | 4 |
 | **Carpeta / directorio** | Contenedor de archivos y de otras carpetas. | 0 |
 | **Comando** | Orden escrita que damos al ordenador en la terminal, por ejemplo para preguntar qué tarjeta gráfica tenemos. | 0 |
+| **Contenedor** | Paquete cerrado que ejecuta una aplicación con todo lo que necesita, aislada del resto del ordenador. Se arranca, se para y se borra como una unidad; sus datos viven en volúmenes. | 5 |
 | **Contexto / ventana de contexto** | Cantidad de texto que el modelo puede tener «en la cabeza» a la vez: la conversación y los documentos que le pasemos. Se mide en tokens. | 2, 4 |
 | **CPU / procesador** | El «cerebro general» del ordenador, que sigue las instrucciones de los programas. | 0, 2 |
 | **Cron** | Sistema clásico de Linux para ejecutar tareas automáticamente a horas o días programados. | 1 |
@@ -40,6 +41,7 @@ Este glosario crece con el curso. Cada vez que aparezca un término nuevo en un 
 | **Inferencia** | El momento en el que el modelo ya entrenado genera una respuesta. Entrenar es enseñarle; inferir es usarlo. | 1 |
 | **Ingerir** | Incorporar una fuente nueva a una base de conocimiento: leerla, resumirla y actualizar las páginas y enlaces que toca. | 1 |
 | **Instruct** | Versión de un modelo enseñada a seguir instrucciones y conversar. Es la que usamos; la versión base solo completa texto. | 4 |
+| **Interfaz de chat** | Ventana con la que conversamos con el modelo: historial, elección de modelo, perfiles y archivos adjuntos. No piensa; presenta. | 5 |
 | **Inventario** | Lista completa de lo que hay antes de actuar. En el proyecto de Raspberry Pi Press, la lista de todas las publicaciones gratuitas antes de descargarlas. | 1 |
 | **Instrucción del sistema** | Texto inicial que define cómo debe comportarse el asistente: su papel, tono y límites. | 5 |
 | **KV cache** | Memoria que el modelo usa para recordar la conversación mientras genera. Crece con la ventana de contexto y consume VRAM o RAM. | 2 |
@@ -64,6 +66,7 @@ Este glosario crece con el curso. Cada vez que aparezca un término nuevo en un 
 | **Parámetro** | Cada uno de los números internos que el modelo ajustó al entrenar. Su cantidad da una idea de su capacidad y de la memoria que ocupa. | 4 |
 | **Parámetros (B)** | Números internos que el modelo ajustó al entrenar. Se cuentan en miles de millones: un modelo 8B tiene unos 8.000 millones. | 2 |
 | **PDF** | Formato de documento que se ve igual en cualquier equipo. Las publicaciones de Raspberry Pi Press se descargan en este formato. | 1 |
+| **Perfil de modelo** | Combinación guardada de un modelo base, su instrucción del sistema y ajustes como la temperatura. Permite tener varios asistentes sobre el mismo modelo. | 5 |
 | **Perplejidad** | Medida de cuánto se sorprende un modelo ante un texto: cuanto menor, mejor lo predice. Se usa para comprobar si una cuantización ha dañado el modelo. | 4 |
 | **Plagio** | Presentar como propio el trabajo o las ideas de otra persona sin citarla. La similitud alta entre trabajos es un indicio, no una prueba automática. | 1 |
 | **PowerShell** | Terminal moderna de Windows, donde se ejecutan comandos como los de Linux. | 3 |
@@ -91,6 +94,7 @@ Este glosario crece con el curso. Cada vez que aparezca un término nuevo en un 
 | **Tool calling / llamada a funciones** | Mecanismo por el que el modelo pide ejecutar una herramienta concreta con unos datos concretos, en vez de limitarse a responder texto. | 7 |
 | **Transformer** | Arquitectura de red neuronal basada en atención, presentada por Vaswani y equipo en Google en 2017; es la base de casi todos los modelos de lenguaje actuales. | 0 |
 | **Ventana de contexto** | Cantidad de texto, en tokens, que el modelo puede tener presente a la vez. Ocupar más contexto consume más memoria. | 4 |
+| **Volumen (Docker)** | Carpeta especial donde un contenedor guarda sus datos para que sobrevivan aunque el contenedor se recree. Hay que respaldarla. | 5 |
 | **VRAM** | Memoria propia de la tarjeta gráfica. Decide qué tamaño de modelo cabe con comodidad en la GPU. | 0, 2 |
 | **VS Code** | Editor de código muy extendido. Lo conectaremos al modelo local para programar con ayuda de la IA. | 1, 9 |
 | **Wiki** | Conjunto de páginas enlazadas entre sí que se pueden editar y ampliar, como la Wikipedia. En este curso, una carpeta de notas en Markdown enlazadas. | 1 |

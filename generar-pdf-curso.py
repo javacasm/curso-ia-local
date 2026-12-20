@@ -129,7 +129,7 @@ INDICE = """
     <li><span class="num">2</span> Hardware necesario y cómo identificar el que tenemos <span class="pct">100 %</span></li>
     <li><span class="num">3</span> Instalación base desde cero <span class="pct">100 %</span></li>
     <li><span class="num">4</span> Elegir modelos <span class="pct">100 %</span></li>
-    <li class="pending"><span class="num">5</span> Interfaz de chat local <span class="pct">0 %</span></li>
+    <li><span class="num">5</span> Interfaz de chat local <span class="pct">100 %</span></li>
     <li class="pending"><span class="num">6</span> Trabajar con nuestros documentos (RAG) <span class="pct">0 %</span></li>
     <li class="pending"><span class="num">7</span> Herramientas y agentes <span class="pct">0 %</span></li>
     <li class="pending"><span class="num">8</span> Asistente personal <span class="pct">0 %</span></li>
@@ -142,8 +142,8 @@ INDICE = """
     <li class="pending"><span class="num">15</span> Proyecto final <span class="pct">0 %</span></li>
     <li><span class="num">A</span> Glosario <span class="pct">en crecimiento</span></li>
   </ul>
-  <p>El porcentaje indica la completación de redacción de cada capítulo: 5 de 16
-  capítulos redactados (31 % del libro). Los capítulos en gris aún están por redactar.</p>
+  <p>El porcentaje indica la completación de redacción de cada capítulo: 6 de 16
+  capítulos redactados (38 % del libro). Los capítulos en gris aún están por redactar.</p>
 </section>
 """
 

@@ -15,7 +15,7 @@ El **nivel inicial es muy, muy bajo**: no se da por sabido programar, usar la te
 2. **Hardware necesario y cómo identificar el que tenemos** — 100 % — CPU, RAM, GPU, VRAM, disco y memoria unificada en Linux, Windows y macOS.
 3. **Instalación base desde cero** — 100 % — controladores, Ollama u otra alternativa, primer modelo y comprobación de que usa la GPU.
 4. **Elegir modelos** — 100 % — tamaño, cuantización, ventana de contexto y modelos para chat, código, visión y embeddings.
-5. **Interfaz de chat local** — 0 % — Open WebUI u otra interfaz, instrucciones del sistema, perfiles y gestión de conversaciones.
+5. **Interfaz de chat local** — 100 % — Open WebUI u otra interfaz, instrucciones del sistema, perfiles y gestión de conversaciones.
 6. **Trabajar con nuestros documentos (RAG)** — 0 % — indexar PDF, apuntes y webs guardadas para preguntar sobre ellos sin subirlos a internet.
 7. **Herramientas y agentes** — 0 % — llamada a funciones, MCP, permisos, límites y seguridad cuando el modelo puede actuar.
 8. **Asistente personal** — 0 % — archivos, notas, tareas, calendario/correo en local cuando sea posible, voz a texto y texto a voz.
@@ -66,7 +66,7 @@ La plantilla se prepara desde el principio y se prueba con los capítulos ya red
 
 ## Estado
 
-Completación del libro: **5 de 16 capítulos redactados (31 %)**. Los capítulos 0 a 4 están al 100 % de redacción; quedan prácticas opcionales pendientes en el 4 (comparación justa con `comparar-modelos.py` y visión con `gemma3:4b`).
+Completación del libro: **6 de 16 capítulos redactados (38 %)**. Los capítulos 0 a 5 están al 100 % de redacción; quedan prácticas opcionales pendientes en el 4 (visión con `gemma3:4b` y Muse Glimmer 1.5) y en el 5 (instalar Open WebUI y crear los perfiles).
 
 - Capítulo 0: segunda versión redactada, para nivel inicial muy bajo.
 - Capítulo 1: octava versión redactada, con el revisor automático de trabajos de alumnos como tercer proyecto transversal (comparación entre trabajos, indicios de IA sin veredicto y primera valoración con rúbrica),, con el «second brain» al estilo Karpathy como segundo proyecto transversal (capas raw/wiki/esquema, ingerir-preguntar-revisar, versión local en Obsidian), con la ventaja de no depender de cuotas ni límites diarios de acceso —con el ejemplo de descargar el correo de Gmail a local— y el caso transversal de descarga automática de todas las publicaciones gratuitas de Raspberry Pi Press, incluido todo el archivo histórico gratuito.
