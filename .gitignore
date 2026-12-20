@@ -4,3 +4,4 @@ publicación/
 .venv-pdf/
 __pycache__/
 *.pdf
+.gitignore
