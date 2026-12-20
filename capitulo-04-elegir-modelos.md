@@ -187,6 +187,10 @@ Dos sorpresas y una lección:
 
 > Ojo: que una respuesta se corte a los 260 tokens no siempre es culpa del modelo: también el 8B se quedó a medias en el razonamiento y en la pregunta de español por responder con mucho formato. Acotar la longitud es útil para comparar, pero hay que distinguir «responde mal» de «responde largo».
 
+**Segunda pasada, 20 de diciembre de 2026.** Repetimos la comparación con el script corregido —API de chat, instrucción de responder directamente en español, `/no_think` y 512 tokens por respuesta—. El 8B completó las cuatro respuestas, incluido el razonamiento de las impresoras con su resultado correcto, 160 minutos. El 4B volvió a gastar los 512 tokens en borrador interno en inglés en las cuatro preguntas: 0 de 4 respuestas completas. La conclusión se refuerza: en esta versión, `qwen3:4b` no obedece la orden de no pensar y no sirve como modelo general con respuestas acotadas.
+
+Ojo con un detalle de esta segunda pasada: ambos modelos corrieron al 0 % en GPU, es decir, solo con CPU, y las velocidades cayeron a la mitad —10,8 tokens/s de escritura el 8B y 19,2 el 4B—. Antes de medir hay que comprobar con `ollama ps` que el modelo está en GPU; si no, la comparación mide el procesador, no la tarjeta.
+
 ### Práctica opcional de diario: Muse Glimmer 1.5 en reparto CPU/GPU
 
 Anotada el 19 de diciembre de 2026, el mismo día en que el modelo apareció mientras componíamos el curso. La prueba no busca sustituir al modelo principal, sino medir con honestidad qué pasa cuando un modelo de 30B se reparte entre los 8 GB de VRAM y la RAM del equipo:
