@@ -28,9 +28,9 @@ No descarga modelos: si falta alguno, dice el comando «ollama pull»
 exacto y se detiene. Solo usa la biblioteca estándar de Python.
 
 Uso:
-    python3 comparar-modelos_v2.py
-    python3 comparar-modelos_v2.py qwen3:8b qwen3:4b gemma3:4b
-    python3 comparar-modelos_v2.py --max-tokens 260
+    python3 comparar-modelos.py
+    python3 comparar-modelos.py qwen3:8b qwen3:4b gemma3:4b
+    python3 comparar-modelos.py --max-tokens 260
 """
 
 import argparse

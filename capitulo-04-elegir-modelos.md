@@ -224,9 +224,9 @@ Si la velocidad queda muy por debajo de los 10 tokens por segundo, la conclusió
 - En 8 GB de VRAM, la zona cómoda es 4B–8B en Q4_K_M.
 - Comparar bien es medir en nuestro equipo, con nuestras preguntas y en español.
 
-## Apéndice del capítulo 4. El script `comparar-modelos_v1.py`
+## Apéndice del capítulo 4. El script `comparar-modelos.py`
 
-Comparar modelos a mano —hacer las mismas preguntas, copiar velocidades, anotar impresiones— es lento y se presta a errores. Para eso acompaña a este capítulo un pequeño programa en Python, `comparar-modelos_v1.py`, que automatiza la práctica de la sección 4.9. No hay que saber programar para usarlo, y solo necesita Python y Ollama en marcha.
+Comparar modelos a mano —hacer las mismas preguntas, copiar velocidades, anotar impresiones— es lento y se presta a errores. Para eso acompaña a este capítulo un pequeño programa en Python, `comparar-modelos.py`, que automatiza la práctica de la sección 4.9. No hay que saber programar para usarlo, y solo necesita Python y Ollama en marcha.
 
 Qué hace, paso a paso:
 
@@ -241,13 +241,13 @@ Qué hace, paso a paso:
 Se ejecuta así:
 
 ```bash
-python3 comparar-modelos_v1.py
+python3 comparar-modelos.py
 ```
 
 Por defecto compara `qwen3:8b` y `qwen3:4b`; se le pueden pedir otros modelos escribiéndolos detrás:
 
 ```bash
-python3 comparar-modelos_v1.py qwen3:8b qwen3:4b gemma3:4b
+python3 comparar-modelos.py qwen3:8b qwen3:4b gemma3:4b
 ```
 
 Por dentro, el script no hace magia: habla con la API local de Ollama que vimos en el capítulo 3, la misma puerta que usarán la interfaz web y nuestros programas. Es, de hecho, nuestro primer programa que usa el modelo local como pieza: un anticipo del capítulo de desarrollo de aplicaciones.

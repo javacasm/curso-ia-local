@@ -11,21 +11,21 @@
 
 ## Contenido vigente
 
-- `indice-curso-ia-local_v25.md` — índice con porcentaje de completación por capítulo, estado, los tres proyectos transversales y la regla de diario de uso.
-- `capitulo-00-antes-de-empezar_v5.1.md` — incluye la sección «0.0 ¿De qué va este curso?».
-- `capitulo-01-usos-ia-local_v11.md` — incluye los tres proyectos: Raspberry Pi Press (con inventario previo de los números ya descargados), *second brain* al estilo Karpathy y revisor automático de trabajos de alumnos.
-- `capitulo-02-hardware-ia-local_v6.md`
-- `capitulo-03-instalacion-base_v9.md`
-- `capitulo-04-elegir-modelos_v9.md` — incluye la nota de diario de Muse Glimmer 1.5 (19 de diciembre de 2026).
-- `glosario-curso-ia-local_v11.md`
-- `portada-curso-ia-local_v1.webp` y `.jpg` — ilustración de portada.
-- `plantilla-pdf-curso_v3.css` — formato azul del PDF, con porcentaje en el índice.
-- `generar-pdf-curso_v14.1.py` — generador del PDF desde Markdown + CSS, ya apuntando al capítulo 0 v5.1; la próxima generación producirá `curso-ia-local_v15.pdf`.
-- `plantilla-latex-curso_v1.tex` — plantilla LaTeX equivalente.
-- `comparar-modelos_v2.py` — práctica del capítulo 4; repite la comparación en condiciones más justas.
-- `inventariar-raspberry-pi_v1.py` y `guia-inventario-raspberry-pi_v1.md` — inventario previo del proyecto Raspberry Pi Press.
-- `resultados-modelos-2026-12-17_v1.md` — informe real de la primera comparación.
-- `curso-ia-local_v14.pdf` — último PDF generado (60 páginas); todavía no incluye la sección 0.0 del capítulo 0 v5.1.
+- `indice-curso-ia-local.md` — índice con porcentaje de completación por capítulo, estado, los tres proyectos transversales y la regla de diario de uso.
+- `capitulo-00-antes-de-empezar.md` — incluye la sección «0.0 ¿De qué va este curso?».
+- `capitulo-01-usos-ia-local.md` — incluye los tres proyectos: Raspberry Pi Press (con inventario previo de los números ya descargados), *second brain* al estilo Karpathy y revisor automático de trabajos de alumnos.
+- `capitulo-02-hardware-ia-local.md`
+- `capitulo-03-instalacion-base.md`
+- `capitulo-04-elegir-modelos.md` — incluye la nota de diario de Muse Glimmer 1.5 (19 de diciembre de 2026).
+- `glosario-curso-ia-local.md`
+- `portada-curso-ia-local.webp` y `.jpg` — ilustración de portada.
+- `plantilla-pdf-curso.css` — formato azul del PDF, con porcentaje en el índice.
+- `generar-pdf-curso.py` — generador del PDF desde Markdown + CSS, ya apuntando al capítulo 0 v5.1; la próxima generación producirá `curso-ia-local.pdf`.
+- `plantilla-latex-curso.tex` — plantilla LaTeX equivalente.
+- `comparar-modelos.py` — práctica del capítulo 4; repite la comparación en condiciones más justas.
+- `inventariar-raspberry-pi.py` y `guia-inventario-raspberry-pi.md` — inventario previo del proyecto Raspberry Pi Press.
+- `resultados-modelos-2026-12-17.md` — informe real de la primera comparación.
+- `curso-ia-local.pdf` — último PDF generado (60 páginas); todavía no incluye la sección 0.0 del capítulo 0 v5.1.
 
 ## Cómo regenerar el PDF
 
@@ -34,7 +34,7 @@ El PDF no se genera con LaTeX: se genera desde los Markdown con Python, `markdow
 ```bash
 python3 -m venv .venv-pdf
 .venv-pdf/bin/pip install markdown weasyprint
-.venv-pdf/bin/python generar-pdf-curso_v14.1.py
+.venv-pdf/bin/python generar-pdf-curso.py
 ```
 
 El generador espera los ficheros con los nombres exactos de este paquete, en la misma carpeta. Si renombras un capítulo a una versión nueva, actualiza su nombre en la lista `CAPITULOS` del generador, el porcentaje del índice y sube la versión del generador y del PDF; la versión anterior del capítulo pasa a `Old`.

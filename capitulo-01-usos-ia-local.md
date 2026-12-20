@@ -150,7 +150,7 @@ Su valor está en combinar **modelo + datos adecuados + herramientas controladas
 
 ## 1.5. Arquitectura por capas
 
-![Esquema de la arquitectura por capas de un asistente/agente con IA local](esquema-arquitectura-capas_v1.png)
+![Esquema de la arquitectura por capas de un asistente/agente con IA local](esquema-arquitectura-capas.png)
 
 *Figura 1.1. Arquitectura por capas: la persona habla con la interfaz; el asistente/agente consulta documentos y usa herramientas con permisos, y el motor de inferencia ejecuta el modelo local sobre la CPU, la GPU y la memoria del equipo.*
 
