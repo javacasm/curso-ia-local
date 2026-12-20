@@ -1,5 +1,5 @@
 /* Plantilla PDF del curso «Asistente/agente con IA local» v2
-   Portada clara con ilustración (portada-curso-ia-local_v1.webp).
+   Portada clara con ilustración (images/portada-curso-ia-local.webp).
    Paleta azul elegante. Cajas con significado fijo:
    - comando: azul oscuro, texto claro
    - código: azul claro, texto oscuro
@@ -47,7 +47,7 @@ body {
 .cover {
   page: cover;
   height: 297mm;
-  background: #ecf2f8 url("portada-curso-ia-local_v1.webp") center bottom / 210mm auto no-repeat;
+  background: #ecf2f8 url("images/portada-curso-ia-local.webp") center bottom / 210mm auto no-repeat;
   color: #0b2c4a;
   padding: 20mm 20mm;
   page-break-after: always;
