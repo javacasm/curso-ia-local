@@ -2,11 +2,11 @@
 """Genera el PDF del curso «Asistente/agente con IA local» desde los Markdown.
 
 Uso (con el entorno que tenga markdown + weasyprint):
-    python generar-pdf-curso_v15.py
+    python generar-pdf-curso.py
 
-Lee los capítulos indicados en CAPITULOS (la versión más reciente de cada uno)
-y escribe curso-ia-local_v15.pdf junto a este script, usando
-plantilla-pdf-curso_v3.1.css.
+Descubre los capítulos capitulo-*.md de esta carpeta, en orden, más el
+glosario, y escribe curso-ia-local.pdf junto a este script, usando
+plantilla-pdf-curso.css. Los nombres no llevan versión: la lleva git.
 
 Convenciones de cajas según el lenguaje del bloque de código en Markdown:
     ```bash / ```sh / ```powershell  -> caja azul oscuro «Comando»
@@ -24,18 +24,12 @@ import markdown
 from weasyprint import HTML
 
 BASE = Path(__file__).resolve().parent
-CSS = BASE / "plantilla-pdf-curso_v3.1.css"
-SALIDA = BASE / "curso-ia-local_v15.pdf"
+CSS = BASE / "plantilla-pdf-curso.css"
+SALIDA = BASE / "curso-ia-local.pdf"
 
-# (archivo Markdown, clase extra opcional)
-CAPITULOS = [
-    ("capitulo-00-antes-de-empezar_v5.1.md", ""),
-    ("capitulo-01-usos-ia-local_v13.md", ""),
-    ("capitulo-02-hardware-ia-local_v6.md", ""),
-    ("capitulo-03-instalacion-base_v9.md", ""),
-    ("capitulo-04-elegir-modelos_v9.md", ""),
-    ("glosario-curso-ia-local_v11.md", "glossary"),
-]
+# (archivo Markdown, clase extra opcional): capítulos en orden + glosario
+CAPITULOS = [(p.name, "") for p in sorted(BASE.glob("capitulo-*.md"))]
+CAPITULOS.append(("glosario-curso-ia-local.md", "glossary"))
 
 COMANDOS = {"bash", "sh", "shell", "powershell", "ps1", "console", "terminal"}
 CODIGO = {"python", "py", "javascript", "js", "typescript", "ts", "json",
@@ -85,7 +79,7 @@ def slug(texto):
     return 'glosario-'+re.sub(r'[^a-z0-9]+','-',texto).strip('-')
 
 def terminos_glosario():
-    texto=(BASE/'glosario-curso-ia-local_v11.md').read_text(encoding='utf-8')
+    texto=(BASE/'glosario-curso-ia-local.md').read_text(encoding='utf-8')
     terminos=[]
     for m in re.finditer(r'^\| \*\*(.+?)\*\* \|',texto,re.M):
         nombre=m.group(1).strip(); limpio=re.sub(r'\s*\(.*?\)','',nombre).strip()

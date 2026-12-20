@@ -1,6 +1,12 @@
-Old/
-publicación/
+# Obsidian
 .obsidian/
+.trash/
+
+# Generados
+*.pdf
 .venv-pdf/
 __pycache__/
-*.pdf
+
+# Publicación y versiones antiguas (fuera del repo)
+publicación/
+Old/

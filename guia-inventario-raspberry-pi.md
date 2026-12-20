@@ -1,6 +1,6 @@
 # Primera pieza del proyecto Raspberry Pi Press: inventariar lo que ya tienes
 
-Guía breve para usar `inventariar-raspberry-pi_v1.py`, el script que
+Guía breve para usar `inventariar-raspberry-pi.py`, el script que
 comprueba qué números ya están en tu carpeta antes de descargar nada.
 Es la comprobación previa que quedó escrita como obligatoria en el
 capítulo 1 del curso.
@@ -43,7 +43,7 @@ Si encuentra duplicados, los señala y decides tú.
 3. Abre una terminal y ejecuta, poniendo tu carpeta entre comillas:
 
    ```bash
-   python3 inventariar-raspberry-pi_v1.py "/ruta/a/tu/carpeta"
+   python3 inventariar-raspberry-pi.py "/ruta/a/tu/carpeta"
    ```
 
    En Windows, si `python3` no responde, prueba con `py` en su lugar.
