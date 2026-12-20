@@ -1,0 +1,6 @@
+Old/
+publicación/
+.obsidian/
+.venv-pdf/
+__pycache__/
+*.pdf

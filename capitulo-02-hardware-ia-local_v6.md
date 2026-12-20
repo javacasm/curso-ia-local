@@ -1,0 +1,284 @@
+# Capítulo 2. Hardware necesario y cómo identificar el que tenemos
+
+## 2.1. La pregunta correcta
+
+Antes de instalar nada hay que responder a tres preguntas:
+
+1. **¿Cuánta memoria rápida tengo para cargar el modelo?** Normalmente VRAM de la tarjeta gráfica o memoria unificada en un Mac con Apple Silicon.
+2. **¿Cuánta RAM y disco tengo?** Para el sistema, las aplicaciones, los documentos y los modelos descargados.
+3. **¿Qué velocidad necesito?** No es lo mismo una respuesta ocasional que un asistente de voz o un agente que hace muchas llamadas seguidas.
+
+La tarjeta gráfica no es obligatoria: un modelo pequeño puede funcionar solo con CPU. Pero la GPU suele marcar la diferencia entre «funciona» y «resulta cómodo de usar».
+
+## 2.2. Piezas que importan
+
+### GPU y VRAM
+
+La **VRAM** es la memoria propia de la tarjeta gráfica. Si el modelo cabe entero en VRAM, la generación suele ser mucho más rápida. Si no cabe, parte del trabajo pasa a la RAM y a la CPU, y la velocidad puede caer mucho.
+
+Importan dos cosas:
+
+- **Cantidad de VRAM**: decide qué tamaño de modelo cabe.
+- **Ancho de banda de memoria**: influye en cuántos tokens por segundo puede generar.
+
+En portátiles con gráfica NVIDIA hay que mirar el modelo exacto: dos portátiles «con RTX» pueden tener VRAM y límites de potencia muy distintos.
+
+### RAM
+
+La RAM se usa para el sistema operativo, la interfaz, los documentos y, si el modelo no cabe en la GPU, también para parte del modelo.
+
+Orientación práctica:
+
+- **8 GB**: solo modelos pequeños y con paciencia.
+- **16 GB**: mínimo razonable para empezar.
+- **32 GB**: cómodo para trabajar con modelos medianos, Docker, VS Code y documentos a la vez.
+- **64 GB o más**: útil para modelos grandes en CPU, varias herramientas o un servidor doméstico.
+
+### CPU
+
+La CPU importa para cargar el modelo, procesar documentos, ejecutar herramientas y, si no hay GPU suficiente, generar texto. Un procesador moderno con varios núcleos ayuda, pero para modelos de lenguaje la memoria suele ser el límite antes que la CPU.
+
+### Disco
+
+Cada modelo descargado ocupa varios gigabytes. Conviene tener un SSD y dejar espacio libre:
+
+- modelos pequeños: unos 2–5 GB cada uno;
+- modelos de 7–8 mil millones de parámetros cuantizados: alrededor de 5 GB;
+- modelos de 14B: alrededor de 9–10 GB;
+- modelos de 32B: alrededor de 20 GB.
+
+Si vamos a probar varios modelos, 50–100 GB libres no son exagerados. No hace falta descargarlos todos: empezaremos con uno adecuado al equipo.
+
+### Red, consumo y temperatura
+
+Para uso en un solo equipo no hace falta una red especial. Si el asistente va a atender a otros dispositivos de casa, importan la red local, que el equipo pueda estar encendido y su consumo.
+
+En un portátil, trabajar enchufado y con buena ventilación es importante: un modelo grande puede mantener la GPU ocupada durante minutos.
+
+## 2.3. Tamaño del modelo y memoria necesaria
+
+Los modelos se describen por su número de parámetros: 3B, 8B, 14B, 32B, 70B… La «B» viene de *billion* en inglés: mil millones.
+
+El tamaño en memoria depende también de la **cuantización**, una compresión de los pesos del modelo:
+
+- **FP16**: precisión alta, ocupa unos 2 bytes por parámetro.
+- **Q8**: alrededor de 1 byte por parámetro.
+- **Q4_K_M**: alrededor de 0,55–0,60 GB por cada 1.000 millones de parámetros; es el equilibrio habitual para uso local.
+
+Regla rápida para Q4:
+
+```text
+Memoria de los pesos ≈ parámetros en miles de millones × 0,6 GB
+```
+
+A eso hay que añadir memoria para la conversación (la llamada **KV cache**, que crece con la ventana de contexto), el programa y un margen de seguridad. Una ventana de contexto muy larga puede consumir varios gigabytes extra.
+
+### Tabla orientativa en Q4
+
+| Tamaño del modelo | Pesos aprox. | Memoria rápida recomendable | Uso típico |
+|---|---:|---:|---|
+| 1–4B | 1–2,5 GB | 4 GB VRAM o 8–16 GB RAM | Pruebas, clasificación, equipos modestos, Raspberry Pi potentes |
+| 7–8B | 4,5–5 GB | **8 GB VRAM** o Mac con 16 GB | Primer asistente serio; chat y código básico |
+| 12–14B | 8–9,5 GB | **12–16 GB VRAM** o Mac con 24 GB | Mejor razonamiento y programación |
+| 24–32B | 14–20 GB | **24 GB VRAM** o Mac con 32–36 GB o más | Agentes y código más exigentes |
+| 70B | unos 40–43 GB | 48 GB VRAM o Mac con 64 GB o más | Servidor doméstico o equipo especializado |
+
+Estas cifras son orientativas: el contexto, la cuantización exacta y el motor utilizado pueden cambiarlas. Conviene dejar un 20–30 % de margen sobre el tamaño del archivo del modelo.
+
+> Ojo con los modelos MoE (*Mixture of Experts*): pueden anunciar muchos parámetros totales pero activar solo una parte en cada token. Aun así, normalmente hay que cargar el modelo completo en memoria, salvo que el motor y el formato permitan otra cosa.
+
+## 2.4. Qué se puede hacer según el equipo
+
+| Equipo típico | Qué esperar |
+|---|---|
+| Sin GPU dedicada, 16 GB RAM | Modelos de 3–8B en CPU; útil para aprender, velocidad limitada |
+| GPU con 6 GB VRAM | Modelos de 7–8B muy ajustados o modelos menores con contexto corto |
+| GPU con 8 GB VRAM | Zona cómoda para 7–8B en Q4 |
+| GPU con 12 GB VRAM | 12–14B en Q4 con margen razonable |
+| GPU con 16 GB VRAM | 14B cómodo; algunos modelos mayores con cuantización fuerte |
+| GPU con 24 GB VRAM | 32B en Q4 y agentes más capaces |
+| Mac Apple Silicon 16 GB | Modelos de 7–8B; hay que dejar memoria para macOS |
+| Mac Apple Silicon 24–32 GB | Modelos de 12–14B y, según el caso, mayores |
+| Mac Apple Silicon 64 GB o más | Modelos grandes gracias a la memoria unificada |
+
+En Apple Silicon no hay una VRAM separada: CPU y GPU comparten la **memoria unificada**. Por eso un Mac con mucha RAM puede cargar modelos que no caben en una tarjeta gráfica normal, aunque la velocidad dependa del chip y de su ancho de banda.
+
+## 2.5. Cómo saber qué hardware tenemos
+
+Anotaremos siempre estos datos:
+
+- sistema operativo;
+- procesador;
+- RAM total;
+- tarjeta gráfica y VRAM, o chip y memoria unificada en Mac;
+- espacio libre en disco;
+- versión del controlador gráfico, si es NVIDIA.
+
+### Linux (ejemplo: Linux Mint)
+
+Abre una terminal y ejecuta:
+
+```bash
+nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
+free -h
+lscpu | grep -E 'Model name|^CPU\(s\)'
+df -h ~
+lspci | grep -iE 'vga|3d|display'
+```
+
+Qué significa cada comando:
+
+- `nvidia-smi`: modelo de la GPU NVIDIA, VRAM total en MiB y versión del controlador. Es el dato principal si hay tarjeta NVIDIA.
+- `free -h`: RAM total y disponible.
+- `lscpu`: procesador y número de núcleos.
+- `df -h ~`: espacio en el disco donde está nuestra carpeta personal.
+- `lspci`: tarjetas gráficas detectadas; útil si `nvidia-smi` no funciona o hay gráficos integrados y dedicados.
+
+Si `nvidia-smi` da un error, puede que el controlador propietario de NVIDIA no esté instalado o no esté en uso. En Linux Mint se revisa en **Administración → Gestor de controladores**. No instalaremos nada a ciegas: primero identificaremos la tarjeta con `lspci`.
+
+Conversión rápida: 8.192 MiB son 8 GB de VRAM; 12.288 MiB son 12 GB; 16.384 MiB son 16 GB. En la práctica, `nvidia-smi` puede mostrar cifras como 8.188 MiB en una tarjeta comercial de 8 GB.
+
+### Windows
+
+La forma visual más fiable:
+
+1. Abre el **Administrador de tareas** con `Ctrl + Mayús + Esc`.
+2. Ve a **Rendimiento → GPU**.
+3. Anota el modelo y la **memoria de GPU dedicada**.
+
+Si la tarjeta es NVIDIA, también funciona en PowerShell o en el Símbolo del sistema:
+
+```powershell
+nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
+```
+
+Para procesador y RAM:
+
+```powershell
+Get-CimInstance Win32_Processor | Select-Object Name, NumberOfCores
+[math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB)
+```
+
+Precaución: el campo `AdapterRAM` de Windows puede mostrar como máximo unos 4 GB aunque la tarjeta tenga más. Para NVIDIA, el dato fiable es `nvidia-smi` o la memoria dedicada del Administrador de tareas.
+
+También se puede usar `dxdiag`, pero hay que distinguir la memoria dedicada de la memoria compartida: la compartida es RAM del sistema y no equivale a VRAM.
+
+### macOS
+
+La forma visual:
+
+1. Menú Apple → **Acerca de este Mac**.
+2. Anota el chip (por ejemplo, Apple M1, M2, M3 o M4, y si es Pro/Max/Ultra) y la memoria total.
+
+Desde Terminal:
+
+```bash
+system_profiler SPHardwareDataType | grep -E 'Chip|Memory'
+system_profiler SPDisplaysDataType
+df -h ~
+```
+
+En un Mac con Apple Silicon no busques una cifra separada de VRAM: el dato que importa es la **memoria unificada total**, dejando varios gigabytes para macOS y las aplicaciones.
+
+En Mac Intel antiguos con gráfica dedicada, `system_profiler SPDisplaysDataType` puede mostrar la VRAM de esa tarjeta; esos equipos suelen ser mucho más limitados para modelos actuales.
+
+### AMD e Intel en Linux
+
+Si la gráfica no es NVIDIA:
+
+```bash
+lspci | grep -iE 'vga|3d|display'
+rocm-smi --showproductname --showmeminfo vram
+```
+
+El segundo comando solo funciona si ROCm está instalado y la tarjeta es compatible. Con gráficos integrados Intel o AMD, normalmente se trabaja con modelos pequeños usando RAM del sistema.
+
+## 2.6. Ficha de hardware del alumno
+
+Completa una ficha como esta antes de elegir modelo:
+
+```text
+Sistema operativo:
+Equipo:
+Procesador:
+RAM total:
+Tarjeta gráfica:
+VRAM / memoria unificada:
+Disco libre:
+Controlador gráfico:
+Uso principal previsto:
+```
+
+### Equipo de referencia del curso
+
+```text
+Sistema operativo: Linux Mint
+Equipo: Lenovo Legion
+Procesador: AMD Ryzen 7 250 (16 hilos)
+RAM total: 30 GiB (32 GB comerciales)
+Tarjeta gráfica dedicada: NVIDIA GeForce RTX 5060 Laptop GPU
+VRAM: 8.151 MiB (8 GB comerciales)
+Gráfica integrada: AMD Radeon 780M (Phoenix3)
+Disco: NVMe de 468 GB, con 119 GB libres
+Controlador NVIDIA: 595.112.07
+Software ya instalado: Ollama, VS Code, Docker y Home Assistant
+```
+
+Aunque parte del software ya esté instalado, el curso explicará la instalación desde cero para que pueda seguirlo quien parta de un equipo limpio.
+
+### Qué significa esta ficha
+
+- La **RTX 5060 Laptop con 8 GB de VRAM** es la pieza que manda: la zona cómoda son los modelos de **7–8B en Q4_K_M**, que ocupan unos 5 GB y dejan margen para la conversación y los programas.
+- Los **32 GB de RAM** dan mucho aire para VS Code, Docker, documentos y para probar modelos algo mayores repartiendo el trabajo entre GPU y CPU, aunque esos irán más lentos.
+- Los **119 GB libres** permiten guardar varios modelos y, más adelante, la colección de Raspberry Pi Press, las fuentes y la wiki del *second brain* y las carpetas de trabajos del revisor automático, sin ir justos de disco.
+- La gráfica integrada AMD se encargará normalmente de la pantalla; la NVIDIA dedicará su memoria al modelo.
+
+> Idea clave: con 8 GB de VRAM, el primer modelo del curso será de 7–8B en Q4_K_M. Como referencia, `qwen3:8b` en Ollama descarga unos 5,2 GB y cabe con contexto corto o moderado; si alargamos mucho la conversación, la memoria necesaria crece y puede tocar repartir trabajo con la CPU.
+
+Un detalle de la salida anterior: el comando de `lscpu` buscaba «Model name» en inglés y el sistema respondió en español, por eso no salió el modelo exacto del procesador. En un sistema en español se puede pedir así:
+
+```bash
+lscpu | grep -i 'nombre del modelo'
+```
+
+## 2.7. Errores frecuentes al interpretar el hardware
+
+- **Confundir RAM con VRAM**: 32 GB de RAM no equivalen a 32 GB de VRAM.
+- **Mirar solo el nombre comercial**: «RTX» sin modelo ni VRAM no dice casi nada.
+- **Olvidar el contexto**: un modelo que cabe con contexto corto puede no caber con un contexto muy largo.
+- **Descargar el modelo más grande posible**: un modelo algo menor, rápido y con margen suele dar mejor experiencia que uno enorme que se arrastra.
+- **Usar el portátil con batería**: muchos limitan la potencia de la GPU si no están enchufados.
+- **No dejar margen**: el sistema, la interfaz y otras aplicaciones también consumen memoria.
+
+## 2.8. Actividad del capítulo
+
+1. Identifica tu procesador, RAM, GPU/VRAM y disco libre con el método de tu sistema operativo.
+2. Completa la ficha de hardware.
+3. Con la tabla de tamaños, decide qué tamaño de modelo sería razonable para empezar: 3–4B, 7–8B, 12–14B o mayor.
+4. Justifica la elección dejando margen para el contexto y el resto de programas.
+
+## 2.9. Resumen
+
+- La VRAM o la memoria unificada decide qué modelo cabe con comodidad.
+- En Q4, calcula unos 0,6 GB por cada 1.000 millones de parámetros y añade margen para contexto y programas.
+- 8 GB de VRAM es una buena puerta de entrada para modelos de 7–8B; 12–16 GB abre la puerta a 14B; 24 GB permite pensar en 32B.
+- En NVIDIA, `nvidia-smi` da el modelo y la VRAM exacta en Linux y Windows.
+- En Mac con Apple Silicon se anota el chip y la memoria unificada total.
+- Antes de instalar, completaremos la ficha de hardware y elegiremos un primer modelo acorde con ella.
+
+## Para saber más
+
+- **NVIDIA**: documentación oficial de `nvidia-smi`, la herramienta que usamos para ver modelo, VRAM y procesos en las tarjetas GeForce y RTX. <https://docs.nvidia.com/deploy/nvidia-smi/>
+- **Apple**: páginas de soporte sobre cómo ver el chip y la memoria de un Mac y sobre la memoria unificada de Apple Silicon. <https://support.apple.com>
+- **AMD**: fichas técnicas oficiales de los procesadores Ryzen y las gráficas Radeon, para contrastar núcleos, hilos y memoria. <https://www.amd.com>
+- **Proyecto llama.cpp / ggml** (Georgi Gerganov y comunidad): su documentación de cuantización explica con detalle cuánto ocupa cada formato Q4, Q5 u Q8. <https://github.com/ggml-org/llama.cpp>
+
+## Lista de comprobación del capítulo
+
+- [ ] He identificado mi procesador, su número de hilos y la RAM total de mi equipo.
+- [ ] He identificado mi GPU y su VRAM exacta —o el chip y la memoria unificada, si es un Mac— con la herramienta de mi sistema, no de memoria.
+- [ ] Sé cuánto espacio libre tengo en disco y si me basta para varios modelos y los proyectos.
+- [ ] He completado mi ficha de hardware por escrito.
+- [ ] Sé estimar cuánto ocupa un modelo en Q4 —unos 0,6 GB por cada 1.000 millones de parámetros, más margen—.
+- [ ] He decidido qué tamaño de modelo es razonable para empezar en mi equipo y puedo justificarlo.
+- [ ] Sé qué programas ocupan VRAM en mi escritorio y que la VRAM útil es la que queda libre.

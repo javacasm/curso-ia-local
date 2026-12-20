@@ -1,0 +1,383 @@
+# Capítulo 3. Instalación base desde cero: elegir motor y arrancar el primer modelo
+
+## 3.1. Qué vamos a instalar exactamente
+
+Un modelo de lenguaje es un archivo grande, pero por sí solo no hace nada. Necesitamos un programa que lo cargue en memoria, reciba nuestras preguntas y genere las respuestas. Ese programa es el **motor de inferencia**.
+
+En este capítulo:
+
+1. Compararemos tres motores: **Ollama**, **llama.cpp** y **LM Studio**.
+2. Elegiremos uno como motor principal del curso y explicaremos por qué.
+3. Lo instalaremos desde cero en Linux, Windows y macOS.
+4. Descargaremos el primer modelo, `qwen3:8b`.
+5. Comprobaremos que responde y que usa la tarjeta gráfica.
+6. Veremos cómo hablar con él desde otros programas mediante su API local.
+
+> Idea clave: el motor y el modelo son cosas distintas. El motor es el reproductor; el modelo es la película. Podemos cambiar de modelo sin cambiar de motor, y casi todo lo que aprendamos servirá si algún día cambiamos de motor.
+
+## 3.2. Las alternativas
+
+### Ollama: el camino sencillo y automatizable
+
+Ollama es un programa que descarga modelos, los ejecuta y los ofrece a otros programas a través de una API local. Se maneja con comandos muy cortos:
+
+```bash
+ollama run qwen3:8b
+```
+
+Ese único comando descarga el modelo si no lo tenemos, lo carga y abre una conversación en la terminal.
+
+Ventajas:
+
+- Instalación muy sencilla en Linux, Windows y macOS.
+- Descargar, actualizar y borrar modelos es trivial: `ollama pull`, `ollama list`, `ollama rm`.
+- Detecta la GPU y reparte el trabajo entre GPU y CPU sin que tengamos que ajustar capas a mano.
+- Queda funcionando como servicio en segundo plano, listo para que otros programas lo usen.
+- Su API local es la que usan Open WebUI, Home Assistant, muchas extensiones de VS Code y las herramientas de agentes que veremos en capítulos posteriores.
+
+Inconvenientes:
+
+- Esconde parte de los ajustes finos: contexto, capas en GPU o muestreo se configuran, pero con menos detalle que en llama.cpp.
+- Los modelos se guardan en su propio almacén, no como archivos sueltos que podamos mover a mano con facilidad.
+
+### llama.cpp: el motor de fondo, con control total
+
+llama.cpp es el motor de código abierto que hay debajo de muchas aplicaciones de IA local. Trabaja con modelos en formato **GGUF**, un archivo único que podemos descargar, copiar y mover como cualquier otro fichero.
+
+Ventajas:
+
+- Control total: capas en GPU, tamaño de contexto, cuantización de la KV cache, muestreo y muchos más ajustes.
+- Muy ligero y rápido; funciona en casi cualquier equipo, de una Raspberry Pi a un servidor.
+- Su servidor, `llama-server`, ofrece una API compatible con la de OpenAI y una pequeña interfaz web.
+- Es la referencia cuando queremos exprimir el hardware o entender qué pasa por dentro.
+
+Inconvenientes:
+
+- Más piezas que entender: hay que elegir el archivo GGUF adecuado, la cuantización y los parámetros de arranque.
+- Actualizar y organizar los modelos es trabajo nuestro.
+- Para un primer contacto, la curva de aprendizaje es mayor.
+
+### LM Studio: todo con ventanas, sin terminal
+
+LM Studio es una aplicación de escritorio con buscador de modelos, chat integrado y servidor local. Todo se hace con clics y deslizadores.
+
+Ventajas:
+
+- La opción más visual: buscar, descargar y probar modelos sin tocar la terminal.
+- Muestra de un vistazo si un modelo cabe en nuestro equipo.
+- Permite ajustar contexto y reparto GPU/CPU con deslizadores antes de cargar el modelo.
+- También ofrece una API local compatible con OpenAI.
+
+Inconvenientes:
+
+- Es una aplicación cerrada: dependemos de lo que su interfaz permita hacer.
+- Automatizar tareas con ella es más incómodo que con comandos; para un agente que trabaja solo, encaja peor.
+- En Linux se distribuye como AppImage y su soporte es menos pulido que en Windows o macOS.
+
+### Otras opciones que veremos de pasada
+
+- **vLLM** y **SGLang**: motores pensados para servidores que atienden a muchos usuarios a la vez. Potentes, pero excesivos para un portátil y para aprender.
+- **MLX**: el marco de Apple para sus chips; interesante en Mac, pero no es multiplataforma.
+- **Docker**: no es un motor, sino una forma de empaquetar programas. Lo usaremos en capítulos posteriores para la interfaz web y otros servicios.
+
+### Tabla comparativa
+
+| Criterio | Ollama | llama.cpp | LM Studio |
+|---|---|---|---|
+| Facilidad inicial | Muy alta | Media | Muy alta |
+| Control fino | Medio | Total | Medio |
+| Automatización y agentes | Muy buena | Buena | Limitada |
+| Interfaz visual incluida | Básica | Básica en el servidor | Completa |
+| Formato de modelo | Su almacén propio | GGUF suelto | GGUF |
+| API local | Sí, puerto 11434 | Sí, compatible OpenAI | Sí, puerto 1234 |
+| Código abierto | Sí | Sí | No |
+| Ideal para | Aprender y construir el asistente | Exprimir y entender el motor | Probar modelos con clics |
+
+## 3.3. Nuestra elección para el curso: Ollama
+
+El motor principal del curso será **Ollama**, por tres razones:
+
+1. **El objetivo es construir un asistente, no pelearnos con el motor.** Ollama nos deja llegar antes a lo interesante: interfaz, documentos, agentes y domótica.
+2. **Se automatiza bien.** Todo se hace con comandos y con su API, que es justo lo que necesitarán el agente de Raspberry Pi Press, el mantenedor del *second brain* y el revisor de trabajos: tres programas nuestros hablando con el modelo sin tocar el chat.
+3. **Funciona igual en los tres sistemas.** Lo que aprendamos en Linux Mint servirá en Windows y en macOS.
+
+Eso no cierra ninguna puerta: en capítulos posteriores abriremos llama.cpp para entender el control fino, y quien prefiera ventanas puede probar LM Studio en paralelo. Los modelos son los mismos; cambia el reproductor.
+
+> Ojo: instalar dos motores a la vez es posible, pero cada uno descargará sus propias copias de los modelos y ocupará disco. Para empezar, uno solo.
+
+## 3.4. Antes de instalar: tres comprobaciones
+
+1. **Espacio en disco.** El motor ocupa poco; el primer modelo, unos 5,2 GB. Deja al menos 15–20 GB libres para empezar con margen.
+2. **Controlador gráfico.** En NVIDIA, `nvidia-smi` debe responder mostrando tu tarjeta. Si no responde, primero hay que arreglar el controlador; sin él, el modelo funcionará solo con CPU y muy despacio.
+3. **Conexión a internet para la primera descarga.** Después, el modelo funciona sin conexión. Esa es la gracia de lo local.
+
+En el equipo de referencia ya está todo comprobado: RTX 5060 Laptop con controlador funcionando y 119 GB libres. Aun así, explicaremos la instalación desde cero, como si partiéramos de un equipo limpio.
+
+## 3.5. Instalar Ollama
+
+### Linux (ejemplo: Linux Mint)
+
+Abre una terminal y ejecuta el instalador oficial:
+
+```bash
+curl -fsSL https://ollama.com/install.sh | sh
+```
+
+Qué hace ese comando, pieza a pieza:
+
+- `curl` descarga un archivo de internet.
+- La dirección es el instalador oficial de Ollama.
+- La barra `|` entrega lo descargado al siguiente programa.
+- `sh` ejecuta ese instalador.
+
+> Precaución: ejecutar un script descargado de internet es una decisión de confianza. Hazlo solo desde la dirección oficial, `ollama.com`. Si quieres revisarlo antes, descárgalo con `curl -fsSL https://ollama.com/install.sh -o install.sh`, ábrelo con un editor de texto y ejecútalo después con `sh install.sh`.
+
+El instalador deja Ollama funcionando como servicio del sistema: arrancará solo al encender el equipo y estará esperando peticiones en segundo plano.
+
+### Windows
+
+Dos caminos equivalentes:
+
+- Descargar `OllamaSetup.exe` desde la página oficial de descargas y ejecutarlo.
+- O, en PowerShell:
+
+```powershell
+irm https://ollama.com/install.ps1 | iex
+```
+
+Al terminar, Ollama queda en la bandeja del sistema, junto al reloj, y el comando `ollama` funciona en cualquier terminal.
+
+### macOS
+
+Descarga la aplicación desde la página oficial, ábrela y arrástrala a Aplicaciones. En el primer arranque ofrecerá enlazar el comando `ollama` para poder usarlo desde la terminal; acepta.
+
+También funciona el mismo instalador que en Linux:
+
+```bash
+curl -fsSL https://ollama.com/install.sh | sh
+```
+
+### Comprobar la instalación
+
+En cualquier sistema:
+
+```bash
+ollama --version
+ollama list
+```
+
+El primer comando muestra la versión instalada. El segundo lista los modelos descargados; recién instalado, la lista estará vacía, y eso es normal.
+
+## 3.6. Descargar y arrancar el primer modelo
+
+Con el hardware del capítulo anterior —8 GB de VRAM—, el primer modelo será `qwen3:8b`: unos 5,2 GB de descarga, buen español y capacidad de usar herramientas, que necesitaremos más adelante.
+
+```bash
+ollama pull qwen3:8b
+```
+
+`pull` significa «traer»: descarga el modelo y lo guarda en el almacén de Ollama. Tardará lo que tarde tu conexión en bajar unos 5 GB.
+
+Después, a conversar:
+
+```bash
+ollama run qwen3:8b
+```
+
+La primera respuesta tardará unos segundos, porque el modelo tiene que cargarse en la memoria de la tarjeta gráfica. A partir de ahí, la conversación es inmediata. Para salir, escribe `/bye` o pulsa `Ctrl + D`.
+
+Prueba a preguntarle algo como:
+
+```text
+Explícame en dos frases qué es un asistente de IA local.
+```
+
+> Idea clave: todo esto ha ocurrido en tu ordenador. La única conexión a internet ha sido la descarga inicial del modelo. Puedes desconectar el wifi y seguir conversando.
+
+## 3.7. Comprobar que usa la GPU
+
+Mientras el modelo está cargado, abre otra terminal y ejecuta:
+
+```bash
+ollama ps
+```
+
+La salida muestra el modelo en memoria y cómo se reparte entre procesador y tarjeta gráfica. Lo que queremos ver es que la mayor parte —idealmente todo— está en la GPU.
+
+En Linux con NVIDIA también puedes mirar la memoria ocupada en la tarjeta:
+
+```bash
+nvidia-smi
+```
+
+Si el modelo aparece ocupando varios gigabytes de VRAM, todo va bien. Si solo trabaja la CPU y la respuesta va muy lenta, revisa el controlador gráfico antes de culpar al modelo.
+
+El modelo se descarga de la memoria al cabo de unos minutos sin uso, para no ocupar la tarjeta gráfica cuando no hace falta. Es el comportamiento normal.
+
+### Ejemplo real en el equipo de referencia
+
+En el Lenovo Legion del curso, con la RTX 5060 Laptop de 8 GB, la primera comprobación dio esto:
+
+```text
+NAME        ID              SIZE      PROCESSOR          CONTEXT    RUNNER      UNTIL
+qwen3:8b    500a1f067a9f    6.0 GB    16%/84% CPU/GPU    4096       llamacpp    4 minutes from now
+```
+
+Cómo se lee:
+
+- **SIZE 6.0 GB:** el modelo cargado ocupa 6 GB en total, más que los 5,2 GB de la descarga, porque en memoria se suman la KV cache del contexto y el espacio de trabajo.
+- **16%/84% CPU/GPU:** el 84 % trabaja en la tarjeta gráfica y un 16 % queda en el procesador. No siempre entra el 100 % en la GPU: parte de la VRAM la ocupan el escritorio, el navegador y otros programas, y Ollama deja un margen de seguridad.
+- **CONTEXT 4096:** la ventana de contexto cargada es de 4.096 tokens. Alargarla ocuparía más memoria.
+- **RUNNER llamacpp:** por dentro, Ollama ejecuta el modelo con tecnología de llama.cpp. Es la prueba de que los motores no son mundos separados.
+- **UNTIL:** el modelo se descargará de memoria en unos minutos si no se usa.
+
+Un reparto 84 % GPU es perfectamente usable, pero deja una lección importante: con 8 GB de VRAM, un modelo de 8B va justo. Cerrar programas que ocupen la tarjeta gráfica puede acercarlo al 100 % GPU y hacerlo más rápido. Lo veremos con detalle en el capítulo de elección de modelos.
+
+La misma comprobación con `nvidia-smi` mostró dónde estaba el resto de la VRAM:
+
+| Proceso | VRAM ocupada |
+|---|---:|
+| Ollama (`llama-server`) | 4.950 MiB |
+| Xorg, el servidor gráfico | 641 MiB |
+| Firefox | 382 MiB |
+| Bambu Studio | 223 MiB |
+| Cinnamon, el escritorio | 48 MiB |
+| Otro programa gráfico | 108 MiB |
+| **Total** | **6.435 MiB de 8.151 MiB** |
+
+Es decir: el escritorio y los programas abiertos ocupaban unos 1,4 GB de VRAM antes de contar el modelo. Por eso un modelo de 6 GB no entra entero en una tarjeta de 8 GB: la tarjeta no está vacía cuando el modelo llega. La GPU trabajaba al 90 %, a 58 °C y con un límite de potencia de 30 W, propio del modo de energía de un portátil.
+
+> Idea clave: la VRAM útil para el modelo no es la VRAM total de la ficha técnica. Es la que queda libre después del escritorio y los programas abiertos. Cerrar el navegador y las aplicaciones gráficas pesadas antes de cargar el modelo puede cambiar el reparto CPU/GPU.
+
+### Medir la velocidad: tokens por segundo
+
+Para saber si el modelo va rápido o lento no basta la sensación: se mide. Añadiendo `--verbose` al comando de conversación, Ollama muestra al terminar un resumen de tiempos:
+
+```bash
+ollama run qwen3:8b --verbose
+```
+
+En el equipo de referencia, con el reparto 84 % GPU y los programas gráficos abiertos, una respuesta larga dio:
+
+```text
+total duration:       1m41.93s
+load duration:        568.763µs
+prompt eval count:    17 token(s)
+prompt eval duration: 10.62s
+prompt eval rate:     1.60 tokens/s
+eval count:           1382 token(s)
+eval duration:        1m31.31s
+eval rate:            15.13 tokens/s
+```
+
+Cómo se lee:
+
+- **eval rate, 15,13 tokens/s:** la velocidad a la que escribe la respuesta. Como un token viene a ser unas tres cuartas partes de una palabra, son unas 11 palabras por segundo: más rápido de lo que leemos, así que para conversar es cómodo.
+- **eval count, 1.382 tokens:** la respuesta fue larga, unas mil palabras. Por eso tardó minuto y medio: no es lentitud, es longitud.
+- **prompt eval rate, 1,60 tokens/s:** la velocidad a la que procesó la pregunta antes de empezar a responder. Es la cifra débil: con parte del modelo en CPU, «leer» la pregunta cuesta. Con documentos largos —lo veremos en el capítulo de RAG— este número importa mucho.
+- **load duration, casi cero:** el modelo ya estaba cargado en memoria. La primera pregunta tras encender tarda más, porque hay que cargarlo.
+
+> Idea clave: hay dos velocidades distintas, la de leer la pregunta (*prompt eval*) y la de escribir la respuesta (*eval*). Un modelo repartido entre CPU y GPU puede escribir a velocidad aceptable y aun así tardar en empezar. Medir ambas es la forma de comparar modelos y ajustes sin dejarse llevar por impresiones.
+
+### El experimento completo: antes y después de reiniciar
+
+Tras reiniciar el equipo y cargar el modelo con el escritorio limpio, la misma comprobación dio:
+
+```text
+NAME        ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL
+qwen3:8b    500a1f067a9f    5.6 GB    100% GPU     4096       llamacpp    4 minutes from now
+```
+
+El modelo pasó de 84 % a **100 % GPU** sin cambiar ni el modelo ni la tarjeta: solo cambió lo que ocupaba la VRAM antes de cargarlo. También bajó el tamaño total de 6,0 a 5,6 GB, porque ya no hace falta el espacio extra de coordinación entre CPU y GPU.
+
+La lección práctica: si un modelo que debería caber aparece repartido entre CPU y GPU, antes de culpar al modelo hay que mirar qué más ocupa la tarjeta gráfica y, si hace falta, cargar el modelo con el escritorio limpio.
+
+Y la velocidad lo confirma. Repitiendo la misma pregunta de 17 tokens con el modelo ya entero en GPU:
+
+| Medida | 84 % GPU | 100 % GPU | Mejora |
+|---|---:|---:|---:|
+| Lectura de la pregunta | 1,60 tokens/s | 96,00 tokens/s | 60 veces |
+| Escritura de la respuesta | 15,13 tokens/s | 18,40 tokens/s | +22 % |
+| Tiempo en empezar a responder | 10,62 s | 0,18 s | de espera a instantáneo |
+
+La escritura mejora un 22 %, que se nota, pero lo espectacular es la lectura: la pregunta pasó de tardar más de diez segundos a procesarse en menos de dos décimas. El cuello de botella de un modelo repartido no es escribir, es leer. Para conversar con preguntas cortas es una molestia; para trabajar con documentos largos sería la diferencia entre usable e inusable.
+
+## 3.8. Hablar con el modelo desde otros programas: la API local
+
+Ollama no solo sirve para conversar en la terminal. Queda escuchando en tu propio equipo, en la dirección `http://localhost:11434`. «Localhost» significa «este mismo ordenador»: esa dirección no sale a internet.
+
+Podemos comprobarlo con un comando que pide la lista de modelos:
+
+```bash
+curl http://localhost:11434/api/tags
+```
+
+Y pedirle una respuesta con un pequeño programa o con `curl`:
+
+```bash
+curl http://localhost:11434/api/generate -d '{
+  "model": "qwen3:8b",
+  "prompt": "Di hola en una frase",
+  "stream": false
+}'
+```
+
+Esta API es la puerta por la que entrarán, en capítulos posteriores, la interfaz web, VS Code, Home Assistant y nuestros propios programas. Por eso la elección del motor importaba: casi todas las herramientas saben hablar con Ollama.
+
+> Precaución: por defecto, Ollama solo escucha en tu propio equipo. No lo expongas a internet ni a toda la red local sin entender las consecuencias; lo trataremos en el capítulo de seguridad.
+
+## 3.9. Comandos que usaremos a menudo
+
+| Comando | Para qué sirve |
+|---|---|
+| `ollama list` | Ver los modelos descargados y su tamaño |
+| `ollama pull nombre` | Descargar un modelo |
+| `ollama run nombre` | Conversar con un modelo en la terminal |
+| `ollama ps` | Ver qué modelo está cargado y dónde |
+| `ollama show nombre` | Ver la ficha de un modelo |
+| `ollama rm nombre` | Borrar un modelo y liberar su espacio |
+| `ollama --version` | Ver la versión de Ollama |
+
+## 3.10. Errores frecuentes
+
+- **«command not found» al escribir `ollama`.** La instalación no terminó o la terminal es anterior a instalar. Cierra la terminal, abre una nueva y reinténtalo.
+- **La descarga se corta.** Vuelve a ejecutar `ollama pull qwen3:8b`: continúa donde iba.
+- **Responde muy despacio.** Probablemente está trabajando solo la CPU. Comprueba `nvidia-smi` y `ollama ps`, y enchufa el portátil: con batería, muchos limitan la GPU.
+- **Se queda sin memoria al cargar.** El modelo no cabe con ese contexto. Prueba un modelo menor, por ejemplo `qwen3:4b`, o cierra programas que ocupen la tarjeta gráfica.
+- **La API no responde.** Comprueba que el servicio está en marcha; en Linux, `systemctl status ollama`. En Windows y macOS, mira si la aplicación está abierta en la bandeja o la barra de menús.
+
+## 3.11. Actividad del capítulo
+
+1. Instala Ollama con el método de tu sistema operativo.
+2. Comprueba la versión con `ollama --version`.
+3. Descarga `qwen3:8b` —o un modelo acorde con tu ficha de hardware— y conversa con él.
+4. Con `ollama ps`, comprueba dónde se ha cargado el modelo.
+5. Desconecta el wifi y hazle otra pregunta. Anota qué ha pasado.
+
+## 3.12. Resumen
+
+- El motor de inferencia carga el modelo y genera las respuestas; motor y modelo son piezas distintas.
+- Ollama es sencillo y automatizable; llama.cpp da control total; LM Studio es todo ventanas.
+- El curso usará Ollama como motor principal, sin cerrar la puerta a los demás.
+- `ollama pull` descarga el modelo y `ollama run` conversa con él.
+- Con 8 GB de VRAM, `qwen3:8b` es un primer modelo cómodo.
+- La API local en `http://localhost:11434` será la puerta para el resto de herramientas.
+
+## Para saber más
+
+- **Ollama** (equipo de Ollama y comunidad): documentación, biblioteca de modelos y referencia de su API local, en su web y su repositorio oficial.
+- **Georgi Gerganov y la comunidad ggml**: llama.cpp y la biblioteca ggml, el motor de código abierto que hace posible ejecutar modelos grandes en hardware modesto y que Ollama usa por dentro. <https://github.com/ggml-org/llama.cpp>
+- **LM Studio** (equipo de LM Studio): documentación de su aplicación y de su servidor local, en su web oficial.
+- **Hugging Face**: la plataforma donde la comunidad publica modelos, fichas y variantes cuantizadas; mucho del ecosistema local se apoya en su trabajo. <https://huggingface.co>
+
+## Lista de comprobación del capítulo
+
+- [ ] He decidido el motor —Ollama en este curso— sabiendo qué ofrecen llama.cpp y LM Studio y por qué no los elegimos ahora.
+- [ ] Ollama está instalado y responde a `ollama --version` en una terminal nueva.
+- [ ] El primer modelo está descargado y aparece en `ollama list`.
+- [ ] El modelo responde en el chat de terminal con una pregunta en español.
+- [ ] He comprobado con `ollama ps` qué parte del modelo va en GPU y cuánto ocupa cargado.
+- [ ] He medido la velocidad con `--verbose` y he anotado lectura y escritura en tokens por segundo.
+- [ ] Sé cerrar los programas que ocupan VRAM si el modelo no entra entero en la GPU.
+- [ ] La API local responde en `http://localhost:11434` y sé para qué servirá.
+- [ ] Sé parar el modelo y liberar la memoria cuando termino.
