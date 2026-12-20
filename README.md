@@ -5,3 +5,8 @@ Curso por capítulos para aprender a montar un asistente/agente con IA totalment
 Nivel inicial muy bajo, con glosario creciente, referencias con crédito a las personas creadoras de cada idea y lista de comprobación al final de cada capítulo. Es también un diario de uso: las novedades que aparecen mientras se compone se anotan con fecha.
 
 Autor: javacasm. Fuentes en Markdown, editables con Obsidian; el PDF se genera con el script incluido.
+
+## Licencia
+
+CC BY-SA 4.0 — Creative Commons Atribución-CompartirIgual 4.0 Internacional.
+Ver [LICENSE.md](LICENSE.md).
