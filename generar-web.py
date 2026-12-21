@@ -1,0 +1,216 @@
+#!/usr/bin/env python3
+"""Genera la versión web del curso en docs/index.html (GitHub Pages).
+
+Lee los capitulo-*.md y el glosario, y produce una sola página con
+barra lateral de contenidos, popup del glosario y navegación.
+Uso: python3 generar-web.py   (necesita el paquete markdown)
+"""
+import html
+import json
+import re
+from pathlib import Path
+
+import markdown
+
+BASE = Path(__file__).resolve().parent
+SALIDA = BASE / "docs" / "index.html"
+
+
+def slug(texto: str) -> str:
+    texto = texto.lower()
+    for a, b in zip("áéíóúñü", "aeiounu"):
+        texto = texto.replace(a, b)
+    return re.sub(r"[^a-z0-9]+", "-", texto).strip("-")
+
+
+def terminos_glosario():
+    """Devuelve {término: (definición_html, url_ampliación)}."""
+    terminos = {}
+    for linea in (BASE / "glosario-curso-ia-local.md").read_text(encoding="utf-8").splitlines():
+        m = re.match(r"\| \*\*(.+?)\*\* \| (.+?) \|", linea)
+        if not m:
+            continue
+        termino, definicion = m.group(1), m.group(2)
+        url = ""
+        enlace = re.search(r"\[↗\]\((https?://[^)]+)\)", definicion)
+        if enlace:
+            url = enlace.group(1)
+            definicion = definicion[: enlace.start()].strip()
+        definicion_html = markdown.markdown(definicion).strip()
+        definicion_html = re.sub(r"^<p>|</p>$", "", definicion_html)
+        terminos[termino] = (definicion_html, url)
+    return terminos
+
+
+def enlazar_terminos(html_texto: str, terminos) -> str:
+    """Marca la primera aparición de cada término por capítulo para el popup."""
+    usados = set()
+    # No tocar código, enlaces ni títulos: se procesa solo texto entre etiquetas
+    # fuera de pre/code/a/h1-h3.
+    partes = re.split(r"(<[^>]+>)", html_texto)
+    profundidad_prohibida = 0
+    orden = sorted(terminos, key=len, reverse=True)
+    patron = re.compile(
+        r"\b(" + "|".join(re.escape(t.split(" / ")[0].split(" (")[0]) for t in orden) + r")\b",
+        re.IGNORECASE,
+    )
+    mapa = {t.split(" / ")[0].split(" (")[0].lower(): t for t in orden}
+
+    def reemplazo(m):
+        clave = mapa[m.group(1).lower()]
+        if clave in usados:
+            return m.group(0)
+        usados.add(clave)
+        return f'<button class="termino" data-termino="{html.escape(clave, quote=True)}">{m.group(0)}</button>'
+
+    salida = []
+    for parte in partes:
+        if parte.startswith("<"):
+            etiqueta = re.match(r"</?(\w+)", parte)
+            nombre = etiqueta.group(1).lower() if etiqueta else ""
+            if nombre in ("pre", "code", "a", "h1", "h2", "h3"):
+                if parte.startswith("</"):
+                    profundidad_prohibida = max(0, profundidad_prohibida - 1)
+                elif not parte.endswith("/>"):
+                    profundidad_prohibida += 1
+            salida.append(parte)
+        elif profundidad_prohibida == 0 and parte.strip():
+            salida.append(patron.sub(reemplazo, parte))
+        else:
+            salida.append(parte)
+    return "".join(salida)
+
+
+def cajas(html_texto: str) -> str:
+    """Aplica las cajas de colores como en el PDF."""
+    def caja_comando(m):
+        clase = "comando" if m.group(1) in ("bash", "sh", "shell", "powershell") else (
+            "ejemplo" if m.group(1) == "text" else "codigo")
+        return f'<pre class="caja {clase}"><code>{m.group(2)}</code></pre>'
+    html_texto = re.sub(
+        r'<pre><code class="language-(\w+)">(.*?)</code></pre>',
+        caja_comando, html_texto, flags=re.S)
+    html_texto = re.sub(
+        r"<blockquote>\s*<p>(Idea clave:|Ojo:|Precaución:)",
+        lambda m: f'<blockquote class="caja {"idea" if m.group(1).startswith("Idea") else "aviso"}"><p><strong>{m.group(1)}</strong>',
+        html_texto)
+    return html_texto
+
+
+def main():
+    terminos = terminos_glosario()
+    capitulos = sorted(BASE.glob("capitulo-*.md")) + [BASE / "glosario-curso-ia-local.md"]
+    nav, cuerpo = [], []
+    for ruta in capitulos:
+        texto = ruta.read_text(encoding="utf-8")
+        titulo = re.search(r"^# (.+)$", texto, re.M).group(1)
+        id_cap = slug(titulo)
+        html_cap = markdown.markdown(texto, extensions=["tables", "fenced_code"])
+        html_cap = cajas(html_cap)
+        # Anclas en títulos de sección para la barra lateral
+        secciones = []
+        def ancla(m):
+            id_sec = id_cap + "--" + slug(re.sub(r"<[^>]+>", "", m.group(2)))
+            secciones.append((id_sec, re.sub(r"<[^>]+>", "", m.group(2))))
+            return f'<h{m.group(1)} id="{id_sec}">{m.group(2)}</h{m.group(1)}>'
+        html_cap = re.sub(r"<h([12])>(.*?)</h\1>", ancla, html_cap)
+        if "glosario" not in ruta.name:
+            html_cap = enlazar_terminos(html_cap, terminos)
+        nav.append((id_cap, titulo, secciones[1:]))
+        html_cap=html_cap.replace('src="images/','src="../images/')
+        cuerpo.append(f'<section class="capitulo" id="{id_cap}">{html_cap}</section>')
+
+    nav_html = []
+    for id_cap, titulo, secciones in nav:
+        items = "".join(
+            f'<li><a href="#{i}">{html.escape(t)}</a></li>' for i, t in secciones)
+        nav_html.append(
+            f'<details><summary><a href="#{id_cap}">{html.escape(titulo)}</a></summary>'
+            f"<ul>{items}</ul></details>")
+
+    datos = {t: {"def": d, "url": u} for t, (d, u) in terminos.items()}
+    pagina = PLANTILLA.replace("{{NAV}}", "".join(nav_html))
+    pagina = pagina.replace("{{CUERPO}}", "\n".join(cuerpo))
+    pagina = pagina.replace("{{GLOSARIO}}", json.dumps(datos, ensure_ascii=False))
+    SALIDA.parent.mkdir(exist_ok=True)
+    SALIDA.write_text(pagina, encoding="utf-8")
+    (BASE / "docs" / ".nojekyll").write_text("", encoding="utf-8")
+    print(f"Web generada: {SALIDA} ({SALIDA.stat().st_size // 1024} KB)")
+
+
+PLANTILLA = """<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asistente/agente con IA local</title>
+<style>
+:root{--azul:#14508c;--azul-claro:#e8f1fa;--texto:#1c2733;--fondo:#fdfefe}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;color:var(--texto);background:var(--fondo);line-height:1.65}
+header{position:sticky;top:0;background:var(--azul);color:#fff;padding:.6rem 1rem;display:flex;justify-content:space-between;align-items:center;z-index:30}
+header .titulo{font-family:system-ui,sans-serif;font-weight:700}
+#boton-indice{background:#fff;color:var(--azul);border:0;border-radius:.5rem;padding:.45rem .9rem;font-size:1rem;cursor:pointer}
+nav#indice{position:fixed;top:0;right:0;height:100dvh;width:min(22rem,88vw);background:#fff;box-shadow:-4px 0 18px rgba(0,0,0,.18);transform:translateX(105%);transition:transform .25s;overflow:auto;padding:1rem;z-index:40;font-family:system-ui,sans-serif;font-size:.95rem}
+nav#indice.abierto{transform:none}
+nav#indice summary{cursor:pointer;padding:.45rem 0;font-weight:600}
+nav#indice ul{list-style:none;margin:.2rem 0 .6rem;padding-left:1rem}
+nav#indice li{padding:.22rem 0}
+nav#indice a{color:var(--azul);text-decoration:none}
+main{max-width:44rem;margin:0 auto;padding:1rem 1.1rem 4rem}
+h1{color:var(--azul);font-size:1.7rem;line-height:1.25}h2{color:var(--azul);margin-top:2.2rem}
+section.capitulo{border-top:3px solid var(--azul-claro);padding-top:1rem;margin-top:2.5rem}
+table{border-collapse:collapse;width:100%;font-size:.92rem;display:block;overflow-x:auto}
+th{background:var(--azul);color:#fff;padding:.4rem .6rem;text-align:left}
+td{border-bottom:1px solid #d7e3ef;padding:.4rem .6rem;vertical-align:top}
+.caja{border-radius:.6rem;padding:.8rem 1rem;overflow-x:auto;font-size:.92rem}
+pre.caja{white-space:pre-wrap;word-break:break-word}
+.caja.comando{background:#123a63;color:#eaf3fc}
+.caja.codigo{background:var(--azul-claro)}
+.caja.ejemplo{background:#eef2f6}
+blockquote.caja.idea{background:#e6f4fb;border-left:5px solid var(--azul);margin:1rem 0}
+blockquote.caja.aviso{background:#fdf3e0;border-left:5px solid #d99a26;margin:1rem 0}
+button.termino{background:none;border:0;border-bottom:2px dotted var(--azul);color:inherit;font:inherit;padding:0;cursor:pointer}
+#popup{position:fixed;left:50%;bottom:1rem;transform:translate(-50%,140%);transition:transform .25s;width:min(34rem,94vw);background:#fff;border:2px solid var(--azul);border-radius:.8rem;box-shadow:0 8px 30px rgba(0,0,0,.25);padding:1rem 1.1rem;z-index:50}
+#popup.visible{transform:translate(-50%,0)}
+#popup h3{margin:.1rem 0 .4rem;color:var(--azul)}
+#popup .cerrar{float:right;border:0;background:none;font-size:1.3rem;cursor:pointer}
+img{max-width:100%;height:auto}
+footer{max-width:44rem;margin:0 auto;padding:1rem;color:#5a6b7a;font-size:.9rem}
+</style>
+</head>
+<body>
+<header><span class="titulo">Asistente/agente con IA local</span>
+<button id="boton-indice" aria-label="Abrir índice">☰ Índice</button></header>
+<nav id="indice"><h2>Contenidos</h2>{{NAV}}</nav>
+<main>{{CUERPO}}</main>
+<footer>Curso de Jose Antonio Vacas (@javacasm), licencia CC BY-SA 4.0.
+Fuentes en <a href="https://github.com/javacasm/curso-ia-local">github.com/javacasm/curso-ia-local</a>.</footer>
+<div id="popup" role="dialog" aria-live="polite">
+<button class="cerrar" aria-label="Cerrar">×</button>
+<h3 id="popup-titulo"></h3><div id="popup-texto"></div><p id="popup-enlace"></p></div>
+<script>
+const GLOSARIO={{GLOSARIO}};
+const indice=document.getElementById('indice');
+document.getElementById('boton-indice').addEventListener('click',()=>indice.classList.toggle('abierto'));
+indice.addEventListener('click',e=>{if(e.target.tagName==='A')indice.classList.remove('abierto')});
+const popup=document.getElementById('popup');
+document.querySelectorAll('button.termino').forEach(b=>b.addEventListener('click',()=>{
+  const d=GLOSARIO[b.dataset.termino]; if(!d)return;
+  document.getElementById('popup-titulo').textContent=b.dataset.termino;
+  document.getElementById('popup-texto').innerHTML=d.def;
+  document.getElementById('popup-enlace').innerHTML=d.url?
+    '<a href="'+d.url+'" target="_blank" rel="noopener">Ampliar ↗</a>':'';
+  popup.classList.add('visible');
+}));
+popup.querySelector('.cerrar').addEventListener('click',()=>popup.classList.remove('visible'));
+document.addEventListener('click',e=>{
+  if(popup.classList.contains('visible')&&!popup.contains(e.target)&&
+     !e.target.classList.contains('termino'))popup.classList.remove('visible');
+});
+</script>
+</body>
+</html>
+"""
+
+if __name__ == "__main__":
+    main()
