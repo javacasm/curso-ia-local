@@ -1,0 +1,51 @@
+# OpenClaw en el Legion: plan de prueba para el capítulo 7
+
+Preparado el 21 de diciembre de 2026, tras decidir usar OpenClaw como plataforma de agente personal en local (capítulo 7) y sus canales de mensajería (capítulo 8). Sin tocar el repo: es una ficha de viabilidad y de prueba segura para cuando lleguemos ahí.
+
+## El dato que cambia el plan
+
+Nuestro modelo principal, `qwen3:8b`, tiene contexto máximo de 40K (tabla del capítulo 4). OpenClaw, en cambio, está pensado para contextos grandes:
+
+- La configuración automática descarta modelos con ventana efectiva por debajo de 16.384 tokens.
+- Con Ollama, OpenClaw pide 32.768 tokens por defecto.
+- La documentación de Ollama sugiere al menos 64.000 tokens para agentes y herramientas de programación, y las recetas de llama.cpp gestionado de OpenClaw cargan con 65.536.
+
+Conclusión: con `qwen3:8b` podemos trabajar a 32K —dentro de su máximo—, pero nunca llegar a los 64K recomendados. Eso no lo invalida para automatizaciones sencillas, pero hay que medirlo y contarlo, no darlo por supuesto. Además, a 32K la KV cache ocupa memoria extra sobre los 5,6 GB que ya ocupa el modelo a 4K: hay que comprobar con `ollama ps` si sigue entero en los 8 GB de VRAM o si reparte con CPU.
+
+## Candidatos a probar en el Legion (8 GB VRAM + 32 GB RAM)
+
+1. **`qwen3:8b` a 32.768 tokens** — el que ya tenemos; sirve de línea base y de diario de uso («esto es lo que da nuestro modelo de siempre»).
+2. **`qwen3.5:4b`** — la receta de OpenClaw para equipos de 8 GiB; descarga de 3,3 a 4,0 GB en Ollama, Apache 2.0, con llamadas a herramientas. Al ser pequeño deja sitio para contexto de 64K en VRAM.
+3. **`qwen3.5:9b`** — receta para 16 GiB, contexto nativo de 256K, descarga de 6,6 a 7,6 GB: en el Legion probablemente reparta entre GPU y RAM a 64K; interesante como experimento de «qué pasa si nos pasamos».
+
+La comparación justa: mismas tareas de agente con los tres (leer un fichero de la carpeta acotada, resumirlo, crear una nota, programar un recordatorio), anotando aciertos de llamada a herramientas, tiempo y reparto CPU/GPU. Como en el capítulo 4: medir velocidad sin leer el resultado engaña.
+
+## Instalación: la vía corta y sus trampas
+
+- `ollama launch openclaw` instala OpenClaw, configura Ollama como proveedor y arranca el Gateway. No fija la longitud de contexto: hay que ponerla nosotros.
+- OpenClaw habla con la API nativa de Ollama en `http://127.0.0.1:11434`. **Nunca** la dirección `/v1` compatible con OpenAI: rompe las llamadas a herramientas.
+- Requiere Node.js reciente (24.16+ en la línea 24, o 26.1+): comprobar `node --version` en Mint antes de empezar, es un buen «error frecuente» para el capítulo.
+- La búsqueda web que el lanzador activa con modelos locales exige `ollama signin`: en el curso, desactivarla o explicarla, porque rompe el «todo local» del principio.
+
+## Seguridad: el orden importa
+
+La propia documentación de OpenClaw avisa de que con modelos pequeños el riesgo de inyección de instrucciones (que un texto que el agente lee le ordene hacer otra cosa) es alto, y el sandbox viene desactivado por defecto: el agente puede ejecutar comandos como nuestro usuario. Por eso la prueba se hace por fases, y así se contará en el capítulo:
+
+1. **Sin canales**: solo terminal/web local, carpeta de trabajo acotada y vacía de cosas importantes, aprobaciones de herramientas activadas.
+2. **Sandbox activado** (Docker, que ya tenemos del capítulo 5) antes de darle ficheros reales.
+3. **Un canal** (Telegram, por ejemplo) solo al final, con emparejamiento de remitente aprobado; nada de conectar WhatsApp el primer día.
+4. Nada de correo o web sin filtrar con el modelo pequeño hasta medir cómo se comporta: es justo el caso que la documentación desaconseja.
+
+## Qué anotar para el diario de uso
+
+- Fecha, versión de OpenClaw y de Ollama, modelo y contexto exactos.
+- `ollama ps` en cada prueba: tamaño cargado y reparto CPU/GPU.
+- Las tareas que salieron, las que no, y los fallos literales (llamadas a herramientas mal formadas, bucles, etc.).
+- Crédito: OpenClaw es de Peter Steinberger, licencia MIT; citar su documentación y la de Ollama en «Para saber más».
+
+## Referencias consultadas el 21/12/2026
+
+- Documentación de OpenClaw sobre modelos locales y seguridad, resumida en: https://clawdocs.org/guides/local-models
+- Guía de modelos locales para OpenClaw (recetas por memoria, tamaños y licencias): https://solorack.com/es/blog/best-local-models-for-openclaw/
+- Guía de OpenClaw con Ollama (contexto de 64k, sandbox desactivado por defecto, Node): https://hearthscale.com/blog/openclaw-local-model
+- Qué es OpenClaw (autor, licencia MIT, origen como Clawdbot en noviembre de 2025): https://www.datacamp.com/es/blog/what-is-openclaw
