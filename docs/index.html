@@ -201,14 +201,18 @@ footer{max-width:44rem;margin:0 auto;padding:1rem;color:#5a6b7a;font-size:.9rem}
 <h2 id="capitulo-1-posibles-usos-de-un-asistente-agente-con-ia-local--1-1-que-necesitamos-para-construir-un-sistema-de-ia-local">1.1. ¿Qué necesitamos para construir un sistema de IA local?</h2>
 <p>Un sistema de IA local no es solo «un ChatGPT sin internet». Es un conjunto de piezas que podemos combinar:</p>
 <ol>
-<li><strong>El modelo</strong>: el programa de IA que genera texto, código o respuestas a partir de una instrucción. Ejemplos de familias de modelos abiertos son Llama, de Meta; Qwen, de Alibaba; Gemma, de Google DeepMind; y Mistral, de la empresa francesa Mistral AI. Otras familias conocidas, como Claude, de Anthropic, o GPT, de OpenAI, no se pueden descargar: solo se usan a través de internet, pagando o con límites. En el capítulo 4 veremos cómo elegir entre los descargables y qué <button class="termino" data-termino="Licencia">licencia</button> tiene cada uno.</li>
+<li>
+<p><strong>El modelo</strong>: el programa de IA que genera texto, código o respuestas a partir de una instrucción. Ejemplos de familias de modelos abiertos son Llama, de Meta; Qwen, de Alibaba; Gemma, de Google DeepMind; y Mistral, de la empresa francesa Mistral AI. Otras familias conocidas, como Claude, de Anthropic, o GPT, de OpenAI, no se pueden descargar: solo se usan a través de internet, pagando o con límites. En el capítulo 4 veremos cómo elegir entre los descargables y qué <button class="termino" data-termino="Licencia">licencia</button> tiene cada uno.</p>
+<p>Conviene entender de dónde salen los modelos que usaremos: las empresas entrenan modelos enormes y, de vez en cuando, <strong>liberan</strong> algunos —publican sus pesos para que cualquiera los descargue y los ejecute en su equipo—. Esos modelos liberados son los que usamos en este curso: sin ellos no habría IA local. Liberar no siempre significa «sin condiciones»: cada uno lleva una licencia que dice qué se puede hacer con él, y la revisaremos al elegir.</p>
+</li>
+<li>
+<p><strong>El <button class="termino" data-termino="Motor de inferencia">motor de inferencia</button></strong>: el programa que carga el modelo y lo ejecuta en nuestro hardware, por ejemplo <button class="termino" data-termino="Ollama">Ollama</button> o <button class="termino" data-termino="llama.cpp">llama.cpp</button>.</p>
+</li>
+<li><strong>La interfaz</strong>: la ventana desde la que hablamos con él, por ejemplo una <button class="termino" data-termino="Terminal">terminal</button>, una web local o <button class="termino" data-termino="VS Code">VS Code</button>.</li>
+<li><strong>El <button class="termino" data-termino="Contexto / ventana de contexto">contexto</button> y la memoria</strong>: documentos, notas o datos que le damos para que responda sobre nuestro caso concreto.</li>
+<li><strong>Las herramientas</strong>: acciones que puede pedir que se ejecuten, como buscar en archivos, consultar <button class="termino" data-termino="Home Assistant">Home Assistant</button> o lanzar un programa.</li>
+<li><strong>El <button class="termino" data-termino="Agente">agente</button></strong>: la lógica que decide qué pasos dar, qué <button class="termino" data-termino="Herramienta (tool)">herramienta</button> usar, comprueba el resultado y continúa hasta terminar una tarea.</li>
 </ol>
-<p>Conviene entender de dónde salen los modelos que usaremos: las empresas entrenan modelos enormes y, de vez en cuando, <strong>liberan</strong> algunos —publican sus pesos para que cualquiera los descargue y los ejecute en su equipo—. Esos modelos liberados son los que usamos en este curso: sin ellos no habría IA local. Liberar no siempre significa «sin condiciones»: cada uno lleva una licencia que dice qué se puede hacer con él, y la revisaremos al elegir.
-2. <strong>El <button class="termino" data-termino="Motor de inferencia">motor de inferencia</button></strong>: el programa que carga el modelo y lo ejecuta en nuestro hardware, por ejemplo <button class="termino" data-termino="Ollama">Ollama</button> o <button class="termino" data-termino="llama.cpp">llama.cpp</button>.
-3. <strong>La interfaz</strong>: la ventana desde la que hablamos con él, por ejemplo una <button class="termino" data-termino="Terminal">terminal</button>, una web local o <button class="termino" data-termino="VS Code">VS Code</button>.
-4. <strong>El <button class="termino" data-termino="Contexto / ventana de contexto">contexto</button> y la memoria</strong>: documentos, notas o datos que le damos para que responda sobre nuestro caso concreto.
-5. <strong>Las herramientas</strong>: acciones que puede pedir que se ejecuten, como buscar en archivos, consultar <button class="termino" data-termino="Home Assistant">Home Assistant</button> o lanzar un programa.
-6. <strong>El <button class="termino" data-termino="Agente">agente</button></strong>: la lógica que decide qué pasos dar, qué <button class="termino" data-termino="Herramienta (tool)">herramienta</button> usar, comprueba el resultado y continúa hasta terminar una tarea.</p>
 <p>Conviene distinguir tres niveles:</p>
 <table>
 <thead>
