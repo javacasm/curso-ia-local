@@ -2,9 +2,18 @@
 
 ## 0.0 ¿De qué va este curso?
 
-En este curso queremos aprender a montar un agente de IA local, sin necesidad de que nuestros datos o ficheros salgan de nuestro ordenador. También el procesamiento y hasta el cerebro de la IA estará en nuestro ordenador, usando recursos de procesamiento locales.
+En este curso queremos aprender a montar un agente de IA local, algo de lo que todo el mundo habla. Vamos a explicarlo despacio:
+* Un agente, es un asistente que utiliza IA para resolver tareas que le proponemos
+* Local: sin necesidad de que nuestros datos o ficheros salgan de nuestro ordenador. También el procesamiento y hasta el cerebro de la IA estará en nuestro ordenador, usando recursos de procesamiento locales.
 
 Para ello necesitaremos aprender muchas cosas, ... pero no te preocupes, lo hemos diseñado para comenzar desde 0.
+
+Realmente este contenido es un diario cómo he ido aprendiendo y montando todo el sistema, paso a paso. Por eso es un camino personal, pero creo que puede ser útil a quien quiera intentarlo.
+
+Soy un usuario bastante intensivo de IA y llevaba tiempo con la idea de montar un sistema de IA local. Pero fue al trabajar con Muse (el asistente de Meta) que vi realmente su potencial. Ahora ya quiero tener un asistente disponible que me ayude todo el tiempo, pero quiero el máximo de privacidad y el máximo de disponibilidad, sin cuotas.
+
+Como todo lo relacionado con la tecnología es algo que cambia muy rápido, tan rápido que a medida que lo iba montando iban cambiando cosas. Eso no quiere decir que ya no sirva, todo lo que vayas aprendiendo te será útil más adelante, cuando tu sistema evolucione y crezca.
+
 
 ## 0.1. Para quién es este curso
 
@@ -62,15 +71,27 @@ Un poco más de detalle, sin perder la sencillez:
 - **¿Por qué hay dos memorias, RAM y VRAM?** Porque son mesas de trabajo distintas: la RAM sirve al procesador general y la VRAM, a la tarjeta gráfica, que necesita mover datos mucho más deprisa y en paralelo. La VRAM suele ser más rápida, pero viene soldada a la tarjeta y no se puede ampliar; la RAM, en muchos equipos, sí. En los Mac con chip de Apple no hay dos mesas: procesador y gráfica comparten una sola memoria, llamada **memoria unificada**.
 - **Arquitectura** es el «idioma» que entiende un procesador: las instrucciones que sabe ejecutar. Las dos grandes en ordenadores son **x86-64** (Intel y AMD de toda la vida) y **ARM** (móviles, Raspberry Pi y Mac actuales). Un programa compilado para una arquitectura no funciona tal cual en la otra; por eso, al descargar herramientas, a veces hay que elegir la versión adecuada. También oirás hablar de **RISC-V**, una arquitectura abierta que está creciendo en placas y microcontroladores.
 
+[!todo] Comentar las características de ordenadores como el típico MacBook o mi portatil Lenovo 
+
+[!todo] Añadir referencia a las diferencias y similitudes de un teléfono móvil o tablet con el PC.
+
+[!todo] ¿Son adecuados los dispositivos móviles para meterles una IA local?
+
 En el capítulo 2 veremos cómo saber qué piezas tiene tu equipo. No necesitas memorizar nada ahora.
 
 ## 0.4. Programas, aplicaciones y sistema operativo
 
 Un **programa** o **aplicación** es una herramienta que hace algo: el navegador, un editor de texto o el programa que ejecutará nuestro modelo de IA.
 
+[!todo] No enlazar "herramienta" con el glosario, mejor hacerlo cuando se hable de las tools de los agentes
+
 El **sistema operativo** es el programa principal que organiza todo el ordenador: Windows, macOS o Linux. Es quien abre programas, guarda archivos y habla con el teclado, la pantalla y la tarjeta gráfica.
 
 Linux merece una frase aparte: no es un único sistema, sino una familia. El núcleo —el **kernel**, creado por Linus Torvalds en 1991— es común, y sobre él cada comunidad construye su **distribución**: Ubuntu, Debian, Fedora, Arch o Linux Mint, que es la del equipo de referencia de este curso. Cada distribución tiene además sus **versiones** (por ejemplo, Linux Mint 22 o Ubuntu 24.04), que se suceden cada cierto tiempo. Cuando un paso dependa de la distribución, lo diremos; casi todo lo del curso funciona igual en cualquiera.
+
+[!todo] Comentar los sistemas operativos de móviles y tablets
+
+[!todo] Dejar claro que el sistema operativo no siempre viene determinado por el hardware y comentar los sistemas operativos disponibles para los sistemas de los que hemos hablado
 
 **Instalar** un programa significa dejarlo preparado en el disco para poder abrirlo cuando queramos. **Descargar** es traer un archivo desde internet. Son cosas distintas: primero se descarga y después, a veces, se instala.
 
@@ -104,6 +125,9 @@ No te preocupes por la diferencia: cuando un paso dependa del sistema operativo,
 
 La **terminal** es una ventana en la que damos órdenes escritas al ordenador. En vez de hacer clic en botones, escribimos una frase corta y pulsamos **Intro** (también llamada Enter o Return).
 
+[!todo] Incluir imagen de un terminal
+[!todo] referir otros términos similares: consola, ¿pantallita negra?
+
 Cada orden escrita se llama **comando**. Por ejemplo, este comando pregunta qué tarjeta gráfica NVIDIA hay y cuánta memoria tiene:
 
 ```bash
@@ -112,10 +136,10 @@ nvidia-smi --query-gpu=name,memory.total --format=csv
 
 No necesitas entenderlo todavía. En el curso, cada comando irá acompañado de:
 
-1. para qué sirve, en lenguaje normal;
-2. dónde hay que escribirlo;
-3. qué resultado deberías ver;
-4. qué hacer si aparece un error.
+1. Para qué sirve, en lenguaje normal;
+2. Dónde hay que escribirlo;
+3. Qué resultado deberías ver;
+4. Qué hacer si aparece un error.
 
 ### Reglas de seguridad con comandos
 
@@ -123,6 +147,7 @@ No necesitas entenderlo todavía. En el curso, cada comando irá acompañado de:
 - No pegues en la terminal comandos que te dé una página desconocida sin entenderlos. Un comando puede borrar archivos o cambiar el sistema.
 - Si un comando pide tu contraseña, es normal que **no se vean asteriscos ni letras** mientras escribes. Es una medida de seguridad: escribe la contraseña y pulsa Intro.
 - Si algo sale mal, no pasa nada por parar. Copia el mensaje de error completo: ese texto es la mejor pista para arreglarlo.
+[!todo] Incluir cómo detener la ejecución de un comando
 
 ## 0.7. Copiar y pegar
 
@@ -141,15 +166,21 @@ La **red local** es la red de tu casa o tu aula: tu ordenador, tu móvil, la imp
 
 Decimos que algo funciona **en local** cuando se ejecuta en tu propio equipo, sin enviar los datos a un servidor de una empresa en internet. Nuestro asistente será local: el modelo de IA vivirá en tu ordenador.
 
+[!todo] Incluir revisado este texto: Un servidor no es otra cosa que otro ordenador que está conectado a través de Internet y al que te conecta de alguna forma para que realice algún trabajo por tí.
+
 Ojo: descargar el modelo la primera vez sí necesita internet, igual que descargar un programa. Después podrá trabajar sin conexión.
 
-## 0.9. Qué es la inteligencia artificial de este curso
+## 0.9. A qué nos referimos con Inteligencia Artificial en este curso
 
 Cuando decimos **modelo de IA** o **modelo de lenguaje**, nos referimos a un archivo grande, entrenado con muchísimo texto, que ha aprendido a predecir qué palabras vienen después de otras. Al hacerlo muy bien, parece que conversa, resume, traduce o programa.
 
 No es una persona, no tiene conciencia y no «sabe» como sabemos nosotros. Puede equivocarse e inventarse datos con total seguridad aparente. Por eso aprenderemos también a comprobar sus respuestas.
 
 Un **asistente** es ese modelo rodeado de una interfaz cómoda y de instrucciones para una tarea. Un **agente** es un asistente al que además le damos herramientas para actuar: buscar en archivos, descargar una revista o encender una luz, siempre con los permisos que decidamos.
+
+[!todo] Conectar este "herramientas" con el glosario
+
+[!todo] Incluir algún comentario sobre los modelos generadores de imágenes o vídeo
 
 ## 0.10. Actividad del capítulo
 
@@ -170,6 +201,7 @@ No hace falta que sepas hacer nada más por ahora. De eso se encarga el curso.
 ## Para saber más
 
 - **Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan Gomez, Łukasz Kaiser e Illia Polosukhin** (Google): «Attention Is All You Need» (2017), el artículo que presentó el Transformer, la arquitectura de casi todos los modelos de lenguaje actuales. <https://arxiv.org/abs/1706.03762>
+[!todo] Buscas una referencia o vídeo de un nivel más adecuado al curso para ilustrar estos conceptos. Dejar la referencia para un nivel más avanzado
 - **Andrej Karpathy**: sus vídeos y cursos gratuitos —como *Neural Networks: Zero to Hero*— son una de las mejores puertas de entrada a cómo funcionan las redes neuronales por dentro. <https://karpathy.ai>
 - **3Blue1Brown (Grant Sanderson)**: serie visual sobre redes neuronales y Transformers, ideal para ver las ideas antes de leer las fórmulas. <https://www.3blue1brown.com>
 
