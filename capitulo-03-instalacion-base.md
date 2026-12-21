@@ -352,6 +352,11 @@ Esta API es la puerta por la que entrarán, en capítulos posteriores, la interf
 Conviene no confundir dos ajustes distintos:
 
 - **El modo gráfico es permanente.** En Linux Mint, `sudo prime-select on-demand` queda guardado y sobrevive a los reinicios; solo cambia si lo cambiamos. También se puede cambiar sin terminal: el **applet NVIDIA Prime** de la bandeja del sistema muestra qué gráfica manda y permite elegir modo desde su menú —pide contraseña y reiniciar—. Si el icono no aparece, el paquete se llama `nvidia-prime-applet`. Otra vía gráfica es la página **PRIME Profiles** de NVIDIA X Server Settings, cuando está instalada.
+
+![Menú del applet NVIDIA Prime en Linux Mint, con el perfil activo «NVIDIA a petición»](images/modo-grafico-mint-applet.png)
+
+*Figura 3.1. El applet NVIDIA Prime en Linux Mint: arriba, la gráfica integrada; «Perfil activo: NVIDIA a petición» es el modo híbrido (`on-demand`) que recomendamos; debajo, las opciones para cambiar a solo integrada o a NVIDIA rendimiento.*
+
 - **El perfil de energía es otra cosa.** Ahorro de energía, Balanceado y Rendimiento regulan cuánto puede gastar el equipo —límites de potencia y ventiladores—, pero no encienden ni apagan la tarjeta dedicada. En Ahorro, Ollama seguirá usando la GPU, con un techo de potencia más bajo y algo más lento. Para medir velocidad, Rendimiento y equipo enchufado; para el día a día, Balanceado basta.
 
 En **Windows** el equivalente al modo híbrido se llama **Optimus**: en Lenovo Vantage, «Modo híbrido» activado equivale a nuestro `on-demand` y desactivado deja la dedicada mandando también en pantalla, como el modo NVIDIA de Mint. Los perfiles de energía son los planes de Windows y los modos térmicos del fabricante —en muchos Legion, Fn+Q alterna silencioso, equilibrado y rendimiento—. Ollama en Windows usa la dedicada sin tocar nada mientras el modo híbrido o el dedicado estén activos.
