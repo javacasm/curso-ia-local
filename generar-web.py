@@ -179,11 +179,11 @@ footer{max-width:44rem;margin:0 auto;padding:1rem;color:#5a6b7a;font-size:.9rem}
 </style>
 </head>
 <body>
-<header><span class="titulo">Asistente/agente con IA local · v0.4</span>
+<header><span class="titulo">Asistente/agente con IA local · v0.4.1</span>
 <button id="boton-indice" aria-label="Abrir índice">☰ Índice</button></header>
 <nav id="indice"><h2>Contenidos</h2>{{NAV}}</nav>
 <main>{{CUERPO}}</main>
-<footer>Versión 0.4, documento en construcción (6 de 16 capítulos). Será 0.9 con todos los capítulos redactados y 1.0 tras la revisión completa. Curso de Jose Antonio Vacas (@javacasm), licencia CC BY-SA 4.0.
+<footer>Versión 0.4.1, documento en construcción (6 de 16 capítulos). Será 0.9 con todos los capítulos redactados y 1.0 tras la revisión completa. Curso de Jose Antonio Vacas (@javacasm), licencia CC BY-SA 4.0.
 Fuentes en <a href="https://github.com/javacasm/curso-ia-local">github.com/javacasm/curso-ia-local</a>.</footer>
 <div id="popup" role="dialog" aria-live="polite">
 <button class="cerrar" aria-label="Cerrar">×</button>
