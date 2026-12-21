@@ -145,16 +145,22 @@ PLANTILLA = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Asistente/agente con IA local</title>
 <style>
-:root{--azul:#14508c;--azul-claro:#e8f1fa;--texto:#1c2733;--fondo:#fdfefe}
+:root{--azul:#14508c;--azul-claro:#e8f1fa;--texto:#1c2733;--fondo:#fdfefe;--superficie:#fff;--borde:#d7e3ef;--ejemplo:#eef2f6;--idea:#e6f4fb;--aviso:#fdf3e0;--pie:#5a6b7a}
+html[data-tema="oscuro"]{--azul:#7db8ec;--azul-claro:#16324f;--texto:#e6eef6;--fondo:#0d1622;--superficie:#13202f;--borde:#27435f;--ejemplo:#16283c;--idea:#12304a;--aviso:#3a2f16;--pie:#9db4c8}
 *{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;color:var(--texto);background:var(--fondo);line-height:1.65}
 header{position:sticky;top:0;background:var(--azul);color:#fff;padding:.6rem 1rem;display:flex;justify-content:space-between;align-items:center;z-index:30}
 header .titulo{font-family:system-ui,sans-serif;font-weight:700}
-#boton-indice{background:#fff;color:var(--azul);border:0;border-radius:.5rem;padding:.45rem .9rem;font-size:1rem;cursor:pointer}
-nav#indice{position:fixed;top:0;left:0;height:100dvh;width:min(22rem,88vw);background:#fff;box-shadow:4px 0 18px rgba(0,0,0,.18);transform:translateX(-105%);transition:transform .25s;overflow:auto;padding:1rem;z-index:40;font-family:system-ui,sans-serif;font-size:.95rem}
+#boton-indice,#boton-tema{background:#fff;color:#14508c;border:0;border-radius:.5rem;padding:.45rem .9rem;font-size:1rem;cursor:pointer}
+.cabecera-botones{display:flex;gap:.5rem}
+.portada{text-align:center;margin:1rem 0 2rem}
+.portada img{border-radius:.8rem;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+html[data-tema="oscuro"] .portada-clara{display:none}
+html:not([data-tema="oscuro"]) .portada-oscura{display:none}
+nav#indice{position:fixed;top:0;left:0;height:100dvh;width:min(22rem,88vw);background:var(--superficie);color:var(--texto);box-shadow:4px 0 18px rgba(0,0,0,.18);transform:translateX(-105%);transition:transform .25s;overflow:auto;padding:1rem;z-index:40;font-family:system-ui,sans-serif;font-size:.95rem}
 #cerrar-indice{float:right;background:none;border:0;font-size:1.4rem;line-height:1;cursor:pointer;color:var(--azul)}
 #velo{position:fixed;inset:0;background:rgba(10,30,60,.35);z-index:39;display:none}
 #velo.visible{display:block}
-@media(min-width:1100px){nav#indice{transform:none;box-shadow:none;border-right:1px solid #d7e6f5;width:19rem}main{margin-left:19rem}#boton-indice,#cerrar-indice,#velo{display:none!important}}
+@media(min-width:1100px){nav#indice{transform:none;box-shadow:none;border-right:1px solid var(--borde);width:19rem}main{margin-left:19rem}#boton-indice,#cerrar-indice,#velo{display:none!important}}
 nav#indice.abierto{transform:none}
 nav#indice summary{cursor:pointer;padding:.45rem 0;font-weight:600}
 nav#indice ul{list-style:none;margin:.2rem 0 .6rem;padding-left:1rem}
@@ -165,36 +171,39 @@ h1{color:var(--azul);font-size:1.7rem;line-height:1.25}h2{color:var(--azul);marg
 section.capitulo{border-top:3px solid var(--azul-claro);padding-top:1rem;margin-top:2.5rem}
 table{border-collapse:collapse;width:100%;font-size:.92rem;display:block;overflow-x:auto}
 th{background:var(--azul);color:#fff;padding:.4rem .6rem;text-align:left}
-td{border-bottom:1px solid #d7e3ef;padding:.4rem .6rem;vertical-align:top}
+td{border-bottom:1px solid var(--borde);padding:.4rem .6rem;vertical-align:top}
 .caja{border-radius:.6rem;padding:.8rem 1rem;overflow-x:auto;font-size:.92rem}
 pre.caja{white-space:pre-wrap;word-break:break-word}
 .caja.comando{background:#123a63;color:#eaf3fc}
 .caja.codigo{background:var(--azul-claro)}
-.caja.ejemplo{background:#eef2f6}
-blockquote.caja.idea{background:#e6f4fb;border-left:5px solid var(--azul);margin:1rem 0}
-blockquote.caja.aviso{background:#fdf3e0;border-left:5px solid #d99a26;margin:1rem 0}
+.caja.ejemplo{background:var(--ejemplo)}
+blockquote.caja.idea{background:var(--idea);border-left:5px solid var(--azul);margin:1rem 0}
+blockquote.caja.aviso{background:var(--aviso);border-left:5px solid #d99a26;margin:1rem 0}
 button.termino{background:none;border:0;border-bottom:2px dotted var(--azul);color:inherit;font:inherit;padding:0;cursor:pointer}
-#popup{position:fixed;left:50%;bottom:1rem;transform:translate(-50%,140%);transition:transform .25s;width:min(34rem,94vw);background:#fff;border:2px solid var(--azul);border-radius:.8rem;box-shadow:0 8px 30px rgba(0,0,0,.25);padding:1rem 1.1rem;z-index:50}
+#popup{position:fixed;left:50%;bottom:1rem;transform:translate(-50%,140%);transition:transform .25s;width:min(34rem,94vw);background:var(--superficie);border:2px solid var(--azul);border-radius:.8rem;box-shadow:0 8px 30px rgba(0,0,0,.25);padding:1rem 1.1rem;z-index:50}
 #popup.visible{transform:translate(-50%,0)}
 #popup h3{margin:.1rem 0 .4rem;color:var(--azul)}
 #popup .cerrar{float:right;border:0;background:none;font-size:1.3rem;cursor:pointer}
 img{max-width:100%;height:auto}
-footer{max-width:44rem;margin:0 auto;padding:1rem;color:#5a6b7a;font-size:.9rem}
+footer{max-width:44rem;margin:0 auto;padding:1rem;color:var(--pie);font-size:.9rem}
 </style>
 </head>
 <body>
-<header><span class="titulo">Asistente/agente con IA local · v0.4.7</span>
-<button id="boton-indice" aria-label="Abrir índice">☰ Índice</button></header>
+<header><span class="titulo">Asistente/agente con IA local · v0.4.8</span>
+<span class="cabecera-botones"><button id="boton-tema" aria-label="Cambiar tema claro u oscuro">🌙</button><button id="boton-indice" aria-label="Abrir índice">☰ Índice</button></span></header>
 <div id="velo"></div>
 <nav id="indice"><button id="cerrar-indice" aria-label="Cerrar índice">✕</button><h2>Contenidos</h2>{{NAV}}</nav>
-<main>{{CUERPO}}</main>
-<footer>Versión 0.4.7, documento en construcción (6 de 16 capítulos). Será 0.9 con todos los capítulos redactados y 1.0 tras la revisión completa. Curso de Jose Antonio Vacas (@javacasm), licencia CC BY-SA 4.0.
+<main><div class="portada"><img class="portada-clara" src="../images/portada-curso-ia-local.webp" alt="Portada del curso: adolescente con su ordenador, un robot a medio montar y una impresora 3D"><img class="portada-oscura" src="../images/portada-alternativa-hacker.webp" alt="Portada oscura del curso: puesto de trabajo con pantallas de terminal y código"></div>{{CUERPO}}</main>
+<footer>Versión 0.4.8, documento en construcción (6 de 16 capítulos). Será 0.9 con todos los capítulos redactados y 1.0 tras la revisión completa. Curso de Jose Antonio Vacas (@javacasm), licencia CC BY-SA 4.0.
 Fuentes en <a href="https://github.com/javacasm/curso-ia-local">github.com/javacasm/curso-ia-local</a>.</footer>
 <div id="popup" role="dialog" aria-live="polite">
 <button class="cerrar" aria-label="Cerrar">×</button>
 <h3 id="popup-titulo"></h3><div id="popup-texto"></div><p id="popup-enlace"></p></div>
 <script>
 const GLOSARIO={{GLOSARIO}};
+const aplicarTema=t=>{document.documentElement.dataset.tema=t;document.getElementById('boton-tema').textContent=t==='oscuro'?'☀️':'🌙';try{localStorage.setItem('tema-curso',t)}catch(e){}};
+aplicarTema((()=>{try{return localStorage.getItem('tema-curso')}catch(e){return null}})()||(matchMedia('(prefers-color-scheme: dark)').matches?'oscuro':'claro'));
+document.getElementById('boton-tema').addEventListener('click',()=>aplicarTema(document.documentElement.dataset.tema==='oscuro'?'claro':'oscuro'));
 const indice=document.getElementById('indice'),velo=document.getElementById('velo');
 const cerrar=()=>{indice.classList.remove('abierto');velo.classList.remove('visible')};
 document.getElementById('boton-indice').addEventListener('click',()=>{indice.classList.toggle('abierto');velo.classList.toggle('visible',indice.classList.contains('abierto'))});
