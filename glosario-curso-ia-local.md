@@ -63,7 +63,7 @@ Este glosario crece con el curso. Cada vez que aparezca un término nuevo en un 
 | **nvidia-smi** | Comando oficial de NVIDIA para ver el modelo de la tarjeta gráfica, su VRAM y la versión del controlador. [↗](https://docs.nvidia.com/deploy/nvidia-smi/) | 2 |
 | **Ollama** | Programa que facilita descargar y ejecutar modelos de IA en local, y ofrecerlos a otras aplicaciones mediante una API. [↗](https://ollama.com/) | 1, 3 |
 | **Open WebUI** | Interfaz web local, parecida a un chat, para hablar con los modelos que ejecuta Ollama. [↗](https://docs.openwebui.com/) | 5 |
-| **Parámetro** | Cada uno de los números internos que el modelo ajustó al entrenar. Su cantidad da una idea de su capacidad y de la memoria que ocupa. [↗](https://en.wikipedia.org/wiki/Parameter_%28machine_learning%29) | 4 |
+| **Parámetro** | Cada uno de los números internos que el modelo ajustó al entrenar. Su cantidad da una idea de su capacidad y de la memoria que ocupa. [↗](https://en.wikipedia.org/wiki/Parameter_%28machine_learning%29) | 0, 4 |
 | **Parámetros (B)** | Números internos que el modelo ajustó al entrenar. Se cuentan en miles de millones: un modelo 8B tiene unos 8.000 millones. [↗](https://en.wikipedia.org/wiki/Parameter_%28machine_learning%29) | 2 |
 | **PDF** | Formato de documento que se ve igual en cualquier equipo. Las publicaciones de Raspberry Pi Press se descargan en este formato. [↗](https://es.wikipedia.org/wiki/PDF) | 1 |
 | **Perfil de modelo** | Combinación guardada de un modelo base, su instrucción del sistema y ajustes como la temperatura. Permite tener varios asistentes sobre el mismo modelo. [↗](https://docs.openwebui.com/features/models/system-prompts-and-parameters/) | 5 |

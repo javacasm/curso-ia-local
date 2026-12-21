@@ -75,7 +75,7 @@ Dos ejemplos reales para aterrizarlo. Un **MacBook** típico lleva un chip de Ap
 
 ¿Y el móvil o la tableta? Por dentro son primos del ordenador: también tienen procesador (casi siempre ARM), memoria RAM, disco y gráfica, todo apretado en una sola pieza para gastar poca batería. La diferencia no es de naturaleza, es de tamaño y de permiso: menos memoria, menos refrigeración —se calientan y bajan el ritmo— y sistemas que no dejan instalar lo que queramos.
 
-Por eso, ¿sirven para IA local? Para modelos muy pequeños, sí: hay aplicaciones que ejecutan modelos de 1.000–3.000 millones de parámetros en el teléfono y responden sin conexión, despacio. Pero para el asistente de este curso —que además leerá documentos, descargará revistas y moverá la domótica— el sitio natural es el ordenador. El móvil será su mando a distancia: le pediremos cosas desde él, pero quien pensará será el equipo de casa.
+Por eso, ¿sirven para IA local? Para modelos muy pequeños, sí: hay aplicaciones que ejecutan modelos pequeños en el teléfono. El tamaño de un modelo se mide en **parámetros**: los números internos que ajustó al entrenar, como los mandos de una mesa de mezclas gigante. Se cuentan en miles de millones —la «B» de los nombres viene del inglés *billion*—: en el móvil caben modelos de 1.000–3.000 millones de parámetros (1B–3B) y responden sin conexión, despacio. Pero para el asistente de este curso —que además leerá documentos, descargará revistas y moverá la domótica— el sitio natural es el ordenador. El móvil será su mando a distancia: le pediremos cosas desde él, pero quien pensará será el equipo de casa.
 
 En el capítulo 2 veremos cómo saber qué piezas tiene tu equipo. No necesitas memorizar nada ahora.
 
@@ -172,6 +172,8 @@ Ojo: descargar el modelo la primera vez sí necesita internet, igual que descarg
 ## 0.9. A qué nos referimos con Inteligencia Artificial en este curso
 
 Cuando decimos **modelo de IA** o **modelo de lenguaje**, nos referimos a un archivo grande, entrenado con muchísimo texto, que ha aprendido a predecir qué palabras vienen después de otras. Al hacerlo muy bien, parece que conversa, resume, traduce o programa.
+
+Su tamaño se mide en **parámetros**, los números internos que el entrenamiento fue ajustando hasta que el modelo aprendió a predecir bien. Más parámetros suele significar más capacidad, pero también más memoria para guardarlo y más trabajo para ejecutarlo. Para situarse: un modelo de móvil tiene 1.000–3.000 millones (1B–3B); el que usaremos en este curso, unos 8.000 millones (8B), que cabe en una tarjeta gráfica doméstica; y los modelos gigantes de las empresas llegan a cientos de miles de millones, por eso viven en sus servidores y no en casa. En el capítulo 4 veremos cómo elegir tamaño según el equipo.
 
 No es una persona, no tiene conciencia y no «sabe» como sabemos nosotros. Puede equivocarse e inventarse datos con total seguridad aparente. Por eso aprenderemos también a comprobar sus respuestas.
 
