@@ -66,6 +66,8 @@ La plantilla se prepara desde el principio y se prueba con los capítulos ya red
 
 ## Estado
 
+Versión del libro: **0.4**. Será 0.9 cuando estén redactados todos los capítulos y 1.0 tras la revisión completa.
+
 Completación del libro: **6 de 16 capítulos redactados (38 %)**. Los capítulos 0 a 5 están al 100 % de redacción; quedan prácticas opcionales pendientes en el 4 (visión con `gemma3:4b` y Muse Glimmer 1.5) y en el 5 (instalar Open WebUI y crear los perfiles).
 
 - Capítulo 0: segunda versión redactada, para nivel inicial muy bajo.
