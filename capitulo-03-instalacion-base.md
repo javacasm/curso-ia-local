@@ -347,6 +347,15 @@ Esta API es la puerta por la que entrarán, en capítulos posteriores, la interf
 - **Se queda sin memoria al cargar.** El modelo no cabe con ese contexto. Prueba un modelo menor, por ejemplo `qwen3:4b`, o cierra programas que ocupen la tarjeta gráfica.
 - **La API no responde.** Comprueba que el servicio está en marcha; en Linux, `systemctl status ollama`. En Windows y macOS, mira si la aplicación está abierta en la bandeja o la barra de menús.
 
+### Modo gráfico, perfil de energía y Windows
+
+Conviene no confundir dos ajustes distintos:
+
+- **El modo gráfico es permanente.** En Linux Mint, `sudo prime-select on-demand` queda guardado y sobrevive a los reinicios; solo cambia si lo cambiamos. También se puede cambiar sin terminal: el **applet NVIDIA Prime** de la bandeja del sistema muestra qué gráfica manda y permite elegir modo desde su menú —pide contraseña y reiniciar—. Si el icono no aparece, el paquete se llama `nvidia-prime-applet`. Otra vía gráfica es la página **PRIME Profiles** de NVIDIA X Server Settings, cuando está instalada.
+- **El perfil de energía es otra cosa.** Ahorro de energía, Balanceado y Rendimiento regulan cuánto puede gastar el equipo —límites de potencia y ventiladores—, pero no encienden ni apagan la tarjeta dedicada. En Ahorro, Ollama seguirá usando la GPU, con un techo de potencia más bajo y algo más lento. Para medir velocidad, Rendimiento y equipo enchufado; para el día a día, Balanceado basta.
+
+En **Windows** el equivalente al modo híbrido se llama **Optimus**: en Lenovo Vantage, «Modo híbrido» activado equivale a nuestro `on-demand` y desactivado deja la dedicada mandando también en pantalla, como el modo NVIDIA de Mint. Los perfiles de energía son los planes de Windows y los modos térmicos del fabricante —en muchos Legion, Fn+Q alterna silencioso, equilibrado y rendimiento—. Ollama en Windows usa la dedicada sin tocar nada mientras el modo híbrido o el dedicado estén activos.
+
 ## 3.11. Actividad del capítulo
 
 1. Instala Ollama con el método de tu sistema operativo.
@@ -365,6 +374,8 @@ Esta API es la puerta por la que entrarán, en capítulos posteriores, la interf
 - La API local en `http://localhost:11434` será la puerta para el resto de herramientas.
 
 ## Para saber más
+
+- **Equipo de Linux Mint**: applet NVIDIA Prime y modo bajo demanda en las notas de Linux Mint 20. https://www.linuxmint.com/rel_ulyana_mate_whatsnew.php
 
 - **Ollama** (equipo de Ollama y comunidad): documentación, biblioteca de modelos y referencia de su API local, en su web y su repositorio oficial.
 - **Georgi Gerganov y la comunidad ggml**: llama.cpp y la biblioteca ggml, el motor de código abierto que hace posible ejecutar modelos grandes en hardware modesto y que Ollama usa por dentro. <https://github.com/ggml-org/llama.cpp>
