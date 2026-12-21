@@ -17,8 +17,8 @@ El **nivel inicial es muy, muy bajo**: no se da por sabido programar, usar la te
 4. **Elegir modelos** — 100 % — tamaño, cuantización, ventana de contexto y modelos para chat, código, visión y embeddings.
 5. **Interfaz de chat local** — 100 % — Open WebUI u otra interfaz, instrucciones del sistema, perfiles y gestión de conversaciones.
 6. **Trabajar con nuestros documentos (RAG)** — 0 % — indexar PDF, apuntes y webs guardadas para preguntar sobre ellos sin subirlos a internet.
-7. **Herramientas y agentes** — 0 % — llamada a funciones, MCP, permisos, límites y seguridad cuando el modelo puede actuar.
-8. **Asistente personal** — 0 % — archivos, notas, tareas, calendario/correo en local cuando sea posible, voz a texto y texto a voz.
+7. **Herramientas y agentes** — 0 % — llamada a funciones, MCP, permisos, límites y seguridad cuando el modelo puede actuar; OpenClaw como plataforma de agente personal en local.
+8. **Asistente personal** — 0 % — archivos, notas, tareas, calendario/correo en local cuando sea posible, voz a texto y texto a voz; canales de mensajería con OpenClaw.
 9. **Programación asistida en local** — 0 % — integración con VS Code, autocompletado, explicación y revisión de código, agentes de programación.
 10. **Domótica con Home Assistant** — 0 % — control por lenguaje natural y asistente de voz local.
 11. **Desarrollo de aplicaciones con IA local** — 0 % — API de Ollama, Python/JavaScript, respuestas estructuradas y evaluación.
@@ -66,7 +66,7 @@ La plantilla se prepara desde el principio y se prueba con los capítulos ya red
 
 ## Estado
 
-Versión del libro: **0.4.11**. Será 0.9 cuando estén redactados todos los capítulos y 1.0 tras la revisión completa.
+Versión del libro: **0.4.12**. Será 0.9 cuando estén redactados todos los capítulos y 1.0 tras la revisión completa.
 
 Completación del libro: **6 de 16 capítulos redactados (38 %)**. Los capítulos 0 a 5 están al 100 % de redacción; quedan prácticas opcionales pendientes en el 4 (visión con `gemma3:4b` y Muse Glimmer 1.5) y en el 5 (instalar Open WebUI y crear los perfiles).
 
