@@ -150,7 +150,10 @@ html[data-tema="oscuro"]{--azul:#7db8ec;--azul-claro:#16324f;--texto:#e6eef6;--f
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--texto);background:var(--fondo);line-height:1.65}
 header{position:sticky;top:0;background:var(--azul);color:#fff;padding:.6rem 1rem;display:flex;justify-content:space-between;align-items:center;z-index:30}
 header .titulo{font-family:system-ui,sans-serif;font-weight:700}
-#boton-indice,#boton-tema{background:#fff;color:#14508c;border:0;border-radius:.5rem;padding:.45rem .9rem;font-size:1rem;cursor:pointer}
+#boton-indice,#boton-tema,.boton-letra{background:#fff;color:#14508c;border:0;border-radius:.5rem;padding:.45rem .9rem;font-size:1rem;cursor:pointer}
+.control-letra{display:flex;align-items:center;gap:.25rem;background:#fff;border-radius:.5rem;padding:.15rem .3rem}
+.control-letra .boton-letra{padding:.2rem .55rem}
+.control-letra .a{color:#14508c;font-weight:700;font-family:system-ui,sans-serif}
 .cabecera-botones{display:flex;gap:.5rem}
 .portada{text-align:center;margin:1rem 0 2rem}
 .portada img{border-radius:.8rem;box-shadow:0 6px 24px rgba(0,0,0,.18)}
@@ -189,12 +192,12 @@ footer{max-width:54rem;margin:0 auto;padding:1rem 1.4rem;color:var(--pie);font-s
 </style>
 </head>
 <body>
-<header><span class="titulo">Asistente/agente con IA local · v0.4.10</span>
-<span class="cabecera-botones"><button id="boton-tema" aria-label="Cambiar tema claro u oscuro">🌙</button><button id="boton-indice" aria-label="Abrir índice">☰ Índice</button></span></header>
+<header><span class="titulo">Asistente/agente con IA local · v0.4.11</span>
+<span class="cabecera-botones"><span class="control-letra"><button class="boton-letra" id="letra-menos" aria-label="Reducir tamaño de letra">−</button><span class="a">A</span><button class="boton-letra" id="letra-mas" aria-label="Aumentar tamaño de letra">+</button></span><button id="boton-tema" aria-label="Cambiar tema claro u oscuro">🌙</button><button id="boton-indice" aria-label="Abrir índice">☰ Índice</button></span></header>
 <div id="velo"></div>
 <nav id="indice"><button id="cerrar-indice" aria-label="Cerrar índice">✕</button><h2>Contenidos</h2>{{NAV}}</nav>
 <main><div class="portada"><img class="portada-clara" src="https://raw.githubusercontent.com/javacasm/curso-ia-local/main/images/portada-curso-ia-local.webp" alt="Portada del curso: adolescente con su ordenador, un robot a medio montar y una impresora 3D"><img class="portada-oscura" src="https://raw.githubusercontent.com/javacasm/curso-ia-local/main/images/portada-alternativa-hacker.webp" alt="Portada oscura del curso: puesto de trabajo con pantallas de terminal y código"></div>{{CUERPO}}</main>
-<footer>Versión 0.4.10, documento en construcción (6 de 16 capítulos). Será 0.9 con todos los capítulos redactados y 1.0 tras la revisión completa. Curso de Jose Antonio Vacas (@javacasm), licencia CC BY-SA 4.0.
+<footer>Versión 0.4.11, documento en construcción (6 de 16 capítulos). Será 0.9 con todos los capítulos redactados y 1.0 tras la revisión completa. Curso de Jose Antonio Vacas (@javacasm), licencia CC BY-SA 4.0.
 Fuentes en <a href="https://github.com/javacasm/curso-ia-local">github.com/javacasm/curso-ia-local</a>.</footer>
 <div id="popup" role="dialog" aria-live="polite">
 <button class="cerrar" aria-label="Cerrar">×</button>
@@ -204,6 +207,11 @@ const GLOSARIO={{GLOSARIO}};
 const aplicarTema=t=>{document.documentElement.dataset.tema=t;document.getElementById('boton-tema').textContent=t==='oscuro'?'☀️':'🌙';try{localStorage.setItem('tema-curso',t)}catch(e){}};
 aplicarTema((()=>{try{return localStorage.getItem('tema-curso')}catch(e){return null}})()||(matchMedia('(prefers-color-scheme: dark)').matches?'oscuro':'claro'));
 document.getElementById('boton-tema').addEventListener('click',()=>aplicarTema(document.documentElement.dataset.tema==='oscuro'?'claro':'oscuro'));
+let tamLetra=parseInt((()=>{try{return localStorage.getItem('letra-curso')}catch(e){return null}})())||100;
+const aplicarLetra=()=>{tamLetra=Math.min(140,Math.max(80,tamLetra));document.documentElement.style.fontSize=tamLetra+'%';try{localStorage.setItem('letra-curso',tamLetra)}catch(e){}};
+aplicarLetra();
+document.getElementById('letra-menos').addEventListener('click',()=>{tamLetra-=10;aplicarLetra()});
+document.getElementById('letra-mas').addEventListener('click',()=>{tamLetra+=10;aplicarLetra()});
 const indice=document.getElementById('indice'),velo=document.getElementById('velo');
 const cerrar=()=>{indice.classList.remove('abierto');velo.classList.remove('visible')};
 document.getElementById('boton-indice').addEventListener('click',()=>{indice.classList.toggle('abierto');velo.classList.toggle('visible',indice.classList.contains('abierto'))});
