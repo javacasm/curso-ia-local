@@ -39,3 +39,12 @@ número de versión al exportarse.
 ## Licencia
 
 CC BY-SA 4.0. Ver [LICENSE.md](LICENSE.md).
+
+## Tareas dentro del texto
+
+Para dejar una tarea anotada en un capítulo sin que se vea en el PDF ni en
+la web, escribe un comentario HTML en su propia línea:
+
+    <!-- TAREA: descripción de lo que hay que hacer -->
+
+Muse las recoge con `python3 listar-tareas.py`, las hace y borra la línea.
