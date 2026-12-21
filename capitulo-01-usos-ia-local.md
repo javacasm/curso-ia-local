@@ -4,7 +4,9 @@
 
 Un sistema de IA local no es solo «un ChatGPT sin internet». Es un conjunto de piezas que podemos combinar:
 
-1. **El modelo**: el programa de IA que genera texto, código o respuestas a partir de una instrucción. Ejemplos de familias de modelos abiertos son Llama, de Meta; Qwen, de Alibaba; Gemma, de Google DeepMind; y Mistral, de la empresa francesa Mistral AI. En el capítulo 4 veremos cómo elegir entre ellos y qué licencia tiene cada uno.
+1. **El modelo**: el programa de IA que genera texto, código o respuestas a partir de una instrucción. Ejemplos de familias de modelos abiertos son Llama, de Meta; Qwen, de Alibaba; Gemma, de Google DeepMind; y Mistral, de la empresa francesa Mistral AI. Otras familias conocidas, como Claude, de Anthropic, o GPT, de OpenAI, no se pueden descargar: solo se usan a través de internet, pagando o con límites. En el capítulo 4 veremos cómo elegir entre los descargables y qué licencia tiene cada uno.
+
+Conviene entender de dónde salen los modelos que usaremos: las empresas entrenan modelos enormes y, de vez en cuando, **liberan** algunos —publican sus pesos para que cualquiera los descargue y los ejecute en su equipo—. Esos modelos liberados son los que usamos en este curso: sin ellos no habría IA local. Liberar no siempre significa «sin condiciones»: cada uno lleva una licencia que dice qué se puede hacer con él, y la revisaremos al elegir.
 2. **El motor de inferencia**: el programa que carga el modelo y lo ejecuta en nuestro hardware, por ejemplo Ollama o llama.cpp.
 3. **La interfaz**: la ventana desde la que hablamos con él, por ejemplo una terminal, una web local o VS Code.
 4. **El contexto y la memoria**: documentos, notas o datos que le damos para que responda sobre nuestro caso concreto.

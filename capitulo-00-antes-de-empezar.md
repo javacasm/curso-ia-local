@@ -14,7 +14,39 @@ Solo supondremos que sabes encender un ordenador, abrir un navegador web y usar 
 
 Si ya tienes experiencia, puedes leer este capítulo rápidamente y usarlo como repaso. Si no la tienes, este capítulo es tu red de seguridad: vuelve a él siempre que una palabra o una pantalla te resulte extraña.
 
-## 0.2. Qué es un ordenador, en lo que nos importa
+## 0.2. Cómo leer este curso
+
+En el PDF final encontrarás cajas de colores con significados fijos:
+
+**Caja azul oscuro: comando.** Texto que se escribe o se pega en la terminal:
+
+```bash
+ollama ps
+```
+
+**Caja azul claro: código.** Parte de un programa que estamos construyendo:
+
+```python
+print("Hola, asistente")
+```
+
+> Idea clave: la **caja celeste con borde** guarda lo que conviene recordar de cada apartado.
+
+> Ojo: la **caja de aviso** marca precaución: algo que puede salir mal si no se hace con cuidado.
+
+Y la **caja gris azulada** muestra ejemplos y salidas esperadas, como rutas o lo que debería responder un comando:
+
+```text
+/home/ana/curso-ia-local
+```
+
+Además:
+
+- Las palabras nuevas se explican la primera vez que aparecen y se recogen en el **glosario** del final.
+- Cada capítulo termina con una actividad pequeña, un resumen y una sección «Para saber más» con referencias: este curso se apoya en el trabajo de mucha gente y queremos darles crédito y dejarte el camino para seguir leyendo en las fuentes originales.
+- Si un paso no te sale, no sigas de largo: casi todo en este curso se apoya en lo anterior. Vuelve al último paso que funcionó y revisa desde ahí.
+
+## 0.3. Qué es un ordenador, en lo que nos importa
 
 Para este curso nos basta una imagen sencilla:
 
@@ -24,9 +56,25 @@ Para este curso nos basta una imagen sencilla:
 - La **tarjeta gráfica o GPU** es un especialista en hacer muchos cálculos a la vez; por eso ayuda tanto con la inteligencia artificial.
 - La **VRAM** es la memoria propia de la tarjeta gráfica, su mesa de trabajo particular.
 
+Un poco más de detalle, sin perder la sencillez:
+
+- **Procesadores hay de varias familias.** En ordenadores personales mandan Intel (Core i3, i5, i7, i9 y los nuevos Core Ultra) y AMD (Ryzen 3, 5, 7 y 9): el número orienta sobre la gama, de básica a alta. Apple diseña los suyos para sus Mac (M1, M2, M3, M4…). Y en móviles, tabletas y placas como la Raspberry Pi se usan procesadores ARM, de empresas como Qualcomm o la propia Apple.
+- **¿Por qué hay dos memorias, RAM y VRAM?** Porque son mesas de trabajo distintas: la RAM sirve al procesador general y la VRAM, a la tarjeta gráfica, que necesita mover datos mucho más deprisa y en paralelo. La VRAM suele ser más rápida, pero viene soldada a la tarjeta y no se puede ampliar; la RAM, en muchos equipos, sí. En los Mac con chip de Apple no hay dos mesas: procesador y gráfica comparten una sola memoria, llamada **memoria unificada**.
+- **Arquitectura** es el «idioma» que entiende un procesador: las instrucciones que sabe ejecutar. Las dos grandes en ordenadores son **x86-64** (Intel y AMD de toda la vida) y **ARM** (móviles, Raspberry Pi y Mac actuales). Un programa compilado para una arquitectura no funciona tal cual en la otra; por eso, al descargar herramientas, a veces hay que elegir la versión adecuada. También oirás hablar de **RISC-V**, una arquitectura abierta que está creciendo en placas y microcontroladores.
+
 En el capítulo 2 veremos cómo saber qué piezas tiene tu equipo. No necesitas memorizar nada ahora.
 
-## 0.3. Archivos, carpetas y rutas
+## 0.4. Programas, aplicaciones y sistema operativo
+
+Un **programa** o **aplicación** es una herramienta que hace algo: el navegador, un editor de texto o el programa que ejecutará nuestro modelo de IA.
+
+El **sistema operativo** es el programa principal que organiza todo el ordenador: Windows, macOS o Linux. Es quien abre programas, guarda archivos y habla con el teclado, la pantalla y la tarjeta gráfica.
+
+Linux merece una frase aparte: no es un único sistema, sino una familia. El núcleo —el **kernel**, creado por Linus Torvalds en 1991— es común, y sobre él cada comunidad construye su **distribución**: Ubuntu, Debian, Fedora, Arch o Linux Mint, que es la del equipo de referencia de este curso. Cada distribución tiene además sus **versiones** (por ejemplo, Linux Mint 22 o Ubuntu 24.04), que se suceden cada cierto tiempo. Cuando un paso dependa de la distribución, lo diremos; casi todo lo del curso funciona igual en cualquiera.
+
+**Instalar** un programa significa dejarlo preparado en el disco para poder abrirlo cuando queramos. **Descargar** es traer un archivo desde internet. Son cosas distintas: primero se descarga y después, a veces, se instala.
+
+## 0.5. Archivos, carpetas y rutas
 
 Un **archivo** o fichero es una unidad guardada en el disco: una foto, un documento, un PDF o un programa.
 
@@ -52,15 +100,7 @@ C:\Users\Ana\Documentos\revistas\raspberry-pi_172.pdf
 
 No te preocupes por la diferencia: cuando un paso dependa del sistema operativo, daremos la versión para Linux, Windows y macOS.
 
-## 0.4. Programas, aplicaciones y sistema operativo
-
-Un **programa** o **aplicación** es una herramienta que hace algo: el navegador, un editor de texto o el programa que ejecutará nuestro modelo de IA.
-
-El **sistema operativo** es el programa principal que organiza todo el ordenador: Linux Mint, Windows o macOS. Es quien abre programas, guarda archivos y habla con el teclado, la pantalla y la tarjeta gráfica.
-
-**Instalar** un programa significa dejarlo preparado en el disco para poder abrirlo cuando queramos. **Descargar** es traer un archivo desde internet. Son cosas distintas: primero se descarga y después, a veces, se instala.
-
-## 0.5. Qué es la terminal y qué es un comando
+## 0.6. Qué es la terminal y qué es un comando
 
 La **terminal** es una ventana en la que damos órdenes escritas al ordenador. En vez de hacer clic en botones, escribimos una frase corta y pulsamos **Intro** (también llamada Enter o Return).
 
@@ -84,7 +124,7 @@ No necesitas entenderlo todavía. En el curso, cada comando irá acompañado de:
 - Si un comando pide tu contraseña, es normal que **no se vean asteriscos ni letras** mientras escribes. Es una medida de seguridad: escribe la contraseña y pulsa Intro.
 - Si algo sale mal, no pasa nada por parar. Copia el mensaje de error completo: ese texto es la mejor pista para arreglarlo.
 
-## 0.6. Copiar y pegar
+## 0.7. Copiar y pegar
 
 Usaremos mucho copiar y pegar para no cometer errores al teclear comandos largos.
 
@@ -93,7 +133,7 @@ Usaremos mucho copiar y pegar para no cometer errores al teclear comandos largos
 
 Cuando digamos «pega la salida del comando», queremos decir: selecciona el texto que ha aparecido en la terminal después de ejecutar el comando, cópialo y pégalo donde te lo pidamos.
 
-## 0.7. Internet, red local y «en local»
+## 0.8. Internet, red local y «en local»
 
 **Internet** es la red mundial que conecta ordenadores de todo el planeta.
 
@@ -103,28 +143,13 @@ Decimos que algo funciona **en local** cuando se ejecuta en tu propio equipo, si
 
 Ojo: descargar el modelo la primera vez sí necesita internet, igual que descargar un programa. Después podrá trabajar sin conexión.
 
-## 0.8. Qué es la inteligencia artificial de este curso
+## 0.9. Qué es la inteligencia artificial de este curso
 
 Cuando decimos **modelo de IA** o **modelo de lenguaje**, nos referimos a un archivo grande, entrenado con muchísimo texto, que ha aprendido a predecir qué palabras vienen después de otras. Al hacerlo muy bien, parece que conversa, resume, traduce o programa.
 
 No es una persona, no tiene conciencia y no «sabe» como sabemos nosotros. Puede equivocarse e inventarse datos con total seguridad aparente. Por eso aprenderemos también a comprobar sus respuestas.
 
 Un **asistente** es ese modelo rodeado de una interfaz cómoda y de instrucciones para una tarea. Un **agente** es un asistente al que además le damos herramientas para actuar: buscar en archivos, descargar una revista o encender una luz, siempre con los permisos que decidamos.
-
-## 0.9. Cómo leer este curso
-
-En el PDF final encontrarás cajas de colores con significados fijos:
-
-- **Caja azul oscuro: comando.** Texto que se escribe o se pega en la terminal.
-- **Caja azul claro: código.** Parte de un programa que estamos construyendo.
-- **Caja celeste con borde: idea clave.** Lo que conviene recordar.
-- **Caja de aviso: precaución.** Algo que puede salir mal si no se hace con cuidado.
-
-Además:
-
-- Las palabras nuevas se explican la primera vez que aparecen y se recogen en el **glosario** del final.
-- Cada capítulo termina con una actividad pequeña, un resumen y una sección «Para saber más» con referencias: este curso se apoya en el trabajo de mucha gente y queremos darles crédito y dejarte el camino para seguir leyendo en las fuentes originales.
-- Si un paso no te sale, no sigas de largo: casi todo en este curso se apoya en lo anterior. Vuelve al último paso que funcionó y revisa desde ahí.
 
 ## 0.10. Actividad del capítulo
 
