@@ -69,29 +69,27 @@ Un poco más de detalle, sin perder la sencillez:
 
 - **Procesadores hay de varias familias.** En ordenadores personales mandan Intel (Core i3, i5, i7, i9 y los nuevos Core Ultra) y AMD (Ryzen 3, 5, 7 y 9): el número orienta sobre la gama, de básica a alta. Apple diseña los suyos para sus Mac (M1, M2, M3, M4…). Y en móviles, tabletas y placas como la Raspberry Pi se usan procesadores ARM, de empresas como Qualcomm o la propia Apple.
 - **¿Por qué hay dos memorias, RAM y VRAM?** Porque son mesas de trabajo distintas: la RAM sirve al procesador general y la VRAM, a la tarjeta gráfica, que necesita mover datos mucho más deprisa y en paralelo. La VRAM suele ser más rápida, pero viene soldada a la tarjeta y no se puede ampliar; la RAM, en muchos equipos, sí. En los Mac con chip de Apple no hay dos mesas: procesador y gráfica comparten una sola memoria, llamada **memoria unificada**.
-- **Arquitectura** es el «idioma» que entiende un procesador: las instrucciones que sabe ejecutar. Las dos grandes en ordenadores son **x86-64** (Intel y AMD de toda la vida) y **ARM** (móviles, Raspberry Pi y Mac actuales). Un programa compilado para una arquitectura no funciona tal cual en la otra; por eso, al descargar herramientas, a veces hay que elegir la versión adecuada. También oirás hablar de **RISC-V**, una arquitectura abierta que está creciendo en placas y microcontroladores.
+- **Arquitectura** es el «idioma» que entiende un procesador: las instrucciones que sabe ejecutar. Las dos grandes en ordenadores son **x86-64** (Intel y AMD de toda la vida) y **ARM** (móviles, Raspberry Pi y Mac actuales). Un programa compilado para una arquitectura no funciona tal cual en la otra; por eso, al descargar programas, a veces hay que elegir la versión adecuada. También oirás hablar de **RISC-V**, una arquitectura abierta que está creciendo en placas y microcontroladores.
 
-[!todo] Comentar las características de ordenadores como el típico MacBook o mi portatil Lenovo 
+Dos ejemplos reales para aterrizarlo. Un **MacBook** típico lleva un chip de Apple (M1, M2, M3 o M4) que junta procesador y gráfica en la misma pieza y comparte una sola memoria unificada: con 16 o 24 GB va muy bien para modelos pequeños y medianos, pero esa memoria no se puede ampliar después de comprarlo. El equipo de referencia de este curso, un **Lenovo Legion**, es lo contrario: procesador AMD Ryzen 7, tarjeta gráfica NVIDIA RTX 5060 con 8 GB de VRAM propios y 32 GB de RAM aparte. Más piezas separadas, pero cada una hace su trabajo y la gráfica tiene su mesa solo para ella.
 
-[!todo] Añadir referencia a las diferencias y similitudes de un teléfono móvil o tablet con el PC.
+¿Y el móvil o la tableta? Por dentro son primos del ordenador: también tienen procesador (casi siempre ARM), memoria RAM, disco y gráfica, todo apretado en una sola pieza para gastar poca batería. La diferencia no es de naturaleza, es de tamaño y de permiso: menos memoria, menos refrigeración —se calientan y bajan el ritmo— y sistemas que no dejan instalar lo que queramos.
 
-[!todo] ¿Son adecuados los dispositivos móviles para meterles una IA local?
+Por eso, ¿sirven para IA local? Para modelos muy pequeños, sí: hay aplicaciones que ejecutan modelos de 1.000–3.000 millones de parámetros en el teléfono y responden sin conexión, despacio. Pero para el asistente de este curso —que además leerá documentos, descargará revistas y moverá la domótica— el sitio natural es el ordenador. El móvil será su mando a distancia: le pediremos cosas desde él, pero quien pensará será el equipo de casa.
 
 En el capítulo 2 veremos cómo saber qué piezas tiene tu equipo. No necesitas memorizar nada ahora.
 
 ## 0.4. Programas, aplicaciones y sistema operativo
 
-Un **programa** o **aplicación** es una herramienta que hace algo: el navegador, un editor de texto o el programa que ejecutará nuestro modelo de IA.
-
-[!todo] No enlazar "herramienta" con el glosario, mejor hacerlo cuando se hable de las tools de los agentes
+Un **programa** o **aplicación** es algo que hace un trabajo: el navegador, un editor de texto o el programa que ejecutará nuestro modelo de IA.
 
 El **sistema operativo** es el programa principal que organiza todo el ordenador: Windows, macOS o Linux. Es quien abre programas, guarda archivos y habla con el teclado, la pantalla y la tarjeta gráfica.
 
 Linux merece una frase aparte: no es un único sistema, sino una familia. El núcleo —el **kernel**, creado por Linus Torvalds en 1991— es común, y sobre él cada comunidad construye su **distribución**: Ubuntu, Debian, Fedora, Arch o Linux Mint, que es la del equipo de referencia de este curso. Cada distribución tiene además sus **versiones** (por ejemplo, Linux Mint 22 o Ubuntu 24.04), que se suceden cada cierto tiempo. Cuando un paso dependa de la distribución, lo diremos; casi todo lo del curso funciona igual en cualquiera.
 
-[!todo] Comentar los sistemas operativos de móviles y tablets
+En móviles y tabletas mandan dos sistemas: **Android** (de Google, en teléfonos de Samsung, Xiaomi, Pixel y muchos más) e **iOS** (de Apple, solo en iPhone; en el iPad se llama iPadOS). Son sistemas más cerrados que los de ordenador: las aplicaciones llegan por su tienda y el acceso a las tripas está limitado, otra razón para que nuestro asistente viva en el ordenador y no en el teléfono.
 
-[!todo] Dejar claro que el sistema operativo no siempre viene determinado por el hardware y comentar los sistemas operativos disponibles para los sistemas de los que hemos hablado
+Y una idea que conviene dejar clara: el sistema operativo no siempre viene impuesto por el hardware. Un mismo PC puede funcionar con Windows o con Linux —el Legion de este curso lleva Linux Mint, pero podría llevar Windows—, y un Mac actual puede ejecutar Windows o Linux dentro de una ventana, con programas de virtualización. En cambio, macOS solo funciona (legalmente) en equipos de Apple, e iOS solo en iPhone. Resumen: en el PC elegimos; en el mundo Apple, el sistema viene con el equipo.
 
 **Instalar** un programa significa dejarlo preparado en el disco para poder abrirlo cuando queramos. **Descargar** es traer un archivo desde internet. Son cosas distintas: primero se descarga y después, a veces, se instala.
 
@@ -125,8 +123,9 @@ No te preocupes por la diferencia: cuando un paso dependa del sistema operativo,
 
 La **terminal** es una ventana en la que damos órdenes escritas al ordenador. En vez de hacer clic en botones, escribimos una frase corta y pulsamos **Intro** (también llamada Enter o Return).
 
-[!todo] Incluir imagen de un terminal
-[!todo] referir otros términos similares: consola, ¿pantallita negra?
+También la oirás llamar **consola** o, en broma, «la pantallita negra», por su aspecto clásico de letras claras sobre fondo oscuro. Es lo mismo: la ventana donde escribimos órdenes.
+
+> [!todo] Incluir imagen de un terminal (captura de Mint, `images/terminal-mint.png`)
 
 Cada orden escrita se llama **comando**. Por ejemplo, este comando pregunta qué tarjeta gráfica NVIDIA hay y cuánta memoria tiene:
 
@@ -147,7 +146,7 @@ No necesitas entenderlo todavía. En el curso, cada comando irá acompañado de:
 - No pegues en la terminal comandos que te dé una página desconocida sin entenderlos. Un comando puede borrar archivos o cambiar el sistema.
 - Si un comando pide tu contraseña, es normal que **no se vean asteriscos ni letras** mientras escribes. Es una medida de seguridad: escribe la contraseña y pulsa Intro.
 - Si algo sale mal, no pasa nada por parar. Copia el mensaje de error completo: ese texto es la mejor pista para arreglarlo.
-[!todo] Incluir cómo detener la ejecución de un comando
+- **Detener un comando**: si un comando tarda demasiado o te has equivocado, pulsa `Ctrl + C`. Eso le dice «para ahora» y te devuelve el control de la terminal. No rompe nada: es la forma normal de interrumpir. En Mac también es `Ctrl + C` en la terminal (no `Cmd + C`, que es copiar).
 
 ## 0.7. Copiar y pegar
 
@@ -166,7 +165,7 @@ La **red local** es la red de tu casa o tu aula: tu ordenador, tu móvil, la imp
 
 Decimos que algo funciona **en local** cuando se ejecuta en tu propio equipo, sin enviar los datos a un servidor de una empresa en internet. Nuestro asistente será local: el modelo de IA vivirá en tu ordenador.
 
-[!todo] Incluir revisado este texto: Un servidor no es otra cosa que otro ordenador que está conectado a través de Internet y al que te conecta de alguna forma para que realice algún trabajo por tí.
+Un **servidor** no es otra cosa que otro ordenador que está conectado a una red —internet o la de tu casa— y al que te conectas de alguna forma para que realice un trabajo por ti: guardar tu correo, servir una página web o ejecutar un modelo de IA. Cuando usas un asistente «en la nube», quien piensa es un servidor de esa empresa. En este curso, el servidor será tu propio ordenador.
 
 Ojo: descargar el modelo la primera vez sí necesita internet, igual que descargar un programa. Después podrá trabajar sin conexión.
 
@@ -178,9 +177,7 @@ No es una persona, no tiene conciencia y no «sabe» como sabemos nosotros. Pued
 
 Un **asistente** es ese modelo rodeado de una interfaz cómoda y de instrucciones para una tarea. Un **agente** es un asistente al que además le damos herramientas para actuar: buscar en archivos, descargar una revista o encender una luz, siempre con los permisos que decidamos.
 
-[!todo] Conectar este "herramientas" con el glosario
-
-[!todo] Incluir algún comentario sobre los modelos generadores de imágenes o vídeo
+Este curso se centra en modelos de lenguaje, los que trabajan con texto. Pero hay otra familia muy conocida: los **modelos generadores de imagen y vídeo**, que crean una imagen —o unos segundos de vídeo— a partir de una descripción escrita. También los hay que se pueden descargar y ejecutar en local, aunque piden bastante tarjeta gráfica. Los mencionaremos cuando encajen, pero el asistente que montamos aquí piensa con palabras.
 
 ## 0.10. Actividad del capítulo
 
@@ -200,10 +197,10 @@ No hace falta que sepas hacer nada más por ahora. De eso se encarga el curso.
 
 ## Para saber más
 
-- **Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan Gomez, Łukasz Kaiser e Illia Polosukhin** (Google): «Attention Is All You Need» (2017), el artículo que presentó el Transformer, la arquitectura de casi todos los modelos de lenguaje actuales. <https://arxiv.org/abs/1706.03762>
-[!todo] Buscas una referencia o vídeo de un nivel más adecuado al curso para ilustrar estos conceptos. Dejar la referencia para un nivel más avanzado
-- **Andrej Karpathy**: sus vídeos y cursos gratuitos —como *Neural Networks: Zero to Hero*— son una de las mejores puertas de entrada a cómo funcionan las redes neuronales por dentro. <https://karpathy.ai>
-- **3Blue1Brown (Grant Sanderson)**: serie visual sobre redes neuronales y Transformers, ideal para ver las ideas antes de leer las fórmulas. <https://www.3blue1brown.com>
+- **Nivel del curso — Nate Gentile**: «ChatGPT explicado desde cero» (2023), vídeo en español que recorre qué es un modelo de lenguaje sin dar nada por supuesto. <https://www.youtube.com/watch?v=FdZ8LKiJBhQ>
+- **Para profundizar — 3Blue1Brown (Grant Sanderson)**: serie visual sobre redes neuronales y Transformers, ideal para ver las ideas antes de leer las fórmulas. <https://www.3blue1brown.com>
+- **Para profundizar — Andrej Karpathy**: sus vídeos y cursos gratuitos —como *Neural Networks: Zero to Hero*— son una de las mejores puertas de entrada a cómo funcionan las redes neuronales por dentro. <https://karpathy.ai>
+- **Nivel avanzado — Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan Gomez, Łukasz Kaiser e Illia Polosukhin** (Google): «Attention Is All You Need» (2017), el artículo que presentó el Transformer, la arquitectura de casi todos los modelos de lenguaje actuales. <https://arxiv.org/abs/1706.03762>
 
 ## Lista de comprobación del capítulo
 
