@@ -150,7 +150,11 @@ PLANTILLA = """<!DOCTYPE html>
 header{position:sticky;top:0;background:var(--azul);color:#fff;padding:.6rem 1rem;display:flex;justify-content:space-between;align-items:center;z-index:30}
 header .titulo{font-family:system-ui,sans-serif;font-weight:700}
 #boton-indice{background:#fff;color:var(--azul);border:0;border-radius:.5rem;padding:.45rem .9rem;font-size:1rem;cursor:pointer}
-nav#indice{position:fixed;top:0;right:0;height:100dvh;width:min(22rem,88vw);background:#fff;box-shadow:-4px 0 18px rgba(0,0,0,.18);transform:translateX(105%);transition:transform .25s;overflow:auto;padding:1rem;z-index:40;font-family:system-ui,sans-serif;font-size:.95rem}
+nav#indice{position:fixed;top:0;left:0;height:100dvh;width:min(22rem,88vw);background:#fff;box-shadow:4px 0 18px rgba(0,0,0,.18);transform:translateX(-105%);transition:transform .25s;overflow:auto;padding:1rem;z-index:40;font-family:system-ui,sans-serif;font-size:.95rem}
+#cerrar-indice{float:right;background:none;border:0;font-size:1.4rem;line-height:1;cursor:pointer;color:var(--azul)}
+#velo{position:fixed;inset:0;background:rgba(10,30,60,.35);z-index:39;display:none}
+#velo.visible{display:block}
+@media(min-width:1100px){nav#indice{transform:none;box-shadow:none;border-right:1px solid #d7e6f5;width:19rem}main{margin-left:19rem}#boton-indice,#cerrar-indice,#velo{display:none!important}}
 nav#indice.abierto{transform:none}
 nav#indice summary{cursor:pointer;padding:.45rem 0;font-weight:600}
 nav#indice ul{list-style:none;margin:.2rem 0 .6rem;padding-left:1rem}
@@ -179,20 +183,25 @@ footer{max-width:44rem;margin:0 auto;padding:1rem;color:#5a6b7a;font-size:.9rem}
 </style>
 </head>
 <body>
-<header><span class="titulo">Asistente/agente con IA local · v0.4.2</span>
+<header><span class="titulo">Asistente/agente con IA local · v0.4.4</span>
 <button id="boton-indice" aria-label="Abrir índice">☰ Índice</button></header>
-<nav id="indice"><h2>Contenidos</h2>{{NAV}}</nav>
+<div id="velo"></div>
+<nav id="indice"><button id="cerrar-indice" aria-label="Cerrar índice">✕</button><h2>Contenidos</h2>{{NAV}}</nav>
 <main>{{CUERPO}}</main>
-<footer>Versión 0.4.2, documento en construcción (6 de 16 capítulos). Será 0.9 con todos los capítulos redactados y 1.0 tras la revisión completa. Curso de Jose Antonio Vacas (@javacasm), licencia CC BY-SA 4.0.
+<footer>Versión 0.4.4, documento en construcción (6 de 16 capítulos). Será 0.9 con todos los capítulos redactados y 1.0 tras la revisión completa. Curso de Jose Antonio Vacas (@javacasm), licencia CC BY-SA 4.0.
 Fuentes en <a href="https://github.com/javacasm/curso-ia-local">github.com/javacasm/curso-ia-local</a>.</footer>
 <div id="popup" role="dialog" aria-live="polite">
 <button class="cerrar" aria-label="Cerrar">×</button>
 <h3 id="popup-titulo"></h3><div id="popup-texto"></div><p id="popup-enlace"></p></div>
 <script>
 const GLOSARIO={{GLOSARIO}};
-const indice=document.getElementById('indice');
-document.getElementById('boton-indice').addEventListener('click',()=>indice.classList.toggle('abierto'));
-indice.addEventListener('click',e=>{if(e.target.tagName==='A')indice.classList.remove('abierto')});
+const indice=document.getElementById('indice'),velo=document.getElementById('velo');
+const cerrar=()=>{indice.classList.remove('abierto');velo.classList.remove('visible')};
+document.getElementById('boton-indice').addEventListener('click',()=>{indice.classList.toggle('abierto');velo.classList.toggle('visible',indice.classList.contains('abierto'))});
+document.getElementById('cerrar-indice').addEventListener('click',cerrar);
+velo.addEventListener('click',cerrar);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')cerrar()});
+indice.addEventListener('click',e=>{if(e.target.tagName==='A')cerrar()});
 const popup=document.getElementById('popup');
 document.querySelectorAll('button.termino').forEach(b=>b.addEventListener('click',()=>{
   const d=GLOSARIO[b.dataset.termino]; if(!d)return;
