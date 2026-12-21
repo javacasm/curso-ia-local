@@ -42,9 +42,10 @@ CC BY-SA 4.0. Ver [LICENSE.md](LICENSE.md).
 
 ## Tareas dentro del texto
 
-Para dejar una tarea anotada en un capítulo sin que se vea en el PDF ni en
-la web, escribe un comentario HTML en su propia línea:
+Para dejar una tarea anotada en un capítulo, usa un callout de Obsidian:
 
-    <!-- TAREA: descripción de lo que hay que hacer -->
+    > [!todo] descripción de lo que hay que hacer
 
+Queda visible también en el PDF y en la web hasta hacerla, a propósito.
 Muse las recoge con `python3 listar-tareas.py`, las hace y borra la línea.
+También vale el comentario invisible `<!-- TAREA: descripción -->`.
