@@ -63,7 +63,7 @@ Este glosario crece con el curso. Cada vez que aparezca un término nuevo en un 
 | **nvidia-smi** | Comando oficial de NVIDIA para ver el modelo de la tarjeta gráfica, su VRAM y la versión del controlador. [↗](https://docs.nvidia.com/deploy/nvidia-smi/) | 2 |
 | **Ollama** | Programa que facilita descargar y ejecutar modelos de IA en local, y ofrecerlos a otras aplicaciones mediante una API. [↗](https://ollama.com/) | 1, 3 |
 | **Open WebUI** | Interfaz web local, parecida a un chat, para hablar con los modelos que ejecuta Ollama. [↗](https://docs.openwebui.com/) | 5 |
-| **Parámetro** | Cada uno de los números internos que el modelo ajustó al entrenar. Su cantidad da una idea de su capacidad y de la memoria que ocupa. [↗](https://en.wikipedia.org/wiki/Parameter_%28machine_learning%29) | 4 |
+| **Parámetro** | Cada uno de los números internos que el modelo ajustó al entrenar. Su cantidad da una idea de su capacidad y de la memoria que ocupa. [↗](https://en.wikipedia.org/wiki/Parameter_%28machine_learning%29) | 0, 4 |
 | **Parámetros (B)** | Números internos que el modelo ajustó al entrenar. Se cuentan en miles de millones: un modelo 8B tiene unos 8.000 millones. [↗](https://en.wikipedia.org/wiki/Parameter_%28machine_learning%29) | 2 |
 | **PDF** | Formato de documento que se ve igual en cualquier equipo. Las publicaciones de Raspberry Pi Press se descargan en este formato. [↗](https://es.wikipedia.org/wiki/PDF) | 1 |
 | **Perfil de modelo** | Combinación guardada de un modelo base, su instrucción del sistema y ajustes como la temperatura. Permite tener varios asistentes sobre el mismo modelo. [↗](https://docs.openwebui.com/features/models/system-prompts-and-parameters/) | 5 |
@@ -85,6 +85,7 @@ Este glosario crece con el curso. Cada vez que aparezca un término nuevo en un 
 | **Servicio** | Programa que funciona en segundo plano, sin ventana, esperando peticiones. Ollama queda así tras instalarse. [↗](https://en.wikipedia.org/wiki/Daemon_%28computing%29) | 3 |
 | **SHA-256** | Huella digital de un archivo: si el archivo cambia, la huella cambia. Sirve para verificar descargas y detectar duplicados. [↗](https://es.wikipedia.org/wiki/SHA-2) | 1 |
 | **Similitud** | Grado en que dos textos o programas se parecen, en palabras, estructura o significado. Se mide; interpretarla es tarea del docente. [↗](https://es.wikipedia.org/wiki/Similitud) | 1 |
+| **Servidor** | Ordenador conectado a una red que hace un trabajo para otros: guardar correo, servir webs o ejecutar un modelo de IA. En este curso, tu propio ordenador. [↗](https://es.wikipedia.org/wiki/Servidor) | 0 |
 | **Sincronizar** | Mantener dos copias de unos datos iguales entre sí, copiando los cambios de una a otra: por ejemplo, el correo del servidor y el de nuestro ordenador. [↗](https://en.wikipedia.org/wiki/Data_synchronization) | 1 |
 | **Sistema operativo** | Programa principal que organiza el ordenador: Linux Mint, Windows o macOS. [↗](https://es.wikipedia.org/wiki/Sistema_operativo) | 0 |
 | **Subtítulos** | Texto con los diálogos de una película, sincronizado con la imagen, que puede venir dentro del fichero de vídeo o en un fichero aparte. [↗](https://es.wikipedia.org/wiki/Subt%C3%ADtulo) | 1 |
