@@ -3,8 +3,9 @@
 ## 0.0 ¿De qué va este curso?
 
 En este curso queremos aprender a montar un agente de IA local, algo de lo que todo el mundo habla. Vamos a explicarlo despacio:
-* Un agente, es un asistente que utiliza IA para resolver tareas que le proponemos
-* Local: sin necesidad de que nuestros datos o ficheros salgan de nuestro ordenador. También el procesamiento y hasta el cerebro de la IA estará en nuestro ordenador, usando recursos de procesamiento locales.
+
+- **Un agente**, es un asistente que utiliza IA para resolver tareas que le proponemos
+- **Local**: sin necesidad de que nuestros datos o ficheros salgan de nuestro ordenador. También el procesamiento y hasta el cerebro de la IA estará en nuestro ordenador, usando recursos de procesamiento locales.
 
 Para ello necesitaremos aprender muchas cosas, ... pero no te preocupes, lo hemos diseñado para comenzar desde 0.
 
