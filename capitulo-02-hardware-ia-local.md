@@ -75,7 +75,12 @@ Regla rápida para Q4:
 Memoria de los pesos ≈ parámetros en miles de millones × 0,6 GB
 ```
 
-A eso hay que añadir memoria para la conversación (la llamada **KV cache**, que crece con la ventana de contexto), el programa y un margen de seguridad. Una ventana de contexto muy larga puede consumir varios gigabytes extra.
+A eso hay que añadir memoria para la conversación, el programa y un margen de seguridad. Para entenderlo hay que conocer dos palabras:
+
+- Un **token** es el trocito de texto con el que trabaja el modelo: a veces una palabra entera, a veces media palabra o un signo. En español, una página de texto son unos 400–500 tokens. La velocidad del modelo se mide en tokens por segundo, como ya vimos al hablar del ancho de banda.
+- El **contexto**, o ventana de contexto, es todo el texto que el modelo puede tener «en la cabeza» a la vez: nuestra pregunta, la conversación anterior y los documentos que le pasemos. Se mide en tokens: un contexto de 4.096 tokens es como unas ocho páginas; uno de 128.000, un libro corto. Cuando la conversación supera la ventana, lo más antiguo se cae y el modelo lo «olvida».
+
+Ese contexto ocupa memoria mientras se usa: es la llamada **KV cache**, que crece con la ventana de contexto. Una ventana muy larga puede consumir varios gigabytes extra, y por eso un modelo que cabe con contexto corto puede dejar de caber si alargamos mucho la conversación.
 
 ### Tabla orientativa en Q4
 
