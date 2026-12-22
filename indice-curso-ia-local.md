@@ -8,6 +8,8 @@ El curso empieza **totalmente en local**: sin enviar las conversaciones ni los d
 
 El **nivel inicial es muy, muy bajo**: no se da por sabido programar, usar la terminal ni conocer las siglas de informática. Cada término nuevo se explica en lenguaje normal la primera vez que aparece y se recoge en el glosario final.
 
+Un solo libro, tres itinerarios: las secciones sin marca son el camino **básico** —lo imprescindible, que nunca depende de lo demás—; las marcadas «· Medio» añaden el porqué, las comparativas y los ajustes; y las «· Profundiza» recogen el diario de novedades, los casos límite y los especialistas. En la web se puede filtrar por nivel desde la cabecera; en el PDF basta saltar lo marcado. El itinerario básico es algo más de la mitad del texto actual.
+
 ## Capítulos
 
 0. **Antes de empezar, sin miedo** — 100 % — ordenador, archivos, carpetas, terminal y comandos explicados desde cero.
@@ -66,7 +68,7 @@ La plantilla se prepara desde el principio y se prueba con los capítulos ya red
 
 ## Estado
 
-Versión del libro: **0.4.21**. Será 0.9 cuando estén redactados todos los capítulos y 1.0 tras la revisión completa.
+Versión del libro: **0.4.22**. Será 0.9 cuando estén redactados todos los capítulos y 1.0 tras la revisión completa.
 
 Completación del libro: **6 de 16 capítulos redactados (38 %)**. Los capítulos 0 a 5 están al 100 % de redacción; quedan prácticas opcionales pendientes en el 4 (visión con `gemma3:4b` y Muse Glimmer 1.5) y en el 5 (instalar Open WebUI y crear los perfiles).
 

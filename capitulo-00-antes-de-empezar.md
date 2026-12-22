@@ -50,6 +50,17 @@ Y la **caja gris azulada** muestra ejemplos y salidas esperadas, como rutas o lo
 /home/ana/curso-ia-local
 ```
 
+
+### Tres itinerarios: básico, medio y profundiza
+
+Este curso es un solo libro con tres caminos de lectura, como las rutas de un parque natural: mismo terreno, distinta longitud. Cada sección lleva su nivel junto al título:
+
+- **Básico** —sin marca, es el camino por defecto—: lo imprescindible para montar y usar tu asistente desde cero. Nunca depende de lo demás: si necesita un concepto, se explica ahí en sencillo. Siguiendo solo lo básico llegas a un asistente funcionando.
+- **Medio** —marcado «· Medio»—: entender por qué funciona así, comparar alternativas y ajustar. Para cuando lo básico ya te funciona y quieres criterio propio.
+- **Profundiza** —marcado «· Profundiza»—: el diario de novedades fechadas, los casos límite y los modelos y motores especialistas. Es la parte que más rápido envejece y la que menos necesitas para empezar; «Para saber más», al final de cada capítulo, es de este nivel.
+
+En la versión web puedes elegir tu nivel en la cabecera y lo que no es de tu itinerario desaparece de la página y del índice. En el PDF, salta sin miedo las secciones marcadas con un nivel superior al tuyo: el hilo básico no se rompe.
+
 Además:
 
 - Las palabras nuevas se explican la primera vez que aparecen y se recogen en el **glosario** del final.
@@ -180,7 +191,7 @@ No es una persona, no tiene conciencia y no «sabe» como sabemos nosotros. Pued
 
 Un **asistente** es ese modelo rodeado de una interfaz cómoda y de instrucciones para una tarea. Un **agente** es un asistente al que además le damos herramientas para actuar: buscar en archivos, descargar una revista o encender una luz, siempre con los permisos que decidamos.
 
-### ¿Qué sabe un modelo? ¿Se sabe los libros enteros?
+### ¿Qué sabe un modelo? ¿Se sabe los libros enteros? · Medio
 
 No guarda los libros: guarda los **patrones** que sacó de leerlos. Imagina que lees millones de libros y, en vez de guardarlos, ajustas miles de millones de ruedecitas —los parámetros— para que, dado el principio de una frase, aciertes cómo sigue. Al terminar, los libros se tiran y solo quedan las ruedecitas. Por eso un modelo de 8B ocupa unos 5 GB y no terabytes: dentro no hay textos, hay una compresión con pérdidas de lo que leyó.
 
@@ -188,7 +199,7 @@ Consecuencia práctica: puede recitar de memoria fragmentos muy repetidos —fra
 
 Lo que sí guarda, mezclado en sus parámetros, son tres cosas: el **idioma** —gramática, estilo, cómo se escribe un correo o un poema—, **conocimiento del mundo** —hechos, fechas, fórmulas— y **procedimientos** —cómo se resuelve una ecuación o se estructura un programa—. De ahí salen sus habilidades: un modelo local de 8B programa como un alumno aventajado y resuelve física de instituto o primeros cursos si razona paso a paso, pero se pierde en programas largos y falla en cálculo largo, porque predice texto, no calcula. Los modelos gigantes de las empresas están varios escalones por encima, con el mismo talón de Aquiles: inventan con aplomo.
 
-### ¿Cómo se les entrena?
+### ¿Cómo se les entrena? · Medio
 
 El **entrenamiento** tiene tres fases. Primera, el **preentrenamiento**: leer una cantidad absurda de texto —libros, web, código— jugando a predecir la siguiente palabra miles de millones de veces, ajustando las ruedecitas cada vez que falla. Dura meses en miles de tarjetas gráficas y es donde aprende casi todo. Segunda, el **ajuste por instrucciones**: personas le enseñan con ejemplos a responder como asistente y no como un loro que continúa textos. Tercera, el **alineamiento**: personas puntúan sus respuestas y se refuerza lo útil e inofensivo; de aquí salen también los rechazos de los que hablaremos en el capítulo 4. Cuando una empresa «libera» un modelo, nos da el resultado final de ese proceso: las ruedecitas ya ajustadas.
 
@@ -213,7 +224,7 @@ No hace falta que sepas hacer nada más por ahora. De eso se encarga el curso.
 - Un modelo no guarda los libros que leyó: guarda patrones en sus parámetros, puede alucinar y su conocimiento tiene fecha de caducidad.
 - El glosario y las cajas de colores te acompañarán durante todo el curso.
 
-## Para saber más
+## Para saber más · Profundiza
 
 - **Nivel del curso — Nate Gentile**: «ChatGPT explicado desde cero» (2023), vídeo en español que recorre qué es un modelo de lenguaje sin dar nada por supuesto. <https://www.youtube.com/watch?v=FdZ8LKiJBhQ>
 - **Para profundizar — 3Blue1Brown (Grant Sanderson)**: serie visual sobre redes neuronales y Transformers, ideal para ver las ideas antes de leer las fórmulas. <https://www.3blue1brown.com>

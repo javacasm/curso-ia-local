@@ -161,7 +161,7 @@ Su valor está en combinar **modelo + datos adecuados + herramientas controladas
 
 En el curso iremos añadiendo capas de una en una. Primero comprobaremos que el modelo responde; después le daremos una buena interfaz, documentos, herramientas y, por último, capacidad de actuar como agente.
 
-## 1.6. Caso práctico transversal: descargar automáticamente las publicaciones gratuitas de una revista
+## 1.6. Caso práctico transversal: descargar automáticamente las publicaciones gratuitas de una revista · Medio
 
 Un buen proyecto para recorrer todo el curso es automatizar una tarea real y repetitiva: **comprobar si Raspberry Pi Press ha publicado algo nuevo, descargar su PDF cuando sea gratuito para todo el mundo, archivarlo ordenado y avisar**.
 
@@ -257,7 +257,7 @@ Esta combinación —**script fiable para actuar + modelo local para interpretar
 
 Al final del curso, este caso puede ser el proyecto final o uno de los proyectos guiados.
 
-## 1.7. Segundo proyecto transversal: un «second brain» al estilo Karpathy
+## 1.7. Segundo proyecto transversal: un «second brain» al estilo Karpathy · Medio
 
 «Second brain» —segundo cerebro—, término popularizado por Tiago Forte en su método y libro *Building a Second Brain* (2022), es el nombre que se da a un sistema externo donde guardamos lo que aprendemos para poder recuperarlo y conectarlo después: notas, artículos, ideas, proyectos. La versión clásica la escribe y ordena la persona, y ahí está su problema: mantenerla al día es un trabajo constante de resumir, etiquetar y enlazar, y casi nadie lo sostiene.
 
@@ -300,7 +300,7 @@ Karpathy usa modelos en la nube; nosotros construiremos lo mismo con el modelo l
 
 Los dos proyectos transversales se complementan: el de Raspberry Pi Press alimenta una colección de publicaciones, y el second brain es donde ese conocimiento —y el de nuestros cursos, el taller o la investigación— se convierte en notas vivas que podemos consultar.
 
-## 1.8. Tercer proyecto transversal: revisor automático de trabajos de alumnos
+## 1.8. Tercer proyecto transversal: revisor automático de trabajos de alumnos · Medio
 
 Este curso quiere ser muy práctico, y pocos proyectos lo son tanto como este: un asistente local que ayuda al docente a revisar los trabajos entregados por el alumnado. La idea es sencilla de contar: los trabajos se descargan del aula virtual a una carpeta, el sistema los compara entre sí buscando duplicados y copias, valora indicios de que estén hechos con IA y produce una **primera valoración** de cada trabajo según el enunciado de la tarea y una rúbrica detallada. El docente lee ese informe, contrasta y pone la nota: el sistema prepara el trabajo pesado, no sustituye el juicio profesional.
 
@@ -325,7 +325,7 @@ Los trabajos de los alumnos son datos personales y, a menudo, de menores: subirl
 - Capítulos de agentes y aplicaciones: la cadena completa descarga → extracción → comparación → valoración → informe, con permisos limitados a la carpeta de trabajos.
 - Capítulo de seguridad: datos de menores, anonimización cuando sea posible, copias y borrado al terminar el curso.
 
-## 1.9. Cuarto proyecto transversal: un ciclo de cine clásico en dominio público
+## 1.9. Cuarto proyecto transversal: un ciclo de cine clásico en dominio público · Medio
 
 Otro proyecto muy agradecido es preparar un **ciclo de películas clásicas** y conseguir las películas para verlas en casa o en clase. Aquí la IA hace dos trabajos distintos:
 
@@ -365,7 +365,7 @@ Al terminar el curso deberías poder construir al menos uno de esos tres usos y 
 - El caso de las publicaciones gratuitas de Raspberry Pi Press muestra el patrón recomendado: un script determinista descarga y archiva; el modelo local resume, etiqueta e indexa.
 - Cuatro proyectos transversales nos acompañarán: la colección de Raspberry Pi Press, el *second brain* al estilo Karpathy, el revisor automático de trabajos de alumnos y el ciclo de cine clásico en dominio público. Comparten piezas —carpetas, extracción de texto, embeddings, rúbricas e instrucciones estables— y se alimentan entre sí.
 
-## Para saber más
+## Para saber más · Profundiza
 
 - **Andrej Karpathy**: «LLM Knowledge Bases» (abril de 2026) y el documento `llm-wiki.md`, donde describe el patrón de wiki mantenida por un modelo que adaptamos como proyecto transversal. <https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f>
 - **Tiago Forte**: *Building a Second Brain* (2022), el método que popularizó el «segundo cerebro» como sistema personal de notas.

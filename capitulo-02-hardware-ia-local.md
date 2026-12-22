@@ -94,7 +94,7 @@ Ese contexto ocupa memoria mientras se usa: es la llamada **KV cache**, que crec
 
 Estas cifras son orientativas: el contexto, la cuantización exacta y el motor utilizado pueden cambiarlas. Conviene dejar un 20–30 % de margen sobre el tamaño del archivo del modelo.
 
-### Modelos MoE: muchos parámetros, pocos trabajando
+### Modelos MoE: muchos parámetros, pocos trabajando · Profundiza
 
 En un modelo normal —**denso**, como nuestro `qwen3:8b`— todos los parámetros trabajan en cada token. En un **MoE** (*Mixture of Experts*, mezcla de expertos), gran parte del modelo está repartida en «expertos»: bloques especializados, como departamentos de una empresa. Cuando llega un token, un pequeño componente llamado **enrutador** decide qué expertos se ocupan de él —normalmente unos pocos de entre decenas o cientos— y el resto duerme. Por eso un MoE se anuncia con dos cifras: parámetros totales y activos. Por ejemplo, un modelo «35B-A3B» tiene 35.000 millones de parámetros en total, pero solo unos 3.000 millones trabajan en cada token.
 
@@ -202,7 +202,7 @@ En un Mac con Apple Silicon no busques una cifra separada de VRAM: el dato que i
 
 En Mac Intel antiguos con gráfica dedicada, `system_profiler SPDisplaysDataType` puede mostrar la VRAM de esa tarjeta; esos equipos suelen ser mucho más limitados para modelos actuales.
 
-### AMD e Intel en Linux
+### AMD e Intel en Linux · Profundiza
 
 Si la gráfica no es NVIDIA:
 
@@ -286,7 +286,7 @@ lscpu | grep -i 'nombre del modelo'
 - En Mac con Apple Silicon se anota el chip y la memoria unificada total.
 - Antes de instalar, completaremos la ficha de hardware y elegiremos un primer modelo acorde con ella.
 
-## Para saber más
+## Para saber más · Profundiza
 
 - **NVIDIA**: documentación oficial de `nvidia-smi`, la herramienta que usamos para ver modelo, VRAM y procesos en las tarjetas GeForce y RTX. <https://docs.nvidia.com/deploy/nvidia-smi/>
 - **Apple**: páginas de soporte sobre cómo ver el chip y la memoria de un Mac y sobre la memoria unificada de Apple Silicon. <https://support.apple.com>

@@ -38,7 +38,7 @@ Regla general: dentro de una misma familia, más parámetros significa respuesta
 
 Pero ojo con comparar familias distintas solo por el número: un modelo moderno de 4B puede superar a uno antiguo de 7B, porque el entrenamiento también mejora. El tamaño orienta; no sentencia.
 
-### Modelos MoE: grandes pero con truco
+### Modelos MoE: grandes pero con truco · Profundiza
 
 Algunos modelos llevan la etiqueta **MoE** (*Mixture of Experts*, mezcla de expertos). Por dentro tienen muchos parámetros, pero en cada token solo se activa una parte, los «expertos» adecuados para ese trozo de texto.
 
@@ -78,7 +78,7 @@ Dos trampas importantes:
 
 Por eso elegir modelo y elegir contexto van juntos: en 8 GB de VRAM, un modelo de 4B deja sitio para contextos largos; uno de 8B obliga a contextos cortos o a cerrar todo lo demás.
 
-## 4.6. Capacidades: no todos saben hacer lo mismo
+## 4.6. Capacidades: no todos saben hacer lo mismo · Medio
 
 Al leer una ficha, además de tamaño y contexto, hay que mirar las capacidades:
 
@@ -120,7 +120,7 @@ La estrategia del curso será una **caja de herramientas**, no un único modelo:
 
 - Un modelo de embeddings para los documentos: servirá para preguntar sobre la colección de Raspberry Pi Press, enlazar el *second brain* y comparar trabajos de alumnos por similitud de significado en el revisor automático.
 
-## 4.8. Cómo comparar sin engañarnos
+## 4.8. Cómo comparar sin engañarnos · Medio
 
 Las clasificaciones y *benchmarks* de internet orientan, pero la comparación que vale es la nuestra, con nuestras preguntas y nuestro equipo. El método:
 
@@ -131,7 +131,7 @@ Las clasificaciones y *benchmarks* de internet orientan, pero la comparación qu
 
 > Ojo: un modelo que responde muy rápido pero mal no sirve; uno brillante que tarda un minuto por respuesta, tampoco para conversar. La velocidad mínima cómoda ronda los 10 tokens por segundo; por encima de 20, la conversación se siente inmediata.
 
-## 4.9. Práctica: probar otros modelos
+## 4.9. Práctica: probar otros modelos · Medio
 
 Descarguemos dos candidatos y comparémoslos con nuestro `qwen3:8b`. Primero el hermano pequeño:
 
@@ -193,7 +193,7 @@ Dos sorpresas y una lección:
 
 Ojo con un detalle de esta segunda pasada: ambos modelos corrieron al 0 % en GPU, es decir, solo con CPU, y las velocidades cayeron a la mitad —10,8 tokens/s de escritura el 8B y 19,2 el 4B—. Antes de medir hay que comprobar con `ollama ps` que el modelo está en GPU; si no, la comparación mide el procesador, no la tarjeta.
 
-### Práctica opcional de diario: Muse Glimmer 1.5 en reparto CPU/GPU
+### Práctica opcional de diario: Muse Glimmer 1.5 en reparto CPU/GPU · Profundiza
 
 Anotada el 19 de diciembre de 2026, el mismo día en que el modelo apareció mientras componíamos el curso. La prueba no busca sustituir al modelo principal, sino medir con honestidad qué pasa cuando un modelo de 30B se reparte entre los 8 GB de VRAM y la RAM del equipo:
 
@@ -230,7 +230,7 @@ Si la velocidad queda muy por debajo de los 10 tokens por segundo, la conclusió
 - En 8 GB de VRAM, la zona cómoda es 4B–8B en Q4_K_M.
 - Comparar bien es medir en nuestro equipo, con nuestras preguntas y en español.
 
-## Apéndice del capítulo 4. El script `comparar-modelos.py`
+## Apéndice del capítulo 4. El script `comparar-modelos.py` · Profundiza
 
 Comparar modelos a mano —hacer las mismas preguntas, copiar velocidades, anotar impresiones— es lento y se presta a errores. Para eso acompaña a este capítulo un pequeño programa en Python, `comparar-modelos.py`, que automatiza la práctica de la sección 4.9. No hay que saber programar para usarlo, y solo necesita Python y Ollama en marcha.
 
@@ -260,7 +260,7 @@ Por dentro, el script no hace magia: habla con la API local de Ollama que vimos 
 
 > Ojo: el script mide velocidad, no calidad. El informe incluye las respuestas completas precisamente para leerlas y decidir con criterio: un modelo rápido que se inventa las respuestas no gana la comparación.
 
-## Para saber más
+## Para saber más · Profundiza
 
 - **Equipo Qwen (Alibaba)**: «Qwen3 Technical Report» (2025), el informe técnico de la familia de nuestro modelo principal. <https://arxiv.org/abs/2505.09388>
 - **Equipo Gemma (Google DeepMind)**: «Gemma 3 Technical Report» (2025), los modelos multimodales que usaremos para visión. <https://arxiv.org/abs/2503.19786>

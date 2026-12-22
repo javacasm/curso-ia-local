@@ -15,7 +15,7 @@ En este capítulo:
 
 > Idea clave: el motor y el modelo son cosas distintas. El motor es el reproductor; el modelo es la película. Podemos cambiar de modelo sin cambiar de motor, y casi todo lo que aprendamos servirá si algún día cambiamos de motor.
 
-## 3.2. Las alternativas
+## 3.2. Las alternativas · Medio
 
 ### Ollama: el camino sencillo y automatizable
 
@@ -74,7 +74,7 @@ Inconvenientes:
 - Automatizar tareas con ella es más incómodo que con comandos; para un agente que trabaja solo, encaja peor.
 - En Linux se distribuye como AppImage y su soporte es menos pulido que en Windows o macOS.
 
-### Otras opciones que veremos de pasada
+### Otras opciones que veremos de pasada · Profundiza
 
 - **vLLM** y **SGLang**: motores pensados para servidores que atienden a muchos usuarios a la vez. Potentes, pero excesivos para un portátil y para aprender.
 - **MLX**: el marco de Apple para sus chips; interesante en Mac, pero no es multiplataforma.
@@ -290,7 +290,7 @@ Cómo se lee:
 
 > Idea clave: hay dos velocidades distintas, la de leer la pregunta (*prompt eval*) y la de escribir la respuesta (*eval*). Un modelo repartido entre CPU y GPU puede escribir a velocidad aceptable y aun así tardar en empezar. Medir ambas es la forma de comparar modelos y ajustes sin dejarse llevar por impresiones.
 
-### El experimento completo: antes y después de reiniciar
+### El experimento completo: antes y después de reiniciar · Medio
 
 Tras reiniciar el equipo y cargar el modelo con el escritorio limpio, la misma comprobación dio:
 
@@ -313,7 +313,7 @@ Y la velocidad lo confirma. Repitiendo la misma pregunta de 17 tokens con el mod
 
 La escritura mejora un 22 %, que se nota, pero lo espectacular es la lectura: la pregunta pasó de tardar más de diez segundos a procesarse en menos de dos décimas. El cuello de botella de un modelo repartido no es escribir, es leer. Para conversar con preguntas cortas es una molestia; para trabajar con documentos largos sería la diferencia entre usable e inusable.
 
-## 3.8. Hablar con el modelo desde otros programas: la API local
+## 3.8. Hablar con el modelo desde otros programas: la API local · Medio
 
 Ollama no solo sirve para conversar en la terminal. Queda escuchando en tu propio equipo, en la dirección `http://localhost:11434`. «Localhost» significa «este mismo ordenador»: esa dirección no sale a internet.
 
@@ -358,7 +358,7 @@ Esta API es la puerta por la que entrarán, en capítulos posteriores, la interf
 - **Se queda sin memoria al cargar.** El modelo no cabe con ese contexto. Prueba un modelo menor, por ejemplo `qwen3:4b`, o cierra programas que ocupen la tarjeta gráfica.
 - **La API no responde.** Comprueba que el servicio está en marcha; en Linux, `systemctl status ollama`. En Windows y macOS, mira si la aplicación está abierta en la bandeja o la barra de menús.
 
-### Modo gráfico, perfil de energía y Windows
+### Modo gráfico, perfil de energía y Windows · Medio
 
 Conviene no confundir dos ajustes distintos:
 
@@ -389,7 +389,7 @@ En **Windows** el equivalente al modo híbrido se llama **Optimus**: en Lenovo V
 - Con 8 GB de VRAM, `qwen3:8b` es un primer modelo cómodo.
 - La API local en `http://localhost:11434` será la puerta para el resto de herramientas.
 
-## Para saber más
+## Para saber más · Profundiza
 
 - **Equipo de Linux Mint**: applet NVIDIA Prime y modo bajo demanda en las notas de Linux Mint 20. https://www.linuxmint.com/rel_ulyana_mate_whatsnew.php
 

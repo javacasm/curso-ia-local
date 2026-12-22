@@ -8,7 +8,7 @@ Una **interfaz de chat** es la ventana con la que conversamos: guarda el histori
 
 > Idea clave: la interfaz no piensa. Piensa el modelo, lo ejecuta Ollama y la interfaz solo presenta la conversación y guarda su historial. Cambiar de interfaz no cambia la inteligencia; cambia la comodidad.
 
-## 5.2. Alternativas: cuál elegir y por qué
+## 5.2. Alternativas: cuál elegir y por qué · Medio
 
 Como en el capítulo 3 con los motores, hay varias opciones razonables:
 
@@ -114,7 +114,7 @@ El historial es memoria de trabajo, no un cajón sin fondo. Buenos hábitos desd
 - **Borra** las pruebas y lo que contenga datos que no quieras conservar. Recuerda: el historial vive en el volumen de Docker, en tu disco, y forma parte de tus copias de seguridad.
 - **Exporta** lo valioso a tus notas —por ejemplo, a la wiki del *second brain* del capítulo 1— en vez de dejarlo solo en el chat.
 
-## 5.8. Los proyectos transversales en la interfaz
+## 5.8. Los proyectos transversales en la interfaz · Medio
 
 Este capítulo es donde los proyectos empiezan a tocarse con la persona:
 
@@ -122,7 +122,7 @@ Este capítulo es donde los proyectos empiezan a tocarse con la persona:
 - **Second brain**: la interfaz es la ventana para preguntar a la wiki y guardar buenas respuestas como páginas nuevas.
 - **Raspberry Pi Press y revisor de trabajos**: de momento solo miramos; sus piezas automáticas llegarán con los agentes. La interfaz servirá para preguntar sobre la colección y revisar informes.
 
-## 5.9. Actualizar y respaldar
+## 5.9. Actualizar y respaldar · Medio
 
 Actualizar Open WebUI es descargar la imagen nueva y recrear el contenedor con el mismo volumen y la misma clave secreta; los datos no se pierden. Antes de actualizar, respalda el volumen: es un archivo con todas tus conversaciones y usuarios.
 
@@ -157,7 +157,7 @@ Guarda esa copia con tus demás respaldos. La regla de siempre: lo que no está 
 - La instrucción del sistema y los perfiles convierten un modelo genérico en nuestro asistente.
 - Historial con orden: una conversación por tema, títulos claros y copia de seguridad del volumen.
 
-## Para saber más
+## Para saber más · Profundiza
 
 - **Equipo de Open WebUI**: documentación oficial, instalación con Docker y ajustes de conexión con Ollama. https://docs.openwebui.com
 - **Docker, Inc. y comunidad Docker**: documentación oficial de Docker Engine y Docker Desktop, contenedores y volúmenes. https://docs.docker.com
