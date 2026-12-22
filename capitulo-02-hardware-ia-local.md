@@ -23,6 +23,10 @@ Importan dos cosas:
 
 En portátiles con gráfica NVIDIA hay que mirar el modelo exacto: dos portátiles «con RTX» pueden tener VRAM y límites de potencia muy distintos.
 
+¿Por qué en este curso verás casi siempre NVIDIA? No es solo la tarjeta: es **CUDA**, la tecnología de NVIDIA para usar la gráfica como calculadora, para la que casi todo el software de IA se escribe primero. Ollama y llama.cpp funcionan también con gráficas de otras marcas, pero el camino con menos tropiezos hoy es NVIDIA. Por eso el equipo de referencia lleva una RTX.
+
+La otra vía cómoda es Apple: en los Mac con chip Apple Silicon no hay tarjeta separada ni VRAM propia, sino **memoria unificada** compartida entre procesador y gráfica. Un Mac con 32 o 64 GB puede cargar modelos que no caben en una tarjeta doméstica normal, y por eso es una de las máquinas de IA local más queridas. Su límite no es la memoria, sino la velocidad del chip.
+
 ### RAM
 
 La RAM se usa para el sistema operativo, la interfaz, los documentos y, si el modelo no cabe en la GPU, también para parte del modelo.
