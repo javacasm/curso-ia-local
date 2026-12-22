@@ -78,6 +78,10 @@ Inconvenientes:
 
 - **vLLM** y **SGLang**: motores pensados para servidores que atienden a muchos usuarios a la vez. Potentes, pero excesivos para un portátil y para aprender.
 - **MLX**: el marco de Apple para sus chips; interesante en Mac, pero no es multiplataforma.
+- **Motores especialistas**, una generación nueva que cambia portabilidad por velocidad en un hardware concreto. Los conocimos por el vídeo de AlehandoroVR sobre Qwen4 (diciembre de 2026) y los investigamos para este curso:
+  - **Strata** (Niko1221, MIT): para MoE gigantes en PC de consumo, repartiendo el modelo entre VRAM, RAM y SSD, con los expertos en RAM y una caché en la gráfica que aprende cuáles se usan más. Pide 12 GB de VRAM y 48–64 GB de RAM para lo útil: fuera de la zona de nuestro equipo de referencia.
+  - **Basalt** (Jesús Gulfo, MIT, derivado de Strata): solo funciona en NVIDIA Blackwell —la serie RTX 50, como la 5060 del equipo de referencia— y exprime su formato NVFP4 de 4 bits, dejando en RAM los expertos que no caben en VRAM. Es el especialista que más nos toca, pero sus paquetes de modelo son enormes y el proyecto es jovencísimo: para vigilar y probar algún día, no para montar el asistente.
+  - **Gufo** (MIT): motor vertical para AMD Strix Halo —Ryzen AI MAX+ con hasta 128 GiB de memoria unificada—, con texto, voz, imagen y vídeo en un solo binario. La misma idea que Apple, en versión AMD.
 - **Docker**: no es un motor, sino una forma de empaquetar programas. Lo usaremos en capítulos posteriores para la interfaz web y otros servicios.
 
 ### Tabla comparativa
@@ -392,6 +396,10 @@ En **Windows** el equivalente al modo híbrido se llama **Optimus**: en Lenovo V
 - **Ollama** (equipo de Ollama y comunidad): documentación, biblioteca de modelos y referencia de su API local, en su web y su repositorio oficial.
 - **Georgi Gerganov y la comunidad ggml**: llama.cpp y la biblioteca ggml, el motor de código abierto que hace posible ejecutar modelos grandes en hardware modesto y que Ollama usa por dentro. <https://github.com/ggml-org/llama.cpp>
 - **LM Studio** (equipo de LM Studio): documentación de su aplicación y de su servidor local, en su web oficial.
+- **Niko1221**: Strata, motor MIT para MoE gigantes repartidos entre VRAM, RAM y SSD. <https://github.com/Niko1221/Strata>
+- **Jesús Gulfo**: Basalt, motor MIT solo para NVIDIA Blackwell, derivado de Strata. <https://github.com/jesdga95/basalt>
+- **Equipo Gufo**: motor MIT para AMD Ryzen AI con memoria unificada. <https://github.com/gufo-org/gufo>
+- **AlehandoroVR**: «Qwen4 35B ¡IA LOCAL a 300 tokens por segundo!» (2026), el vídeo por el que conocimos estos motores especialistas. <https://youtu.be/T2g_1S69FOM>
 - **Hugging Face**: la plataforma donde la comunidad publica modelos, fichas y variantes cuantizadas; mucho del ecosistema local se apoya en su trabajo. <https://huggingface.co>
 
 ## Lista de comprobación del capítulo
