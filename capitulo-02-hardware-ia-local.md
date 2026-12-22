@@ -109,7 +109,7 @@ Y aquí entra lo que depende del **motor de inferencia**, el programa que ejecut
 
 > Idea clave: en un MoE, los parámetros activos mandan en la velocidad, los totales mandan en la memoria, y el motor decide cuánto de esa memoria tiene que ser rápida —VRAM— y cuánto puede ser lenta —RAM o disco—.
 
-> [!todo] ¿Es cierto? Ni que decir tiene que un ordenador de sobremesa con una Nvidia gana por goleada al portátil equivalente...
+¿Y un sobremesa frente a un portátil «equivalente»? En general, sí: gana el sobremesa, y a veces por goleada. Una tarjeta de sobremesa de la misma gama suele tener más VRAM, puede gastar muchos más vatios y se refrigera mejor; la de portátil vive limitada por el calor y el consumo —la RTX 5060 Laptop del equipo de referencia trabaja con un límite de 30 W, como veremos en el capítulo 3—. A cambio, el portátil se lleva a cualquier sitio. Para este curso no hace falta cambiar de equipo: basta saber que el nombre de la tarjeta no lo dice todo y que los vatios mandan mucho.
 
 ## 2.4. Qué se puede hacer según el equipo
 

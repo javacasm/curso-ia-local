@@ -8,11 +8,19 @@ Un sistema de IA local no es solo «un ChatGPT sin internet». Es un conjunto de
 
 
 
-    > [!todo] revisar el párrafo y añadir «modelo abierto» al glosario
-    > [!todo] añadir una comparativa de tamaños de modelos
-    > [!todo] hablar sobre Hugging Face
 
-    Conviene entender de dónde salen los modelos que usaremos: las empresas entrenan modelos enormes y, de vez en cuando, **liberan** algunos —publican sus pesos para que cualquiera los descargue y los ejecute en su equipo—. Esos modelos liberados son los que usamos en este curso: sin ellos no habría IA local. Investigadores particulares modifican y adaptan estos modelos. Liberar no siempre significa «sin condiciones»: cada uno lleva una licencia que dice qué se puede hacer con él, y la revisaremos al elegir.
+    Conviene entender de dónde salen los modelos que usaremos: las empresas entrenan modelos enormes y, de vez en cuando, **liberan** algunos —publican sus pesos para que cualquiera los descargue y los ejecute en su equipo—. Esos modelos liberados son los que usamos en este curso: sin ellos no habría IA local. Investigadores particulares modifican y adaptan estos modelos. Liberar no siempre significa «sin condiciones»: cada uno lleva una licencia que dice qué se puede hacer con él, y la revisaremos al elegir. A esos modelos descargables los llamaremos **modelos abiertos**: sus pesos están publicados y podemos ejecutarlos en nuestro equipo, con las condiciones de su licencia.
+
+    Para situar los tamaños de los que hablaremos en el curso:
+
+    | Tamaño | Memoria aprox. en Q4 | Dónde vive |
+    |---|---|---|
+    | 1–3B | 1–2 GB | En el móvil, despacio y sin conexión |
+    | 7–8B | Unos 5 GB | En una gráfica doméstica como la del curso: nuestro tamaño |
+    | 30B o más | 17 GB en adelante | En gráficas grandes, Mac con mucha memoria o repartido entre VRAM y RAM |
+    | Cientos de miles de millones | Cientos de GB | En los servidores de las empresas; solo se usan por internet |
+
+    ¿Y de dónde se descargan los modelos abiertos? El sitio de referencia es **Hugging Face** (<https://huggingface.co>), una plataforma de la empresa del mismo nombre que funciona como la gran biblioteca pública de modelos de IA: cada modelo tiene su ficha, con su licencia, su tamaño y sus ficheros para descargar. Cuando en el curso digamos «la ficha del modelo», casi siempre será esa página.
 
 2. **El motor de inferencia**: el programa que carga el modelo y lo ejecuta en nuestro hardware, por ejemplo Ollama o llama.cpp.
 3. **La interfaz**: la ventana desde la que hablamos con él, por ejemplo una terminal, una web local o VS Code.
@@ -186,16 +194,17 @@ La disponibilidad del PDF gratuito puede no coincidir exactamente con la salida 
 2. **Detectar novedades** comparando las publicaciones encontradas con un registro local de las ya descargadas o pendientes.
 3. **Descargar solo desde dominios oficiales permitidos** y solo el PDF gratuito; nunca saltarse un muro de pago, un inicio de sesión o una condición de acceso.
 4. **Verificar el archivo**: que realmente sea un PDF, que no esté vacío ni corrupto, cuántas páginas tiene y cuál es su huella SHA-256.
-5. **Archivarlo con un nombre sistemático**, por ejemplo:
+5. **Archivarlo con un nombre sistemático**, en carpetas por tipo de publicación:
 
-   ```text
-   Raspberry Pi Press/
-     Revistas/Raspberry Pi Official Magazine/
-       raspberry-pi-official-magazine_172_2026-12.pdf
-     Revistas/Hello World/
-     Libros/
-     Anuarios y handbooks/
-   ```
+```text
+Raspberry Pi Press/
+  Revistas/
+    Raspberry Pi Official Magazine/
+      raspberry-pi-official-magazine_172_2026-12.pdf
+    Hello World/
+  Libros/
+  Anuarios y handbooks/
+```
 
 6. **Registrar el resultado** en un archivo de estado o una pequeña base de datos: tipo de publicación, título, número o edición, fecha, URL oficial, tamaño, huella y fecha de descarga.
 7. **Avisar** de que hay una publicación nueva y, opcionalmente, generar un resumen de su índice y de los proyectos que contiene.
@@ -261,13 +270,11 @@ Esta combinación —**script fiable para actuar + modelo local para interpretar
 
 Al final del curso, este caso puede ser el proyecto final o uno de los proyectos guiados.
 
-> [!todo] revisar la caja de texto, se ve mal
-
 ## 1.7. Segundo proyecto transversal: un «second brain» al estilo Karpathy · Medio
 
 «Second brain» —segundo cerebro—, término popularizado por Tiago Forte en su método y libro *Building a Second Brain* (2022), es el nombre que se da a un sistema externo donde guardamos lo que aprendemos para poder recuperarlo y conectarlo después: notas, artículos, ideas, proyectos. La versión clásica la escribe y ordena la persona, y ahí está su problema: mantenerla al día es un trabajo constante de resumir, etiquetar y enlazar, y casi nadie lo sostiene.
 
-En abril de 2026, Andrej Karpathy contó en su publicación «LLM Knowledge Bases» y en su documento `llm-wiki.md` (Karpathy, 2026) que había cambiado el reparto de trabajo: gran parte de su uso de modelos de lenguaje ya no era generar código, sino **manipular conocimiento**. Su sistema es una wiki personal en Markdown que el modelo escribe y mantiene a partir de las fuentes que él va guardando. En un tema de investigación llegó a unas 100 páginas y 400.000 palabras sin escribirlas él directamente. Obsidian —el programa de notas en Markdown que ya usamos en este curso— hace de ventana para leer y navegar esa wiki.
+En abril de 2026, Andrej Karpathy contó en su publicación «LLM Knowledge Bases» y en su documento [`llm-wiki.md`](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) (Karpathy, 2026) que había cambiado el reparto de trabajo: gran parte de su uso de modelos de lenguaje ya no era generar código, sino **manipular conocimiento**. Su sistema es una wiki personal en Markdown que el modelo escribe y mantiene a partir de las fuentes que él va guardando. En un tema de investigación llegó a unas 100 páginas y 400.000 palabras sin escribirlas él directamente. **[Obsidian](https://obsidian.md)** —el programa de notas en Markdown que ya usamos en este curso— hace de ventana para leer y navegar esa wiki.
 
 ### Las tres capas
 
@@ -301,13 +308,10 @@ Karpathy usa modelos en la nube; nosotros construiremos lo mismo con el modelo l
 
 - Capítulo 5: la interfaz de chat para hablar con el modelo y darle instrucciones estables —la base del esquema—.
 - Capítulo 6: documentos y RAG, para ingerir fuentes y preguntar sobre ellas.
-- Capítulos de agentes: que el modelo lea `raw/`, escriba en `wiki/` y mantenga índice y registro con herramientas, con permisos limitados a esas carpetas.
-- Capítulo de seguridad: copias, historial con Git y revisión de lo que el modelo escribe antes de darlo por bueno.
+- Capítulo 7 (Herramientas y agentes): que el modelo lea `raw/`, escriba en `wiki/` y mantenga índice y registro con herramientas, con permisos limitados a esas carpetas.
+- Capítulo 13 (Seguridad, privacidad y mantenimiento): copias, historial con Git y revisión de lo que el modelo escribe antes de darlo por bueno.
 
 Los dos proyectos transversales se complementan: el de Raspberry Pi Press alimenta una colección de publicaciones, y el second brain es donde ese conocimiento —y el de nuestros cursos, el taller o la investigación— se convierte en notas vivas que podemos consultar.
-
-> [!todo] añadir enlace a Obsidian y al glosario y enlace a la publicación
-> [!todo] indicar los números de los capítulos
 
 ## 1.8. Tercer proyecto transversal: revisor automático de trabajos de alumnos · Medio
 
@@ -331,10 +335,8 @@ Los trabajos de los alumnos son datos personales y, a menudo, de menores: subirl
 ### En qué capítulos se construye
 
 - Capítulo 6: extracción de texto y embeddings para comparar trabajos por similitud de significado, no solo por palabras idénticas.
-- Capítulos de agentes y aplicaciones: la cadena completa descarga → extracción → comparación → valoración → informe, con permisos limitados a la carpeta de trabajos.
-- Capítulo de seguridad: datos de menores, anonimización cuando sea posible, copias y borrado al terminar el curso.
-
-> [!todo] indicar número de capítulos
+- Capítulo 7 (Herramientas y agentes) y capítulo 11 (Desarrollo de aplicaciones): la cadena completa descarga → extracción → comparación → valoración → informe, con permisos limitados a la carpeta de trabajos.
+- Capítulo 13 (Seguridad, privacidad y mantenimiento): datos de menores, anonimización cuando sea posible, copias y borrado al terminar el curso.
 
 ## 1.9. Cuarto proyecto transversal: un ciclo de cine clásico en dominio público · Medio
 
@@ -350,10 +352,8 @@ El resultado es una carpeta-ciclo lista para usar: películas ordenadas por fech
 ### En qué capítulos se construye
 
 - Capítulo 5: pedir la lista al modelo con criterios claros y corregirla en conversación.
-- Capítulos de agentes y aplicaciones: búsqueda en los archivos públicos, descarga con comprobación, inventario de lo ya descargado y fichas automáticas.
-- Capítulo de seguridad: verificar derechos y licencias, y limitar la escritura a la carpeta del ciclo.
-
-> [!todo] indicar número de capítulos
+- Capítulo 7 (Herramientas y agentes) y capítulo 11 (Desarrollo de aplicaciones): búsqueda en los archivos públicos, descarga con comprobación, inventario de lo ya descargado y fichas automáticas.
+- Capítulo 13 (Seguridad, privacidad y mantenimiento): verificar derechos y licencias, y limitar la escritura a la carpeta del ciclo.
 
 ## 1.10. Actividad del capítulo
 
@@ -385,6 +385,7 @@ Al terminar el curso deberías poder construir al menos uno de esos tres usos y 
 - **Vannevar Bush**: «As We May Think» (1945), el artículo clásico que imaginó el *memex*, una máquina personal para guardar y enlazar conocimiento; Karpathy lo cita como antepasado de su wiki.
 - **Patrick Lewis y equipo** (Meta AI): «Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks» (2020), el artículo que presentó RAG. <https://arxiv.org/abs/2005.11401>
 - **Raspberry Pi Foundation / Raspberry Pi Press**: publicaciones y documentación oficial de Bookshelf, de donde sale nuestro otro proyecto transversal. <https://www.raspberrypi.com/documentation/services/bookshelf.html>
+- **Hugging Face** (empresa Hugging Face): la biblioteca pública de modelos abiertos donde cada modelo publica su ficha, su licencia y sus ficheros. <https://huggingface.co>
 - **Obsidian** (equipo de Dynalist Inc.): el programa de notas en Markdown que usaremos como ventana del second brain. <https://obsidian.md>
 - **Alex Aiken** (Stanford): MOSS, *Measure of Software Similarity* (1994), la herramienta clásica para detectar similitud entre programas; y **Saul Schleimer, Daniel Wilkerson y Alex Aiken**: «Winnowing» (2003), el método de huellas que usa por dentro.
 - **Equipo JPlag** (Instituto Tecnológico de Karlsruhe): detector de similitud de código de código abierto, mantenido por su comunidad.

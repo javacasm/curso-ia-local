@@ -110,7 +110,15 @@ Y una idea que conviene dejar clara: el sistema operativo no siempre viene impue
 
 **Instalar** un programa significa dejarlo preparado en el disco para poder abrirlo cuando queramos. **Descargar** es traer un archivo desde internet. Son cosas distintas: primero se descarga y después, a veces, se instala.
 
-> [!todo] incluir la gestión de la seguridad y permisos
+### Seguridad y permisos, en dos minutos
+
+Un **permiso** es una autorización: quién puede leer, cambiar o borrar un archivo, o instalar un programa. El sistema operativo distingue entre el **usuario** normal —tú en el día a día— y el **administrador**, que puede tocarlo todo. Por eso, al instalar programas o cambiar ajustes importantes, el sistema pide tu contraseña: es su manera de comprobar que eres tú y de que sabes lo que estás autorizando.
+
+Tres reglas que usaremos en todo el curso:
+
+- Si un programa pide permisos que no encajan con lo que hace —una calculadora que quiere tus contactos—, desconfía.
+- No des permisos «a todo» por comodidad: cada programa, y más adelante nuestro agente, debe tener solo los permisos mínimos para su tarea, por ejemplo escribir únicamente en su carpeta de trabajo.
+- La contraseña de administrador no se pega en cualquier ventana que la pida: solo cuando tú has iniciado la instalación o el cambio.
 
 ## 0.5. Archivos, carpetas y rutas
 
@@ -130,7 +138,13 @@ Si usas un sistema operativo tipo Linux o macOS, una **ruta** es la dirección c
 
 Las rutas se suelen representar en forma de árbol.
 
-> [!todo] imagen hecha con texto de directorios en forma de árbol
+```text
+home/
+└── ana/
+    └── Documentos/
+        └── revistas/
+            └── raspberry-pi_172.pdf
+```
 
 Esas carpetas serán, más adelante, el taller de nuestros tres proyectos: la colección de Raspberry Pi Press, el *second brain* y la carpeta de trabajos de alumnos del revisor automático. Se lee de izquierda a derecha: dentro de `home`, dentro de `ana`, dentro de `Documentos`, dentro de `revistas`, está el archivo `raspberry-pi_172.pdf`.
 

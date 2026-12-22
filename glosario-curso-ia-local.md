@@ -40,6 +40,7 @@ Este glosario crece con el curso. Cada vez que aparezca un término nuevo en un 
 | **GPU / tarjeta gráfica** | Pieza especializada en hacer muchos cálculos a la vez. Acelera mucho los modelos de IA. [↗](https://es.wikipedia.org/wiki/Unidad_de_procesamiento_gr%C3%A1fico) | 0, 2 |
 | **Herramienta (tool)** | Acción concreta que el agente puede pedir que se ejecute: buscar en archivos, descargar un PDF, consultar un sensor… [↗](https://modelcontextprotocol.io/docs/concepts/tools) | 1, 7 |
 | **Home Assistant** | Plataforma de domótica de código abierto para controlar luces, sensores y aparatos de casa desde un solo sitio. [↗](https://es.wikipedia.org/wiki/Home_Assistant) | 1, 10 |
+| **Hugging Face** | Plataforma que funciona como la gran biblioteca pública de modelos de IA: cada modelo abierto tiene su ficha, con licencia, tamaño y ficheros para descargar. [↗](https://huggingface.co) | 1 |
 | **IMAP** | Protocolo para sincronizar el correo entre el servidor y un programa en nuestro equipo, de modo que tengamos una copia local de los mensajes. [↗](https://es.wikipedia.org/wiki/Protocolo_de_acceso_a_mensajes_de_Internet) | 1 |
 | **Inferencia** | El momento en el que el modelo ya entrenado genera una respuesta. Entrenar es enseñarle; inferir es usarlo. [↗](https://es.wikipedia.org/wiki/Inferencia) | 1 |
 | **Ingerir** | Incorporar una fuente nueva a una base de conocimiento: leerla, resumirla y actualizar las páginas y enlaces que toca. [↗](https://en.wikipedia.org/wiki/Extract%2C_transform%2C_load) | 1 |
@@ -58,6 +59,7 @@ Este glosario crece con el curso. Cada vez que aparezca un término nuevo en un 
 | **Metadatos** | Datos que describen un fichero o una obra: título, año, autor o director, género, duración o fuente de donde se descargó. [↗](https://es.wikipedia.org/wiki/Metadatos) | 1 |
 | **MiB / GiB** | Unidades binarias de memoria: 1.024 MiB = 1 GiB. Una tarjeta de «8 GB» puede mostrar 8.151 MiB en `nvidia-smi`. [↗](https://es.wikipedia.org/wiki/Mebibyte) | 2 |
 | **Modelo de lenguaje / LLM** | Archivo grande entrenado con muchísimo texto que genera respuestas prediciendo palabras. Es el «cerebro» del asistente. [↗](https://es.wikipedia.org/wiki/Modelo_de_lenguaje) | 0, 1 |
+| **Modelo abierto** | Modelo cuyos pesos están publicados y podemos descargar y ejecutar en nuestro equipo, con las condiciones de su licencia. Son los que usa este curso. [↗](https://en.wikipedia.org/wiki/Open-weight_model) | 1 |
 | **Modelo denso** | Modelo en el que todos sus parámetros trabajan en cada token, al contrario que un MoE, donde solo se activa una parte. A igual tamaño total, el denso suele ir más lento. [↗](https://en.wikipedia.org/wiki/Mixture_of_experts) | 4 |
 | **MoE** | *Mixture of Experts*: modelo formado por varias partes especializadas de las que solo se activa una fracción en cada respuesta. [↗](https://en.wikipedia.org/wiki/Mixture_of_experts) | 2 |
 | **MoE (mezcla de expertos)** | Modelo con muchos parámetros del que solo se activa una parte en cada token: rápido como uno pequeño, pero ocupa memoria como uno grande. [↗](https://en.wikipedia.org/wiki/Mixture_of_experts) | 4 |
@@ -70,6 +72,7 @@ Este glosario crece con el curso. Cada vez que aparezca un término nuevo en un 
 | **Parámetros (B)** | Números internos que el modelo ajustó al entrenar. Se cuentan en miles de millones: un modelo 8B tiene unos 8.000 millones. [↗](https://en.wikipedia.org/wiki/Parameter_%28machine_learning%29) | 2 |
 | **PDF** | Formato de documento que se ve igual en cualquier equipo. Las publicaciones de Raspberry Pi Press se descargan en este formato. [↗](https://es.wikipedia.org/wiki/PDF) | 1 |
 | **Perfil de modelo** | Combinación guardada de un modelo base, su instrucción del sistema y ajustes como la temperatura. Permite tener varios asistentes sobre el mismo modelo. [↗](https://docs.openwebui.com/features/models/system-prompts-and-parameters/) | 5 |
+| **Permiso** | Autorización sobre quién puede leer, cambiar o borrar un archivo, o instalar un programa. El agente debe tener solo los permisos mínimos para su tarea. [↗](https://es.wikipedia.org/wiki/Permisos_de_acceso_a_archivos) | 0 |
 | **Perplejidad** | Medida de cuánto se sorprende un modelo ante un texto: cuanto menor, mejor lo predice. Se usa para comprobar si una cuantización ha dañado el modelo. [↗](https://es.wikipedia.org/wiki/Perplejidad) | 4 |
 | **Plagio** | Presentar como propio el trabajo o las ideas de otra persona sin citarla. La similitud alta entre trabajos es un indicio, no una prueba automática. [↗](https://es.wikipedia.org/wiki/Plagio) | 1 |
 | **PowerShell** | Terminal moderna de Windows, donde se ejecutan comandos como los de Linux. [↗](https://es.wikipedia.org/wiki/PowerShell) | 3 |
