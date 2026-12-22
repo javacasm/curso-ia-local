@@ -116,6 +116,8 @@ La estrategia del curso será una **caja de herramientas**, no un único modelo:
 > Diario del curso, 19 de diciembre de 2026: hoy mismo, mientras estamos componiendo este curso, ha salido Muse Glimmer 1.5. Este libro no se escribe desde una torre de marfil: es un diario de uso, y cuando aparece un modelo nuevo lo anotamos, lo situamos en la lista y, si el equipo lo permite, lo probamos y contamos el resultado con fecha. Así el lector ve también la velocidad a la que se mueve este mundo.
 
 - **Muse Glimmer 1.5**, de Meta Superintelligence Labs (diciembre de 2026), como modelo a vigilar: 30.000 millones de parámetros, pesos abiertos con licencia Apache 2.0, entrada de texto, imagen y vídeo, contexto de más de un millón de tokens y orientación a agentes y programación en local. En 4 bits necesita unos 17 GB de memoria combinada, así que en el equipo de referencia no entraría entero en los 8 GB de VRAM: tocaría repartirlo con la RAM y perder velocidad, o esperar a una tarjeta mayor. Queda en la lista como referencia de hacia dónde va el hardware local, no como modelo principal del curso.
+> Diario del curso, 21 de diciembre de 2026: dos días después, @NFT_Chen difundió en X una versión comunitaria «sin censura» de Muse Glimmer 1.5 con cuantizaciones más pequeñas: una IQ2_XXS de 7,96 GB, presentada como apta para equipos con 8 GB de memoria, y una Q4_K_M de 16,94 GB que, según el post, conserva un 94 % de concordancia Top-1. También citaba contexto de 262K, entrada de imágenes con un fichero `mmproj` aparte y una ablación de AtomicChat que reduciría los rechazos casi a cero. Son cifras del post, no verificadas por nosotros. Y ojo con el titular: IQ2_XXS cuantiza a unos 2 bits, una compresión muy agresiva que puede costar mucha calidad, y 7,96 GB de fichero en 8 GB de VRAM deja casi nada para el contexto y el escritorio. La lectura honesta es que Glimmer pasa de «modelo a vigilar» a «modelo probable en nuestro equipo», en dos sabores: IQ2_XXS entero en GPU con contexto corto, o Q4_K_M repartido entre VRAM y RAM. La prueba real queda pendiente y, cuando se haga, se contará aquí con fecha.
+
 - Un modelo de embeddings para los documentos: servirá para preguntar sobre la colección de Raspberry Pi Press, enlazar el *second brain* y comparar trabajos de alumnos por similitud de significado en el revisor automático.
 
 ## 4.8. Cómo comparar sin engañarnos
@@ -195,7 +197,7 @@ Ojo con un detalle de esta segunda pasada: ambos modelos corrieron al 0 % en GPU
 
 Anotada el 19 de diciembre de 2026, el mismo día en que el modelo apareció mientras componíamos el curso. La prueba no busca sustituir al modelo principal, sino medir con honestidad qué pasa cuando un modelo de 30B se reparte entre los 8 GB de VRAM y la RAM del equipo:
 
-1. Descargar una versión GGUF en 4 bits —unos 17 GB— solo si hay espacio libre de sobra en disco.
+1. Descargar una versión GGUF solo si hay espacio libre de sobra en disco: la Q4_K_M —unos 17 GB— para el reparto VRAM/RAM o, desde el 21 de diciembre de 2026, la IQ2_XXS de 7,96 GB difundida por @NFT_Chen para probar si de verdad cabe entera en GPU y qué calidad pierde.
 2. Cargarla con contexto corto, 4.096 tokens, y escritorio limpio, cerrando los programas que ocupan VRAM.
 3. Anotar el reparto CPU/GPU y el tamaño cargado, como hicimos con `ollama ps`.
 4. Hacerle las mismas cuatro preguntas de la comparación del capítulo y medir lectura y escritura.
@@ -269,6 +271,8 @@ Por dentro, el script no hace magia: habla con la API local de Ollama que vimos 
 - **Nomic AI**: Nomic Embed, embeddings ligeros y abiertos. <https://arxiv.org/abs/2402.01613>
 - **Meta Superintelligence Labs**: Muse Glimmer 1.5, modelo abierto de 30B para agentes y código en local, con licencia Apache 2.0. <https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-NVFP4>
 - **Equipo Unsloth**: versiones GGUF de Muse Glimmer 1.5 y guía de requisitos de RAM/VRAM para ejecutarlo en local. <https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF>
+- **@NFT_Chen**: post del 21 de diciembre de 2026 sobre la versión comunitaria de Muse Glimmer 1.5 en 8 GB, con las cuantizaciones IQ2_XXS y Q4_K_M. <https://x.com/NFT_Chen/status/2134972057654054934>
+- **AI/ML API y AtomicChat**: GGUF «sin censura» de Muse Glimmer 1.5 citado en ese post y ablación de la dirección de rechazo. <https://huggingface.co/aimlapi/Muse-Glimmer-1.5-30B-Uncensored-GGUF>
 - **Comunidad de cuantizadores** —como TheBloke o bartowski en Hugging Face—: su trabajo paciente de convertir y cuantizar modelos es lo que permite que quepan en nuestras tarjetas. <https://huggingface.co>
 
 ## Lista de comprobación del capítulo
