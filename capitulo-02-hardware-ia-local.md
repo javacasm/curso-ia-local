@@ -14,7 +14,7 @@ La tarjeta gráfica no es obligatoria: un modelo pequeño puede funcionar solo c
 
 ### GPU y VRAM
 
-La **VRAM** es la memoria propia de la tarjeta gráfica. Si el modelo cabe entero en VRAM, la generación suele ser mucho más rápida. Si no cabe, parte del trabajo pasa a la RAM y a la CPU, y la velocidad puede caer mucho.
+Como ya vimos, la **VRAM** es la memoria propia de la tarjeta gráfica. Si el modelo cabe entero en VRAM, la generación suele ser mucho más rápida. Si no cabe, parte del trabajo pasa a la RAM y a la CPU, y la velocidad puede caer mucho.
 
 Importan dos cosas:
 
@@ -84,6 +84,8 @@ Ese contexto ocupa memoria mientras se usa: es la llamada **KV cache**, que crec
 
 ### Tabla orientativa en Q4
 
+Vamos a ver en esta tabla qué tamaño de modelo podemos esperar usar con comodidad:
+
 | Tamaño del modelo | Pesos aprox. | Memoria rápida recomendable | Uso típico |
 |---|---:|---:|---|
 | 1–4B | 1–2,5 GB | 4 GB VRAM o 8–16 GB RAM | Pruebas, clasificación, equipos modestos, Raspberry Pi potentes |
@@ -107,6 +109,8 @@ Y aquí entra lo que depende del **motor de inferencia**, el programa que ejecut
 
 > Idea clave: en un MoE, los parámetros activos mandan en la velocidad, los totales mandan en la memoria, y el motor decide cuánto de esa memoria tiene que ser rápida —VRAM— y cuánto puede ser lenta —RAM o disco—.
 
+> [!todo] ¿Es cierto? Ni que decir tiene que un ordenador de sobremesa con una Nvidia gana por goleada al portátil equivalente...
+
 ## 2.4. Qué se puede hacer según el equipo
 
 | Equipo típico | Qué esperar |
@@ -125,7 +129,7 @@ En Apple Silicon no hay una VRAM separada: CPU y GPU comparten la **memoria unif
 
 ## 2.5. Cómo saber qué hardware tenemos
 
-Anotaremos siempre estos datos:
+Vamos a tratar de conseguir más detalles sobre nuestro hardware. Para ello anotaremos siempre estos datos:
 
 - sistema operativo;
 - procesador;
@@ -146,12 +150,12 @@ df -h ~
 lspci | grep -iE 'vga|3d|display'
 ```
 
-Qué significa cada comando:
+Veamos qué significa el resultado de cada comando:
 
 - `nvidia-smi`: modelo de la GPU NVIDIA, VRAM total en MiB y versión del controlador. Es el dato principal si hay tarjeta NVIDIA.
 - `free -h`: RAM total y disponible.
 - `lscpu`: procesador y número de núcleos.
-- `df -h ~`: espacio en el disco donde está nuestra carpeta personal.
+- `df -h ~`: espacio ocupado y disponible en el disco duro.
 - `lspci`: tarjetas gráficas detectadas; útil si `nvidia-smi` no funciona o hay gráficos integrados y dedicados.
 
 Si `nvidia-smi` da un error, puede que el controlador propietario de NVIDIA no esté instalado o no esté en uso. En Linux Mint se revisa en **Administración → Gestor de controladores**. No instalaremos nada a ciegas: primero identificaremos la tarjeta con `lspci`.

@@ -83,11 +83,16 @@ Un poco más de detalle, sin perder la sencillez:
 - **¿Por qué hay dos memorias, RAM y VRAM?** Porque son mesas de trabajo distintas: la RAM sirve al procesador general y la VRAM, a la tarjeta gráfica, que necesita mover datos mucho más deprisa y en paralelo. La VRAM suele ser más rápida, pero viene soldada a la tarjeta y no se puede ampliar; la RAM, en muchos equipos, sí. En los Mac con chip de Apple no hay dos mesas: procesador y gráfica comparten una sola memoria, llamada **memoria unificada**.
 - **Arquitectura** es el «idioma» que entiende un procesador: las instrucciones que sabe ejecutar. Las dos grandes en ordenadores son **x86-64** (Intel y AMD de toda la vida) y **ARM** (móviles, Raspberry Pi y Mac actuales). Un programa compilado para una arquitectura no funciona tal cual en la otra; por eso, al descargar programas, a veces hay que elegir la versión adecuada. También oirás hablar de **RISC-V**, una arquitectura abierta que está creciendo en placas y microcontroladores.
 
-Dos ejemplos reales para aterrizarlo. Un **MacBook** típico lleva un chip de Apple (M1, M2, M3 o M4) que junta procesador y gráfica en la misma pieza y comparte una sola memoria unificada: con 16 o 24 GB va muy bien para modelos pequeños y medianos, pero esa memoria no se puede ampliar después de comprarlo. El equipo de referencia de este curso, un **Lenovo Legion**, es lo contrario: procesador AMD Ryzen 7, tarjeta gráfica NVIDIA RTX 5060 con 8 GB de VRAM propios y 32 GB de RAM aparte. Más piezas separadas, pero cada una hace su trabajo y la gráfica tiene su mesa solo para ella.
+Dos ejemplos reales para aterrizarlo.
+
+* Un **MacBook** típico lleva un chip de Apple (M1, M2, M3 o M4) que junta procesador y gráfica en la misma pieza y comparte una sola memoria unificada: con 16 o 24 GB va muy bien para modelos pequeños y medianos, pero esa memoria no se puede ampliar después de comprarlo.
+* El equipo de referencia de este curso, un **Lenovo Legion**, es lo contrario: procesador AMD Ryzen 7, tarjeta gráfica NVIDIA RTX 5060 con 8 GB de VRAM propios y 32 GB de RAM aparte. Más piezas separadas, pero cada una hace su trabajo y la gráfica tiene su mesa solo para ella.
 
 ¿Y el móvil o la tableta? Por dentro son primos del ordenador: también tienen procesador (casi siempre ARM), memoria RAM, disco y gráfica, todo apretado en una sola pieza para gastar poca batería. La diferencia no es de naturaleza, es de tamaño y de permiso: menos memoria, menos refrigeración —se calientan y bajan el ritmo— y sistemas que no dejan instalar lo que queramos.
 
-Por eso, ¿sirven para IA local? Para modelos muy pequeños, sí: hay aplicaciones que ejecutan modelos pequeños en el teléfono. El tamaño de un modelo se mide en **parámetros**: los números internos que ajustó al entrenar, como los mandos de una mesa de mezclas gigante. Se cuentan en miles de millones —la «B» de los nombres viene del inglés *billion*—: en el móvil caben modelos de 1.000–3.000 millones de parámetros (1B–3B) y responden sin conexión, despacio. Pero para el asistente de este curso —que además leerá documentos, descargará revistas y moverá la domótica— el sitio natural es el ordenador. El móvil será su mando a distancia: le pediremos cosas desde él, pero quien pensará será el equipo de casa.
+Por eso, ¿puede un dispositivo móvil ejecutar una IA local? Para modelos muy pequeños, sí: hay aplicaciones que ejecutan modelos pequeños en el teléfono.
+
+Vamos a intentar aclarar el tema del tamaño de un modelo de IA, que se mide en **parámetros**: los números internos que ajustó al entrenar, como los mandos de una mesa de mezclas gigante. Se cuentan en miles de millones —la «B» de los nombres viene del inglés *billion*—: en el móvil caben modelos de 1.000–3.000 millones de parámetros (1B–3B) y responden sin conexión, despacio. Pero para el asistente de este curso —que además leerá documentos, descargará revistas y moverá la domótica— el sitio natural es el ordenador. El móvil será su mando a distancia: le pediremos cosas desde él, pero quien pensará será el equipo de casa.
 
 En el capítulo 2 veremos cómo saber qué piezas tiene tu equipo. No necesitas memorizar nada ahora.
 
@@ -105,6 +110,8 @@ Y una idea que conviene dejar clara: el sistema operativo no siempre viene impue
 
 **Instalar** un programa significa dejarlo preparado en el disco para poder abrirlo cuando queramos. **Descargar** es traer un archivo desde internet. Son cosas distintas: primero se descarga y después, a veces, se instala.
 
+> [!todo] incluir la gestión de la seguridad y permisos
+
 ## 0.5. Archivos, carpetas y rutas
 
 Un **archivo** o fichero es una unidad guardada en el disco: una foto, un documento, un PDF o un programa.
@@ -120,6 +127,10 @@ Si usas un sistema operativo tipo Linux o macOS, una **ruta** es la dirección c
 /home/ana/Documentos/revistas/raspberry-pi_172.pdf
 ```
 
+
+Las rutas se suelen representar en forma de árbol.
+
+> [!todo] imagen hecha con texto de directorios en forma de árbol
 
 Esas carpetas serán, más adelante, el taller de nuestros tres proyectos: la colección de Raspberry Pi Press, el *second brain* y la carpeta de trabajos de alumnos del revisor automático. Se lee de izquierda a derecha: dentro de `home`, dentro de `ana`, dentro de `Documentos`, dentro de `revistas`, está el archivo `raspberry-pi_172.pdf`.
 
@@ -139,13 +150,13 @@ También la oirás llamar **consola** o, en broma, «la pantallita negra», por 
 
 > [!todo] Incluir imagen de un terminal (captura de Mint, `images/terminal-mint.png`)
 
-Cada orden escrita se llama **comando**. Por ejemplo, este comando pregunta qué tarjeta gráfica NVIDIA hay y cuánta memoria tiene:
+Cada orden escrita se llama **comando**. Por ejemplo, este comando pregunta en un sistema Linux qué tarjeta gráfica NVIDIA hay y cuánta memoria tiene:
 
 ```bash
 nvidia-smi --query-gpu=name,memory.total --format=csv
 ```
 
-No necesitas entenderlo todavía. En el curso, cada comando irá acompañado de:
+No necesitas entenderlo todavía y mucho menos memorizarlo. En el curso, cada comando irá acompañado de:
 
 1. Para qué sirve, en lenguaje normal;
 2. Dónde hay que escribirlo;
@@ -171,13 +182,13 @@ Cuando digamos «pega la salida del comando», queremos decir: selecciona el tex
 
 ## 0.8. Internet, red local y «en local»
 
-**Internet** es la red mundial que conecta ordenadores de todo el planeta.
+Vamos a ver las diferencias entre los distintos tipos de redes:
 
-La **red local** es la red de tu casa o tu aula: tu ordenador, tu móvil, la impresora y el router conectados entre sí.
+* **Internet** es la red mundial que conecta ordenadores de todo el planeta.
+* La **red local** es la red de tu casa o tu aula: tu ordenador, tu móvil, la impresora y el router conectados entre sí.
+* Decimos que algo funciona **en local** cuando se ejecuta en tu propio equipo, sin enviar los datos a un servidor de una empresa en internet. Nuestro asistente será local: el modelo de IA vivirá en tu ordenador.
 
-Decimos que algo funciona **en local** cuando se ejecuta en tu propio equipo, sin enviar los datos a un servidor de una empresa en internet. Nuestro asistente será local: el modelo de IA vivirá en tu ordenador.
-
-Un **servidor** no es otra cosa que otro ordenador que está conectado a una red —internet o la de tu casa— y al que te conectas de alguna forma para que realice un trabajo por ti: guardar tu correo, servir una página web o ejecutar un modelo de IA. Cuando usas un asistente «en la nube», quien piensa es un servidor de esa empresa. En este curso, el servidor será tu propio ordenador.
+Un **servidor** no es otra cosa que otro ordenador que está conectado a una red —internet o la de tu casa— y al que accedes de alguna forma para que realice un trabajo por ti: guardar tu correo, servir una página web o ejecutar un modelo de IA. Cuando usas un asistente «en la nube», quien piensa es un servidor de esa empresa. En este curso, el servidor será tu propio ordenador.
 
 Ojo: descargar el modelo la primera vez sí necesita internet, igual que descargar un programa. Después podrá trabajar sin conexión.
 
@@ -185,9 +196,9 @@ Ojo: descargar el modelo la primera vez sí necesita internet, igual que descarg
 
 Cuando decimos **modelo de IA** o **modelo de lenguaje**, nos referimos a un archivo grande, entrenado con muchísimo texto, que ha aprendido a predecir qué palabras vienen después de otras. Al hacerlo muy bien, parece que conversa, resume, traduce o programa.
 
-Su tamaño se mide en **parámetros**, los números internos que el entrenamiento fue ajustando hasta que el modelo aprendió a predecir bien. Más parámetros suele significar más capacidad, pero también más memoria para guardarlo y más trabajo para ejecutarlo. Para situarse: un modelo de móvil tiene 1.000–3.000 millones (1B–3B); el que usaremos en este curso, unos 8.000 millones (8B), que cabe en una tarjeta gráfica doméstica; y los modelos gigantes de las empresas llegan a cientos de miles de millones, por eso viven en sus servidores y no en casa. En el capítulo 4 veremos cómo elegir tamaño según el equipo.
+Como ya vimos, su tamaño se mide en **parámetros**, los números internos que el entrenamiento fue ajustando hasta que el modelo aprendió a predecir bien. Más parámetros suele significar más capacidad, pero también más memoria para guardarlo y más trabajo para ejecutarlo. Para hacernos una idea: los modelos que usaremos en este curso tienen unos 8.000 millones (8B), que es lo que cabe en una tarjeta gráfica doméstica; y los modelos gigantes de las empresas llegan a cientos de miles de millones, por eso viven en sus servidores y no en casa. En el capítulo 4 veremos cómo elegir tamaño según el equipo.
 
-No es una persona, no tiene conciencia y no «sabe» como sabemos nosotros. Puede equivocarse e inventarse datos con total seguridad aparente. Por eso aprenderemos también a comprobar sus respuestas.
+Conviene recordar que un modelo de IA no es una persona, no tiene conciencia y no «sabe» como sabemos nosotros. Puede equivocarse e inventarse datos con total seguridad aparente. Por eso aprenderemos también a comprobar sus respuestas.
 
 Un **asistente** es ese modelo rodeado de una interfaz cómoda y de instrucciones para una tarea. Un **agente** es un asistente al que además le damos herramientas para actuar: buscar en archivos, descargar una revista o encender una luz, siempre con los permisos que decidamos.
 
@@ -205,7 +216,7 @@ El **entrenamiento** tiene tres fases. Primera, el **preentrenamiento**: leer un
 
 > Idea clave: el conocimiento de un modelo tiene fecha de caducidad, la del fin de su entrenamiento. No sabe nada de después salvo que se lo contemos en la conversación o se lo demos en documentos. Eso es justo el capítulo 6: darle los libros de verdad en el momento de preguntar, en vez de fiarlo todo a su memoria difusa.
 
-Este curso se centra en modelos de lenguaje, los que trabajan con texto. Pero hay otra familia muy conocida: los **modelos generadores de imagen y vídeo**, que crean una imagen —o unos segundos de vídeo— a partir de una descripción escrita. También los hay que se pueden descargar y ejecutar en local, aunque piden bastante tarjeta gráfica. Los mencionaremos cuando encajen, pero el asistente que montamos aquí piensa con palabras.
+Este curso se centra en modelos de lenguaje, los que trabajan con texto. Pero hay otras familias muy conocidas: los **modelos generadores de imagen y vídeo**, que crean una imagen —o unos segundos de vídeo— a partir de una descripción escrita. También los hay que se pueden descargar y ejecutar en local, aunque piden bastante tarjeta gráfica. Los mencionaremos cuando encajen, pero el asistente que montamos aquí piensa con palabras.
 
 ## 0.10. Actividad del capítulo
 

@@ -4,11 +4,15 @@
 
 Un sistema de IA local no es solo «un ChatGPT sin internet». Es un conjunto de piezas que podemos combinar:
 
-1. **El modelo**: el programa de IA que genera texto, código o respuestas a partir de una instrucción. Ejemplos de familias de modelos abiertos son Llama, de Meta; Qwen, de Alibaba; Gemma, de Google DeepMind; y Mistral, de la empresa francesa Mistral AI. Otras familias conocidas, como Claude, de Anthropic, o GPT, de OpenAI, no se pueden descargar: solo se usan a través de internet, pagando o con límites. En el capítulo 4 veremos cómo elegir entre los descargables y qué licencia tiene cada uno.
+1. **El modelo**: el programa de IA que genera texto, código o respuestas a partir de una instrucción. Ejemplos de familias de modelos abiertos (accesibles al 100 % por el usuario) son Llama, de Meta; Qwen, de Alibaba; Gemma, de Google DeepMind; y Mistral, de la empresa francesa Mistral AI. Otras familias conocidas, como Claude, de Anthropic, o GPT, de OpenAI, no se pueden descargar: solo se usan a través de internet, pagando o con límites. En el capítulo 4 veremos cómo elegir entre los descargables y qué licencia tiene cada uno.
 
 
 
-    Conviene entender de dónde salen los modelos que usaremos: las empresas entrenan modelos enormes y, de vez en cuando, **liberan** algunos —publican sus pesos para que cualquiera los descargue y los ejecute en su equipo—. Esos modelos liberados son los que usamos en este curso: sin ellos no habría IA local. Liberar no siempre significa «sin condiciones»: cada uno lleva una licencia que dice qué se puede hacer con él, y la revisaremos al elegir.
+    > [!todo] revisar el párrafo y añadir «modelo abierto» al glosario
+    > [!todo] añadir una comparativa de tamaños de modelos
+    > [!todo] hablar sobre Hugging Face
+
+    Conviene entender de dónde salen los modelos que usaremos: las empresas entrenan modelos enormes y, de vez en cuando, **liberan** algunos —publican sus pesos para que cualquiera los descargue y los ejecute en su equipo—. Esos modelos liberados son los que usamos en este curso: sin ellos no habría IA local. Investigadores particulares modifican y adaptan estos modelos. Liberar no siempre significa «sin condiciones»: cada uno lleva una licencia que dice qué se puede hacer con él, y la revisaremos al elegir.
 
 2. **El motor de inferencia**: el programa que carga el modelo y lo ejecuta en nuestro hardware, por ejemplo Ollama o llama.cpp.
 3. **La interfaz**: la ventana desde la que hablamos con él, por ejemplo una terminal, una web local o VS Code.
@@ -218,7 +222,7 @@ Además:
 
 ### La lección importante: no todo necesita un modelo de lenguaje
 
-La parte crítica —comprobar, descargar, verificar y archivar— debe hacerla un **programa determinista**, por ejemplo un script en Python lanzado por un temporizador de systemd o por cron. Es más fiable, más barato y más fácil de auditar que pedirle a un modelo que «navegue y se las apañe».
+La parte crítica —comprobar, descargar, verificar y archivar— debe hacerla un **programa determinista**, por ejemplo un script en Python lanzado por un temporizador de systemd o por cron. Es más fiable, más barato y más fácil de auditar que pedirle a un modelo que «navegue y se las apañe». Pero ojo, la IA también nos ayudará a crear y probar el script.
 
 El modelo local aporta valor en la parte flexible:
 
@@ -256,6 +260,8 @@ Esta combinación —**script fiable para actuar + modelo local para interpretar
 | Registros, copias y mantenimiento | 13. Seguridad y mantenimiento |
 
 Al final del curso, este caso puede ser el proyecto final o uno de los proyectos guiados.
+
+> [!todo] revisar la caja de texto, se ve mal
 
 ## 1.7. Segundo proyecto transversal: un «second brain» al estilo Karpathy · Medio
 
@@ -300,6 +306,9 @@ Karpathy usa modelos en la nube; nosotros construiremos lo mismo con el modelo l
 
 Los dos proyectos transversales se complementan: el de Raspberry Pi Press alimenta una colección de publicaciones, y el second brain es donde ese conocimiento —y el de nuestros cursos, el taller o la investigación— se convierte en notas vivas que podemos consultar.
 
+> [!todo] añadir enlace a Obsidian y al glosario y enlace a la publicación
+> [!todo] indicar los números de los capítulos
+
 ## 1.8. Tercer proyecto transversal: revisor automático de trabajos de alumnos · Medio
 
 Este curso quiere ser muy práctico, y pocos proyectos lo son tanto como este: un asistente local que ayuda al docente a revisar los trabajos entregados por el alumnado. La idea es sencilla de contar: los trabajos se descargan del aula virtual a una carpeta, el sistema los compara entre sí buscando duplicados y copias, valora indicios de que estén hechos con IA y produce una **primera valoración** de cada trabajo según el enunciado de la tarea y una rúbrica detallada. El docente lee ese informe, contrasta y pone la nota: el sistema prepara el trabajo pesado, no sustituye el juicio profesional.
@@ -325,6 +334,8 @@ Los trabajos de los alumnos son datos personales y, a menudo, de menores: subirl
 - Capítulos de agentes y aplicaciones: la cadena completa descarga → extracción → comparación → valoración → informe, con permisos limitados a la carpeta de trabajos.
 - Capítulo de seguridad: datos de menores, anonimización cuando sea posible, copias y borrado al terminar el curso.
 
+> [!todo] indicar número de capítulos
+
 ## 1.9. Cuarto proyecto transversal: un ciclo de cine clásico en dominio público · Medio
 
 Otro proyecto muy agradecido es preparar un **ciclo de películas clásicas** y conseguir las películas para verlas en casa o en clase. Aquí la IA hace dos trabajos distintos:
@@ -341,6 +352,8 @@ El resultado es una carpeta-ciclo lista para usar: películas ordenadas por fech
 - Capítulo 5: pedir la lista al modelo con criterios claros y corregirla en conversación.
 - Capítulos de agentes y aplicaciones: búsqueda en los archivos públicos, descarga con comprobación, inventario de lo ya descargado y fichas automáticas.
 - Capítulo de seguridad: verificar derechos y licencias, y limitar la escritura a la carpeta del ciclo.
+
+> [!todo] indicar número de capítulos
 
 ## 1.10. Actividad del capítulo
 
