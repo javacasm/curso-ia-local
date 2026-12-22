@@ -192,12 +192,12 @@ footer{max-width:54rem;margin:0 auto;padding:1rem 1.4rem;color:var(--pie);font-s
 </style>
 </head>
 <body>
-<header><span class="titulo">Asistente/agente con IA local · v0.4.14</span>
+<header><span class="titulo">Asistente/agente con IA local · v0.4.15</span>
 <span class="cabecera-botones"><span class="control-letra"><button class="boton-letra" id="letra-menos" aria-label="Reducir tamaño de letra">−</button><span class="a">A</span><button class="boton-letra" id="letra-mas" aria-label="Aumentar tamaño de letra">+</button></span><button id="boton-tema" aria-label="Cambiar tema claro u oscuro">🌙</button><button id="boton-indice" aria-label="Abrir índice">☰ Índice</button></span></header>
 <div id="velo"></div>
 <nav id="indice"><button id="cerrar-indice" aria-label="Cerrar índice">✕</button><h2>Contenidos</h2>{{NAV}}</nav>
 <main><div class="portada"><img class="portada-clara" src="https://raw.githubusercontent.com/javacasm/curso-ia-local/main/images/portada-curso-ia-local.webp" alt="Portada del curso: adolescente con su ordenador, un robot a medio montar y una impresora 3D"><img class="portada-oscura" src="https://raw.githubusercontent.com/javacasm/curso-ia-local/main/images/portada-alternativa-hacker.webp" alt="Portada oscura del curso: puesto de trabajo con pantallas de terminal y código"></div>{{CUERPO}}</main>
-<footer>Versión 0.4.14, documento en construcción (6 de 16 capítulos). Será 0.9 con todos los capítulos redactados y 1.0 tras la revisión completa. Curso de Jose Antonio Vacas (@javacasm), licencia CC BY-SA 4.0.
+<footer>Versión 0.4.15, documento en construcción (6 de 16 capítulos). Será 0.9 con todos los capítulos redactados y 1.0 tras la revisión completa. Curso de Jose Antonio Vacas (@javacasm), licencia CC BY-SA 4.0.
 Fuentes en <a href="https://github.com/javacasm/curso-ia-local">github.com/javacasm/curso-ia-local</a>.</footer>
 <div id="popup" role="dialog" aria-live="polite">
 <button class="cerrar" aria-label="Cerrar">×</button>
@@ -212,6 +212,14 @@ const aplicarLetra=()=>{tamLetra=Math.min(140,Math.max(80,tamLetra));document.do
 aplicarLetra();
 document.getElementById('letra-menos').addEventListener('click',()=>{tamLetra-=10;aplicarLetra()});
 document.getElementById('letra-mas').addEventListener('click',()=>{tamLetra+=10;aplicarLetra()});
+// Posición de lectura: se guarda en este navegador y se restaura al volver,
+// salvo que la dirección traiga un ancla concreta (#seccion).
+let posGuardada=null;try{posGuardada=JSON.parse(localStorage.getItem('posicion-curso'))}catch(e){}
+if(posGuardada&&!location.hash){addEventListener('load',()=>{const max=document.documentElement.scrollHeight-innerHeight;scrollTo(0,Math.min(posGuardada.y,Math.max(0,max*posGuardada.f)))})}
+let temporizadorPos=null;
+const guardarPos=()=>{try{const max=document.documentElement.scrollHeight-innerHeight;localStorage.setItem('posicion-curso',JSON.stringify({y:scrollY,f:max>0?scrollY/max:0}))}catch(e){}};
+addEventListener('scroll',()=>{clearTimeout(temporizadorPos);temporizadorPos=setTimeout(guardarPos,400)},{passive:true});
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')guardarPos()});
 const indice=document.getElementById('indice'),velo=document.getElementById('velo');
 const cerrar=()=>{indice.classList.remove('abierto');velo.classList.remove('visible')};
 document.getElementById('boton-indice').addEventListener('click',()=>{indice.classList.toggle('abierto');velo.classList.toggle('visible',indice.classList.contains('abierto'))});
