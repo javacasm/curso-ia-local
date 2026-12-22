@@ -180,6 +180,20 @@ No es una persona, no tiene conciencia y no «sabe» como sabemos nosotros. Pued
 
 Un **asistente** es ese modelo rodeado de una interfaz cómoda y de instrucciones para una tarea. Un **agente** es un asistente al que además le damos herramientas para actuar: buscar en archivos, descargar una revista o encender una luz, siempre con los permisos que decidamos.
 
+### ¿Qué sabe un modelo? ¿Se sabe los libros enteros?
+
+No guarda los libros: guarda los **patrones** que sacó de leerlos. Imagina que lees millones de libros y, en vez de guardarlos, ajustas miles de millones de ruedecitas —los parámetros— para que, dado el principio de una frase, aciertes cómo sigue. Al terminar, los libros se tiran y solo quedan las ruedecitas. Por eso un modelo de 8B ocupa unos 5 GB y no terabytes: dentro no hay textos, hay una compresión con pérdidas de lo que leyó.
+
+Consecuencia práctica: puede recitar de memoria fragmentos muy repetidos —frases célebres, código famoso—, pero si le pides la página 214 de una novela, se la inventará con total seguridad. A eso se le llama **alucinación**: no distingue «lo recuerdo» de «suena plausible», porque para él es lo mismo. Tampoco puede decirte de qué libro sacó un dato: literalmente, ya no lo sabe.
+
+Lo que sí guarda, mezclado en sus parámetros, son tres cosas: el **idioma** —gramática, estilo, cómo se escribe un correo o un poema—, **conocimiento del mundo** —hechos, fechas, fórmulas— y **procedimientos** —cómo se resuelve una ecuación o se estructura un programa—. De ahí salen sus habilidades: un modelo local de 8B programa como un alumno aventajado y resuelve física de instituto o primeros cursos si razona paso a paso, pero se pierde en programas largos y falla en cálculo largo, porque predice texto, no calcula. Los modelos gigantes de las empresas están varios escalones por encima, con el mismo talón de Aquiles: inventan con aplomo.
+
+### ¿Cómo se les entrena?
+
+El **entrenamiento** tiene tres fases. Primera, el **preentrenamiento**: leer una cantidad absurda de texto —libros, web, código— jugando a predecir la siguiente palabra miles de millones de veces, ajustando las ruedecitas cada vez que falla. Dura meses en miles de tarjetas gráficas y es donde aprende casi todo. Segunda, el **ajuste por instrucciones**: personas le enseñan con ejemplos a responder como asistente y no como un loro que continúa textos. Tercera, el **alineamiento**: personas puntúan sus respuestas y se refuerza lo útil e inofensivo; de aquí salen también los rechazos de los que hablaremos en el capítulo 4. Cuando una empresa «libera» un modelo, nos da el resultado final de ese proceso: las ruedecitas ya ajustadas.
+
+> Idea clave: el conocimiento de un modelo tiene fecha de caducidad, la del fin de su entrenamiento. No sabe nada de después salvo que se lo contemos en la conversación o se lo demos en documentos. Eso es justo el capítulo 6: darle los libros de verdad en el momento de preguntar, en vez de fiarlo todo a su memoria difusa.
+
 Este curso se centra en modelos de lenguaje, los que trabajan con texto. Pero hay otra familia muy conocida: los **modelos generadores de imagen y vídeo**, que crean una imagen —o unos segundos de vídeo— a partir de una descripción escrita. También los hay que se pueden descargar y ejecutar en local, aunque piden bastante tarjeta gráfica. Los mencionaremos cuando encajen, pero el asistente que montamos aquí piensa con palabras.
 
 ## 0.10. Actividad del capítulo
@@ -196,6 +210,7 @@ No hace falta que sepas hacer nada más por ahora. De eso se encarga el curso.
 - Archivo, carpeta y ruta son las direcciones con las que nos moveremos por el disco.
 - La terminal es una ventana para dar órdenes escritas; cada orden es un comando.
 - «En local» significa que el modelo de IA trabaja en tu equipo, sin enviar tus datos fuera.
+- Un modelo no guarda los libros que leyó: guarda patrones en sus parámetros, puede alucinar y su conocimiento tiene fecha de caducidad.
 - El glosario y las cajas de colores te acompañarán durante todo el curso.
 
 ## Para saber más
@@ -217,3 +232,4 @@ Antes de seguir, marca cada punto solo cuando puedas demostrarlo, no cuando «te
 - [ ] Sé qué quiere decir «en local» y qué diferencia hay con usar un servicio en la nube.
 - [ ] Conozco las reglas de seguridad con comandos: leer antes de pegar y desconfiar de lo que no entiendo.
 - [ ] Sé dónde está el glosario y cómo se usan las cajas de colores del curso.
+- [ ] Entiendo que el modelo no guarda los libros, que puede alucinar y que hay que comprobar sus respuestas.
