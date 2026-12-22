@@ -91,7 +91,14 @@ Inconvenientes:
 | Formato de modelo | Su almacén propio | GGUF suelto | GGUF |
 | API local | Sí, puerto 11434 | Sí, compatible OpenAI | Sí, puerto 1234 |
 | Código abierto | Sí | Sí | No |
+| Reparto CPU/GPU | Lo decide él | Lo decides tú, capa a capa | Deslizadores |
+| Modelos MoE grandes | Carga el modelo entero: si no cabe, no cabe | Puede dejar expertos en RAM o disco y subirlos al usarlos | Carga el modelo entero |
+| Contexto | Se configura, con menos detalle | Exacto, token a token | Deslizadores |
 | Ideal para | Aprender y construir el asistente | Exprimir y entender el motor | Probar modelos con clics |
+
+Y un dato que pone la tabla en su sitio: Ollama ejecuta los modelos con tecnología de llama.cpp por dentro —lo comprobaremos en este mismo capítulo al mirar `ollama ps`—. No son rivales, son capas: llama.cpp es el motor, Ollama es el coche completo con salpicadero sencillo.
+
+> Idea clave: la regla práctica del curso es Ollama para el día a día y el agente; llama.cpp cuando un modelo no cabe o queremos exprimir el hardware —por ejemplo, un MoE grande repartiendo expertos entre VRAM, RAM y disco, como vimos en el capítulo 2—; y LM Studio para curiosear modelos sin terminal.
 
 ## 3.3. Nuestra elección para el curso: Ollama
 
