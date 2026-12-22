@@ -111,9 +111,9 @@ def main():
         secciones = []
         def ancla(m):
             id_sec = id_cap + "--" + slug(re.sub(r"<[^>]+>", "", m.group(2)))
-            secciones.append((id_sec, re.sub(r"<[^>]+>", "", m.group(2))))
+            secciones.append((int(m.group(1)), id_sec, re.sub(r"<[^>]+>", "", m.group(2))))
             return f'<h{m.group(1)} id="{id_sec}">{m.group(2)}</h{m.group(1)}>'
-        html_cap = re.sub(r"<h([12])>(.*?)</h\1>", ancla, html_cap)
+        html_cap = re.sub(r"<h([123])>(.*?)</h\1>", ancla, html_cap)
         if "glosario" not in ruta.name:
             html_cap = enlazar_terminos(html_cap, terminos)
         nav.append((id_cap, titulo, secciones[1:]))
@@ -122,11 +122,27 @@ def main():
 
     nav_html = []
     for id_cap, titulo, secciones in nav:
-        items = "".join(
-            f'<li><a href="#{i}">{html.escape(t)}</a></li>' for i, t in secciones)
+        # Árbol de dos niveles: secciones (h2) con sus subsecciones (h3)
+        items, i = [], 0
+        while i < len(secciones):
+            nivel, id_sec, tit_sec = secciones[i]
+            subs = []
+            i += 1
+            while i < len(secciones) and secciones[i][0] == 3:
+                subs.append(secciones[i]); i += 1
+            if subs:
+                sub_items = "".join(
+                    f'<li><a href="#{si}">{html.escape(st)}</a></li>'
+                    for _, si, st in subs)
+                items.append(
+                    f'<li><details class="sub"><summary>'
+                    f'<a href="#{id_sec}">{html.escape(tit_sec)}</a></summary>'
+                    f"<ul>{sub_items}</ul></details></li>")
+            else:
+                items.append(f'<li><a href="#{id_sec}">{html.escape(tit_sec)}</a></li>')
         nav_html.append(
             f'<details><summary><a href="#{id_cap}">{html.escape(titulo)}</a></summary>'
-            f"<ul>{items}</ul></details>")
+            f"<ul>{''.join(items)}</ul></details>")
 
     datos = {t: {"def": d, "url": u} for t, (d, u) in terminos.items()}
     pagina = PLANTILLA.replace("{{NAV}}", "".join(nav_html))
@@ -168,6 +184,8 @@ nav#indice.abierto{transform:none}
 nav#indice summary{cursor:pointer;padding:.45rem 0;font-weight:600}
 nav#indice ul{list-style:none;margin:.2rem 0 .6rem;padding-left:1rem}
 nav#indice li{padding:.22rem 0}
+nav#indice details.sub summary{font-weight:400;padding:.1rem 0}
+nav#indice details.sub ul{font-size:.9rem;margin:.1rem 0 .3rem;padding-left:1.1rem}
 nav#indice a{color:var(--azul);text-decoration:none}
 main{max-width:54rem;margin:0 auto;padding:1rem 1.4rem 4rem}
 h1{color:var(--azul);font-size:1.7rem;line-height:1.25}h2{color:var(--azul);margin-top:2.2rem}
@@ -192,12 +210,12 @@ footer{max-width:54rem;margin:0 auto;padding:1rem 1.4rem;color:var(--pie);font-s
 </style>
 </head>
 <body>
-<header><span class="titulo">Asistente/agente con IA local · v0.4.17</span>
+<header><span class="titulo">Asistente/agente con IA local · v0.4.19</span>
 <span class="cabecera-botones"><span class="control-letra"><button class="boton-letra" id="letra-menos" aria-label="Reducir tamaño de letra">−</button><span class="a">A</span><button class="boton-letra" id="letra-mas" aria-label="Aumentar tamaño de letra">+</button></span><button id="boton-tema" aria-label="Cambiar tema claro u oscuro">🌙</button><button id="boton-indice" aria-label="Abrir índice">☰ Índice</button></span></header>
 <div id="velo"></div>
 <nav id="indice"><button id="cerrar-indice" aria-label="Cerrar índice">✕</button><h2>Contenidos</h2>{{NAV}}</nav>
 <main><div class="portada"><img class="portada-clara" src="https://raw.githubusercontent.com/javacasm/curso-ia-local/main/images/portada-curso-ia-local.webp" alt="Portada del curso: adolescente con su ordenador, un robot a medio montar y una impresora 3D"><img class="portada-oscura" src="https://raw.githubusercontent.com/javacasm/curso-ia-local/main/images/portada-alternativa-hacker.webp" alt="Portada oscura del curso: puesto de trabajo con pantallas de terminal y código"></div>{{CUERPO}}</main>
-<footer>Versión 0.4.17, documento en construcción (6 de 16 capítulos). Será 0.9 con todos los capítulos redactados y 1.0 tras la revisión completa. Curso de Jose Antonio Vacas (@javacasm), licencia CC BY-SA 4.0.
+<footer>Versión 0.4.19, documento en construcción (6 de 16 capítulos). Será 0.9 con todos los capítulos redactados y 1.0 tras la revisión completa. Curso de Jose Antonio Vacas (@javacasm), licencia CC BY-SA 4.0.
 Fuentes en <a href="https://github.com/javacasm/curso-ia-local">github.com/javacasm/curso-ia-local</a>.</footer>
 <div id="popup" role="dialog" aria-live="polite">
 <button class="cerrar" aria-label="Cerrar">×</button>

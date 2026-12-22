@@ -94,7 +94,18 @@ Ese contexto ocupa memoria mientras se usa: es la llamada **KV cache**, que crec
 
 Estas cifras son orientativas: el contexto, la cuantización exacta y el motor utilizado pueden cambiarlas. Conviene dejar un 20–30 % de margen sobre el tamaño del archivo del modelo.
 
-> Ojo con los modelos MoE (*Mixture of Experts*): pueden anunciar muchos parámetros totales pero activar solo una parte en cada token. Aun así, normalmente hay que cargar el modelo completo en memoria, salvo que el motor y el formato permitan otra cosa.
+### Modelos MoE: muchos parámetros, pocos trabajando
+
+En un modelo normal —**denso**, como nuestro `qwen3:8b`— todos los parámetros trabajan en cada token. En un **MoE** (*Mixture of Experts*, mezcla de expertos), gran parte del modelo está repartida en «expertos»: bloques especializados, como departamentos de una empresa. Cuando llega un token, un pequeño componente llamado **enrutador** decide qué expertos se ocupan de él —normalmente unos pocos de entre decenas o cientos— y el resto duerme. Por eso un MoE se anuncia con dos cifras: parámetros totales y activos. Por ejemplo, un modelo «35B-A3B» tiene 35.000 millones de parámetros en total, pero solo unos 3.000 millones trabajan en cada token.
+
+La decisión se toma token a token: el token «gato» puede ir a unos expertos y el siguiente, «duerme», a otros. De ahí salen dos consecuencias:
+
+- La **velocidad** depende sobre todo de los parámetros activos, porque son los que hay que leer de la memoria para cada token: un 35B-A3B puede generar tan rápido como un modelo denso de 3B, con un conocimiento más cercano al de uno grande.
+- La **memoria para guardarlo** depende de los totales: cualquier experto puede ser llamado en el siguiente token, así que todos tienen que estar en algún sitio accesible.
+
+Y aquí entra lo que depende del **motor de inferencia**, el programa que ejecuta el modelo. El motor más simple carga el modelo entero en memoria: es lo que hace Ollama, y por eso un MoE de 35B no cabe en un equipo con 8 GB de VRAM por esa vía. Motores con más control, como llama.cpp, permiten repartir: los expertos que menos se usan pueden quedarse en la RAM —o incluso en el disco— y solo suben a la VRAM cuando el enrutador los llama. Se gana que quepa; se paga que, cuando un experto tiene que viajar desde la RAM o el disco, ese token tarda más. Si el reparto está bien hecho, casi ni se nota; si está mal, la generación va a tirones.
+
+> Idea clave: en un MoE, los parámetros activos mandan en la velocidad, los totales mandan en la memoria, y el motor decide cuánto de esa memoria tiene que ser rápida —VRAM— y cuánto puede ser lenta —RAM o disco—.
 
 ## 2.4. Qué se puede hacer según el equipo
 
