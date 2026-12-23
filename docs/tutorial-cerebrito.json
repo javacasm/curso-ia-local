@@ -50,9 +50,13 @@
     {
      "rescate": "Anota el modelo de tu equipo y el mensaje exacto, y cuéntaselo a Jose. En equipos muy antiguos puede pasar, y saberlo también forma parte de la prueba.",
      "sintoma": "Dice que mi dispositivo no es compatible"
+    },
+    {
+     "sintoma": "He elegido una categoría y me ha asignado un «pal»",
+     "rescate": "No pasa nada: no hace falta desinstalar. Ignora ese compañero, ve al menú (☰) → Models y sigue el tutorial eligiendo tú el Qwen3 que toque según tu equipo. Lo importante es que al final anotes qué modelo cargaste de verdad."
     }
    ],
-   "texto": "PocketPal AI es la aplicación que ejecutará el modelo dentro de tu dispositivo. Es gratuita y de código abierto, no pide cuenta y no necesitas pagar nada: si ofrece una compra «Plus», ignórala, para esta prueba no hace falta.",
+   "texto": "PocketPal AI es la aplicación que ejecutará el modelo dentro de tu dispositivo. Es gratuita y de código abierto, no pide cuenta y no necesitas pagar nada: si ofrece una compra «Plus», ignórala, para esta prueba no hace falta. Al abrirla por primera vez puede preguntarte «What's your pal for?» (para qué quieres tu compañero) con categorías como Smart Chat o Coding: pulsa «Skip» (saltar), arriba a la derecha. Si eliges una categoría, la aplicación te asigna ella un modelo («pal») y ya no sabríamos exactamente qué estamos probando; con Skip eliges tú el cerebrito en los pasos siguientes.",
    "titulo": "2. Instala PocketPal AI",
    "variantes": {
     "Android": {
@@ -68,7 +72,7 @@
      "nota": "Pulsa el botón y se abre la ficha oficial de PocketPal AI en el App Store (pide iOS/iPadOS 15.1 o posterior). Instálala y ábrela una vez; no crees ninguna cuenta ni pagues la compra opcional."
     }
    },
-   "ver": "PocketPal AI se abre y ves una pantalla de chat o de bienvenida, todavía sin modelo cargado."
+   "ver": "PocketPal AI se abre y, tras pulsar «Skip» si te lo pide, ves una pantalla de chat o de bienvenida, todavía sin modelo cargado."
   },
   {
    "ayuda": "No sé qué tamaño de modelo elegir para mi dispositivo",
