@@ -16,6 +16,32 @@ Soy un usuario bastante intensivo de IA y llevaba tiempo con la idea de montar u
 Como todo lo relacionado con la tecnología es algo que cambia muy rápido, tan rápido que a medida que lo iba montando iban cambiando cosas. Eso no quiere decir que ya no sirva, todo lo que vayas aprendiendo te será útil más adelante, cuando tu sistema evolucione y crezca.
 
 
+## Para impacientes: tu primer asistente en 15 minutos · Exprés
+
+¿Quieres verlo funcionando esta tarde y entenderlo después? Este es tu camino. Una sola receta, sin alternativas: al final tendrás un asistente de IA en tu propio ordenador, sin pagar cuota y sin que tus preguntas salgan de casa. Cada paso enlaza al capítulo que lo explica, por si te engancha.
+
+1. **Instala Ollama**, el programa que ejecuta el modelo. En Linux, un comando en la terminal; en Windows y macOS, el instalador de su web. *¿Por qué Ollama? Capítulo 3.*
+
+```bash
+curl -fsSL https://ollama.com/install.sh | sh
+```
+
+2. **Descarga el modelo** qwen3:8b —unos 5 GB, paciencia con la conexión— y hazle tu primera pregunta:
+
+```bash
+ollama run qwen3:8b "Hola, ¿quién eres y qué sabes hacer?"
+```
+
+Si responde en español, ya tienes IA local. *¿Qué es un modelo y por qué este? Capítulos 0.9 y 4.*
+
+3. **Ponle una cara bonita** con Open WebUI, una interfaz de chat en el navegador parecida a la de los servicios de pago, pero en tu equipo. Necesita Docker; la receta completa, con sus avisos, está en el capítulo 5. Si Docker te suena a chino, salta este paso: la terminal ya funciona.
+
+4. **Pregúntale algo tuyo**: resume un texto, explica un tema de clase, escribe un correo. Y comprueba lo importante: desconecta el wifi y vuelve a preguntar. Sigue respondiendo, porque vive en tu ordenador. *¿Qué más puede hacer? Capítulo 1.*
+
+> Ojo: la letra pequeña, en una caja. El modelo se inventa cosas con mucha seguridad —comprueba lo importante—; la receta rinde distinto según tu equipo —capítulo 2—; y cuando el asistente toque tus archivos, permisos mínimos siempre —capítulo 0.4 y, más adelante, el 13—. El tutorial para impacientes se salta esto; tú ya lo sabes.
+
+¿Te ha gustado? Entonces empieza el curso por el itinerario básico, desde 0.1: es el mismo camino, contado con calma.
+
 ## 0.1. Para quién es este curso
 
 Este curso está pensado para empezar desde un nivel **muy, muy bajo**. No daremos por sabido que conoces la terminal, que programas, que sabes qué es un servidor o que entiendes las siglas que aparecen en informática.
@@ -51,10 +77,11 @@ Y la **caja gris azulada** muestra ejemplos y salidas esperadas, como rutas o lo
 ```
 
 
-### Tres itinerarios: básico, medio y profundiza
+### Cuatro itinerarios: exprés, básico, medio y profundiza
 
-Este curso es un solo libro con tres caminos de lectura, como las rutas de un parque natural: mismo terreno, distinta longitud. Cada sección lleva su nivel junto al título:
+Este curso es un solo libro con cuatro caminos de lectura, como las rutas de un parque natural: mismo terreno, distinta longitud. Cada sección lleva su nivel junto al título:
 
+- **Exprés** —marcado «· Exprés»—: la receta para impacientes, «tu primer asistente en 15 minutos», justo tras la presentación. Primero el resultado, luego la explicación.
 - **Básico** —sin marca, es el camino por defecto—: lo imprescindible para montar y usar tu asistente desde cero. Nunca depende de lo demás: si necesita un concepto, se explica ahí en sencillo. Siguiendo solo lo básico llegas a un asistente funcionando.
 - **Medio** —marcado «· Medio»—: entender por qué funciona así, comparar alternativas y ajustar. Para cuando lo básico ya te funciona y quieres criterio propio.
 - **Profundiza** —marcado «· Profundiza»—: el diario de novedades fechadas, los casos límite y los modelos y motores especialistas. Es la parte que más rápido envejece y la que menos necesitas para empezar; «Para saber más», al final de cada capítulo, es de este nivel.

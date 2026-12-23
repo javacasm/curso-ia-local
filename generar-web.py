@@ -113,7 +113,7 @@ def main():
             titulo_html = m.group(2)
             texto_titulo = re.sub(r"<[^>]+>", "", titulo_html)
             nivel = "basico"
-            for sufijo, nombre in ((" · Medio", "medio"), (" · Profundiza", "profundiza")):
+            for sufijo, nombre in ((" · Exprés", "expres"), (" · Medio", "medio"), (" · Profundiza", "profundiza")):
                 if texto_titulo.endswith(sufijo):
                     nivel = nombre
                     texto_titulo = texto_titulo[: -len(sufijo)]
@@ -132,7 +132,7 @@ def main():
     nav_html = []
     for id_cap, titulo, secciones in nav:
         # Árbol de dos niveles: secciones (h2) con sus subsecciones (h3)
-        rango = {"basico": 0, "medio": 1, "profundiza": 2}
+        rango = {"expres": 0, "basico": 1, "medio": 2, "profundiza": 3}
         items, i = [], 0
         while i < len(secciones):
             nivel, id_sec, tit_sec, nivel_lectura = secciones[i]
@@ -143,7 +143,7 @@ def main():
             def efectivo(niv_sub):
                 return niv_sub if rango[niv_sub] > rango[nivel_lectura] else nivel_lectura
             pastilla = (f' <span class="pastilla {nivel_lectura}">'
-                        f'{"Medio" if nivel_lectura == "medio" else "Profundiza"}</span>'
+                        f'{"Exprés" if nivel_lectura == "expres" else "Medio" if nivel_lectura == "medio" else "Profundiza"}</span>'
                         if nivel_lectura != "basico" else "")
             if subs:
                 sub_items = "".join(
@@ -183,9 +183,9 @@ header{position:sticky;top:0;background:var(--azul);color:#fff;padding:.6rem 1re
 header{flex-wrap:wrap;gap:.4rem}
 [hidden]{display:none!important}
 .pastilla{font-size:.68em;font-weight:700;vertical-align:middle;border-radius:1em;padding:.08em .6em;white-space:nowrap}
-.pastilla.medio{background:#dcebf7;color:#14508c}
+.pastilla.expres{background:#e6f4ea;color:#137333}.pastilla.medio{background:#dcebf7;color:#14508c}
 .pastilla.profundiza{background:#f7e3bb;color:#7a5200}
-html[data-tema="oscuro"] .pastilla.medio{background:#16324f;color:#a9cff2}
+html[data-tema="oscuro"] .pastilla.expres{background:#173d24;color:#8fd6a4}.pastilla.medio{background:#16324f;color:#a9cff2}
 html[data-tema="oscuro"] .pastilla.profundiza{background:#4a3a14;color:#f2d492}
 nav#indice .pastilla{font-size:.72rem}
 #selector-nivel{background:#fff;color:#14508c;border:0;border-radius:.5rem;padding:.45rem .5rem;font-size:1rem;cursor:pointer}
@@ -234,12 +234,12 @@ footer{max-width:54rem;margin:0 auto;padding:1rem 1.4rem;color:var(--pie);font-s
 </style>
 </head>
 <body>
-<header><span class="titulo">Asistente/agente con IA local · v0.4.27</span>
-<span class="cabecera-botones"><select id="selector-nivel" aria-label="Nivel de lectura"><option value="basico">Básico</option><option value="medio">Medio</option><option value="todo" selected>Todo</option></select><span class="control-letra"><button class="boton-letra" id="letra-menos" aria-label="Reducir tamaño de letra">−</button><span class="a">A</span><button class="boton-letra" id="letra-mas" aria-label="Aumentar tamaño de letra">+</button></span><button id="boton-tema" aria-label="Cambiar tema claro u oscuro">🌙</button><button id="boton-indice" aria-label="Abrir índice">☰ Índice</button></span></header>
+<header><span class="titulo">Asistente/agente con IA local · v0.4.28</span>
+<span class="cabecera-botones"><select id="selector-nivel" aria-label="Nivel de lectura"><option value="expres">Exprés</option><option value="basico">Básico</option><option value="medio">Medio</option><option value="todo" selected>Todo</option></select><span class="control-letra"><button class="boton-letra" id="letra-menos" aria-label="Reducir tamaño de letra">−</button><span class="a">A</span><button class="boton-letra" id="letra-mas" aria-label="Aumentar tamaño de letra">+</button></span><button id="boton-tema" aria-label="Cambiar tema claro u oscuro">🌙</button><button id="boton-indice" aria-label="Abrir índice">☰ Índice</button></span></header>
 <div id="velo"></div>
 <nav id="indice"><button id="cerrar-indice" aria-label="Cerrar índice">✕</button><h2>Contenidos</h2>{{NAV}}</nav>
 <main><div class="portada"><img class="portada-clara" src="https://raw.githubusercontent.com/javacasm/curso-ia-local/main/images/portada-curso-ia-local.webp" alt="Portada del curso: adolescente con su ordenador, un robot a medio montar y una impresora 3D"><img class="portada-oscura" src="https://raw.githubusercontent.com/javacasm/curso-ia-local/main/images/portada-alternativa-hacker.webp" alt="Portada oscura del curso: puesto de trabajo con pantallas de terminal y código"></div>{{CUERPO}}</main>
-<footer>Versión 0.4.27, documento en construcción (6 de 16 capítulos). Será 0.9 con todos los capítulos redactados y 1.0 tras la revisión completa. Curso de Jose Antonio Vacas (@javacasm), licencia CC BY-SA 4.0.
+<footer>Versión 0.4.28, documento en construcción (6 de 16 capítulos). Será 0.9 con todos los capítulos redactados y 1.0 tras la revisión completa. Curso de Jose Antonio Vacas (@javacasm), licencia CC BY-SA 4.0.
 Fuentes en <a href="https://github.com/javacasm/curso-ia-local">github.com/javacasm/curso-ia-local</a>.</footer>
 <div id="popup" role="dialog" aria-live="polite">
 <button class="cerrar" aria-label="Cerrar">×</button>
@@ -256,9 +256,9 @@ document.getElementById('letra-menos').addEventListener('click',()=>{tamLetra-=1
 document.getElementById('letra-mas').addEventListener('click',()=>{tamLetra+=10;aplicarLetra()});
 // Nivel de lectura: Básico oculta Medio y Profundiza; Medio oculta solo
 // Profundiza; Todo lo muestra todo. Se guarda en este navegador.
-const RANGO_NIVEL={basico:0,medio:1,profundiza:2,todo:2};
+const RANGO_NIVEL={expres:0,basico:1,medio:2,profundiza:3,todo:3};
 const aplicarNivel=nivel=>{
-  const permitido=nivel==='basico'?0:nivel==='medio'?1:2;
+  const permitido=nivel==='expres'?0:nivel==='basico'?1:nivel==='medio'?2:3;
   document.querySelectorAll('main section.capitulo').forEach(sec=>{
     let ocultoHasta=null;
     [...sec.children].forEach(el=>{
