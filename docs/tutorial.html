@@ -11,6 +11,9 @@ main{max-width:58rem;margin:0 auto;padding:1rem}
 .progreso{height:.55rem;background:var(--azul-claro);border-radius:1rem;overflow:hidden;margin:.8rem 0 .3rem}
 .progreso div{height:100%;background:var(--verde);width:0;transition:width .45s ease}
 .cuenta{color:var(--suave);font-size:.92rem}
+.fila-cuenta{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+.atajo{display:flex;align-items:center;gap:.45rem;color:var(--suave);font-size:.92rem}
+.atajo select{max-width:min(24rem,72vw);border:1px solid var(--borde);border-radius:.55rem;background:var(--tarjeta);color:var(--texto);padding:.42rem .6rem;font:inherit;font-size:.94rem}
 .tarjeta{background:var(--tarjeta);border:1px solid var(--borde);border-radius:1rem;padding:1.5rem 1.7rem;margin-top:.8rem;box-shadow:0 4px 18px rgba(20,80,140,.10)}
 .tarjeta.entra{animation:entra .45s ease}.tarjeta.entra-atras{animation:entraAtras .45s ease}
 @keyframes entra{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
@@ -62,9 +65,9 @@ dialog#creditos .cerrar{float:right;border:0;background:transparent;color:var(--
 @media (max-width:600px){.tarjeta{padding:1.1rem}{header{flex-wrap:nowrap}header .titulo{font-size:.86rem;line-height:1.3}header button{margin-left:auto;flex:none}.panel-ayuda input[type=file]{font-size:.88rem}}
 @media (max-width:480px){.acciones button{flex:1}.temporizador .reloj{font-size:1.35rem}}
 </style></head><body>
-<header><span class="titulo" id="cabecera">🍞 Pulgarcito paso a paso · v0.3.0</span><button id="tema" aria-label="Cambiar tema claro u oscuro">☾</button></header>
+<header><span class="titulo" id="cabecera">🍞 Pulgarcito paso a paso · v0.3.1</span><button id="tema" aria-label="Cambiar tema claro u oscuro">☾</button></header>
 <main>
-<div class="progreso"><div id="barra"></div></div><div class="cuenta" id="cuenta">Cargando tutorial…</div>
+<div class="progreso"><div id="barra"></div></div><div class="fila-cuenta"><div class="cuenta" id="cuenta">Cargando tutorial…</div><label class="atajo">Ir a <select id="atajo-pasos" aria-label="Ir directamente a un paso"><option value="-1">Portada</option></select></label></div>
 <section class="tarjeta" id="tarjeta"><h1 id="titulo-paso">Cargando…</h1><div id="cuerpo"></div>
 <div class="ver" id="ver" style="display:none"></div>
 <button class="ayuda-boton" id="abrir-ayuda">Algo ha fallado</button>
@@ -155,6 +158,7 @@ function pintar(){
   const total=datos.pasos.length,fin=paso>=total,intro=paso<0;
   $('barra').style.width=(fin?100:intro?0:(paso+1)/total*100)+'%';
   $('cuenta').textContent=fin?'Tutorial completado':intro?datos.titulo:'Paso '+(paso+1)+' de '+total+' · '+datos.titulo;
+  $('atajo-pasos').value=String(paso);
   const tarjeta=$('tarjeta');tarjeta.classList.remove('entra','entra-atras');void tarjeta.offsetWidth;
   tarjeta.classList.add(direccion<0?'entra-atras':'entra');
   const cuerpo=$('cuerpo');cuerpo.innerHTML='';
@@ -210,10 +214,11 @@ function pintar(){
   }
   $('anterior').disabled=intro;
 }
+$('atajo-pasos').onchange=e=>{const destino=Number(e.target.value);direccion=destino<paso?-1:1;paso=destino;pintar();scrollTo({top:0,behavior:'smooth'})};
 $('anterior').onclick=()=>{if(paso>-1){direccion=-1;paso--;pintar()}};
 $('hecho').onclick=()=>{direccion=1;paso=paso>=datos.pasos.length?-1:paso+1;pintar();scrollTo({top:0,behavior:'smooth'})};
 document.addEventListener('keydown',e=>{
-  if(e.target.matches('textarea,input'))return;
+  if(e.target.matches('textarea,input,select'))return;
   if(e.key==='ArrowRight')$('hecho').click();
   if(e.key==='ArrowLeft'&&paso>-1)$('anterior').click();
 });
@@ -252,8 +257,13 @@ $('preguntar').onclick=async()=>{
   }
 };
 fetch(TUTORIALES[clave]||TUTORIALES.expres).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>{
-  datos=j;document.title=datos.titulo+' · 🍞 Pulgarcito paso a paso';
-  $('cabecera').textContent='🍞 Pulgarcito paso a paso · '+datos.titulo+' · v0.3.0';
+  datos=j;
+  const atajo=$('atajo-pasos');atajo.innerHTML='';
+  const opPortada=document.createElement('option');opPortada.value='-1';opPortada.textContent='Portada';atajo.appendChild(opPortada);
+  datos.pasos.forEach((s,i)=>{const op=document.createElement('option');op.value=String(i);op.textContent=s.titulo;atajo.appendChild(op)});
+  const opFin=document.createElement('option');opFin.value=String(datos.pasos.length);opFin.textContent='Hecho';atajo.appendChild(opFin);
+  document.title=datos.titulo+' · 🍞 Pulgarcito paso a paso';
+  $('cabecera').textContent='🍞 Pulgarcito paso a paso · '+datos.titulo+' · v0.3.1';
   if(datos.creditos){const p=document.createElement('p');p.textContent=datos.creditos;$('creditos-texto').appendChild(p)}
   pintar();
 }).catch(e=>{$('titulo-paso').textContent='No se ha podido cargar el tutorial';$('cuenta').textContent=e.message});
