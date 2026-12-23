@@ -31,7 +31,7 @@
     },
     "iPhone / iPad": {
      "comando": "Ajustes → General → Información",
-     "nota": "Mira el nombre del modelo. iPhone 12 o posterior e iPad Air 4 o posterior: vamos al modelo mediano. iPhone 11 o anterior, o iPad más antiguo: el modelo pequeño. iPad con chip M1 o posterior: el mediano irá sobrado y luego podrás probar uno mayor."
+     "nota": "Mira el nombre del modelo. iPhone 12 o posterior, iPad Air 4 o posterior e iPad de 10ª generación o posterior: vamos al modelo mediano. iPhone 11 o anterior e iPad de 9ª generación o anterior: el modelo pequeño, porque tienen menos memoria de la que parece. iPad con chip M1 o posterior: el mediano irá sobrado y luego podrás probar uno mayor."
     }
    },
    "ver": "Sabes si tu equipo es de los pequeños, medianos o grandes. Apunta el modelo exacto y la RAM si la ves: te lo pediremos al final."
@@ -77,8 +77,8 @@
   {
    "ayuda": "No sé qué tamaño de modelo elegir para mi dispositivo",
    "cantidades": [
-    "Equipo pequeño o antiguo (4 GB de RAM, iPhone 11 o anterior): Qwen3 0.6B oficial, descarga de unos 0,6 GB",
-    "Equipo normal (6 GB de RAM o más, iPhone 12 o posterior, iPad reciente): Qwen3 1.7B oficial, descarga de unos 1,9 GB",
+    "Equipo pequeño o antiguo (4 GB de RAM o menos, iPhone 11 o anterior, iPad de 9ª generación o anterior): Qwen3 0.6B oficial, descarga de unos 0,6 GB",
+    "Equipo normal (6 GB de RAM o más, iPhone 12 o posterior, iPad Air 4 o posterior, iPad de 10ª generación o posterior): Qwen3 1.7B oficial, descarga de unos 1,9 GB",
     "Equipo potente (12 GB o más, iPad con chip M): empieza también con Qwen3 1.7B para comparar; el grande viene al final"
    ],
    "errores": [
