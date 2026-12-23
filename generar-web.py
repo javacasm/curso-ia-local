@@ -182,6 +182,7 @@ html[data-tema="oscuro"]{--azul:#7db8ec;--azul-claro:#16324f;--texto:#e6eef6;--f
 header{position:sticky;top:0;background:var(--azul);color:#fff;padding:.6rem 1rem;display:flex;justify-content:space-between;align-items:center;z-index:30}
 header{flex-wrap:wrap;gap:.4rem}
 [hidden]{display:none!important}
+.caja{position:relative}.botones-caja{position:absolute;top:.35rem;right:.35rem;display:flex;gap:.3rem}.botones-caja button{background:rgba(255,255,255,.85);border:1px solid #b9cfe3;border-radius:.4rem;padding:.15rem .45rem;cursor:pointer;font-size:.85rem;line-height:1}
 .pastilla{font-size:.68em;font-weight:700;vertical-align:middle;border-radius:1em;padding:.08em .6em;white-space:nowrap}
 .pastilla.expres{background:#e6f4ea;color:#137333}.pastilla.medio{background:#dcebf7;color:#14508c}
 .pastilla.profundiza{background:#f7e3bb;color:#7a5200}
@@ -234,12 +235,12 @@ footer{max-width:54rem;margin:0 auto;padding:1rem 1.4rem;color:var(--pie);font-s
 </style>
 </head>
 <body>
-<header><span class="titulo">Crea tu agente local · v0.4.30</span>
+<header><span class="titulo">Crea tu agente local · v0.4.31</span>
 <span class="cabecera-botones"><select id="selector-nivel" aria-label="Nivel de lectura"><option value="expres">Exprés</option><option value="basico">Básico</option><option value="medio">Medio</option><option value="todo" selected>Todo</option></select><span class="control-letra"><button class="boton-letra" id="letra-menos" aria-label="Reducir tamaño de letra">−</button><span class="a">A</span><button class="boton-letra" id="letra-mas" aria-label="Aumentar tamaño de letra">+</button></span><button id="boton-tema" aria-label="Cambiar tema claro u oscuro">🌙</button><button id="boton-indice" aria-label="Abrir índice">☰ Índice</button></span></header>
 <div id="velo"></div>
 <nav id="indice"><button id="cerrar-indice" aria-label="Cerrar índice">✕</button><h2>Contenidos</h2>{{NAV}}</nav>
 <main><div class="portada"><img class="portada-clara" src="https://raw.githubusercontent.com/javacasm/curso-ia-local/main/images/portada-curso-ia-local.webp" alt="Portada del curso: adolescente con su ordenador, un robot a medio montar y una impresora 3D"><img class="portada-oscura" src="https://raw.githubusercontent.com/javacasm/curso-ia-local/main/images/portada-alternativa-hacker.webp" alt="Portada oscura del curso: puesto de trabajo con pantallas de terminal y código"></div>{{CUERPO}}</main>
-<footer>Versión 0.4.30, documento en construcción (6 de 16 capítulos). Será 0.9 con todos los capítulos redactados y 1.0 tras la revisión completa. Curso de Jose Antonio Vacas (@javacasm), licencia CC BY-SA 4.0.
+<footer>Versión 0.4.31, documento en construcción (6 de 16 capítulos). Será 0.9 con todos los capítulos redactados y 1.0 tras la revisión completa. Curso de Jose Antonio Vacas (@javacasm), licencia CC BY-SA 4.0.
 Fuentes en <a href="https://github.com/javacasm/curso-ia-local">github.com/javacasm/curso-ia-local</a>.</footer>
 <div id="popup" role="dialog" aria-live="polite">
 <button class="cerrar" aria-label="Cerrar">×</button>
@@ -254,6 +255,16 @@ const aplicarLetra=()=>{tamLetra=Math.min(140,Math.max(80,tamLetra));document.do
 aplicarLetra();
 document.getElementById('letra-menos').addEventListener('click',()=>{tamLetra-=10;aplicarLetra()});
 document.getElementById('letra-mas').addEventListener('click',()=>{tamLetra+=10;aplicarLetra()});
+// Botones copiar/descargar en las cajas de comando y código.
+document.querySelectorAll('pre.caja').forEach(pre=>{
+  const barra=document.createElement('span');barra.className='botones-caja';
+  const texto=()=>pre.querySelector('code').innerText;
+  const copiar=document.createElement('button');copiar.textContent='⧉';copiar.title='Copiar';copiar.setAttribute('aria-label','Copiar');
+  copiar.onclick=()=>{navigator.clipboard.writeText(texto()).then(()=>{copiar.textContent='✓';setTimeout(()=>copiar.textContent='⧉',1200)})};
+  const bajar=document.createElement('button');bajar.textContent='⬇';bajar.title='Descargar como script';bajar.setAttribute('aria-label','Descargar como script');
+  bajar.onclick=()=>{const ext=pre.classList.contains('comando')?'sh':'txt';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([texto()],{type:'text/plain'}));a.download='script-curso.'+ext;a.click();URL.revokeObjectURL(a.href)};
+  barra.append(copiar,bajar);pre.appendChild(barra);
+});
 // Nivel de lectura: Básico oculta Medio y Profundiza; Medio oculta solo
 // Profundiza; Todo lo muestra todo. Se guarda en este navegador.
 const RANGO_NIVEL={expres:0,basico:1,medio:2,profundiza:3,todo:3};

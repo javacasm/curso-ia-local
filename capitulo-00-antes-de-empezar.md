@@ -22,25 +22,25 @@ Como todo lo relacionado con la tecnología es algo que cambia muy rápido, tan 
 
 > Ojo: antes de empezar, el hardware. Esta receta pide un ordenador con **16 GB de RAM como mínimo —32 GB, cómodo— y, a ser posible, tarjeta gráfica con 8 GB de memoria propia**; en un Mac con chip Apple, 16 GB de memoria total valen para empezar. Con menos, el modelo irá muy lento o no cabrá. Cómo saber qué tienes y qué modelo te conviene según tu equipo: capítulo 2.
 
-1. **Instala Ollama**, el programa que ejecuta el modelo. En Linux, un comando en la terminal —la aplicación de texto negro; en Mint se abre con Ctrl+Alt+T—:
+**Paso 1. Instala Ollama**, el programa que ejecuta el modelo. En Linux, un comando en la terminal —la aplicación de texto negro; en Mint se abre con Ctrl+Alt+T—:
 
-    ```bash
-    curl -fsSL https://ollama.com/install.sh | sh
-    ```
+```bash
+curl -fsSL https://ollama.com/install.sh | sh
+```
 
-    En Windows y macOS, descarga el instalador de ollama.com y ábrelo como cualquier programa. Para comprobar que quedó instalado, escribe `ollama --version`: debe responder con un número. *¿Por qué Ollama y no otro motor? Capítulo 3.*
+En Windows y macOS, descarga el instalador de [ollama.com](https://ollama.com/download) y ábrelo como cualquier programa. Para comprobar que quedó instalado, escribe `ollama --version`: debe responder con un número. *¿Por qué Ollama y no otro motor? Capítulo 3.*
 
-2. **Descarga el modelo y haz tu primera pregunta.** El modelo es el «cerebro»; elegimos qwen3:8b porque entiende bien el español y cabe en una gráfica doméstica —la elección completa, con alternativas según tu hardware, está en el capítulo 4—. Son unos 5 GB de descarga, paciencia:
+**Paso 2. Descarga el modelo y haz tu primera pregunta.** El modelo es el «cerebro»; elegimos qwen3:8b porque entiende bien el español y cabe en una gráfica doméstica —la elección completa, con alternativas según tu hardware, está en el capítulo 4—. Son unos 5 GB de descarga, paciencia:
 
-    ```bash
-    ollama run qwen3:8b
-    ```
+```bash
+ollama run qwen3:8b
+```
 
-    Cuando aparezca el símbolo `>>>`, ya estás hablando con él: escribe «Hola, ¿quién eres y qué sabes hacer?» y pulsa Enter. Para salir, escribe `/bye`. Si tu equipo es justo de memoria, prueba en su lugar `ollama run qwen3:4b`, más ligero.
+Cuando aparezca el símbolo `>>>`, ya estás hablando con él: escribe «Hola, ¿quién eres y qué sabes hacer?» y pulsa Enter. Para salir, escribe `/bye`. Si tu equipo es justo de memoria, prueba en su lugar `ollama run qwen3:4b`, más ligero.
 
-3. **Úsalo de verdad, sin instalar nada más.** Vuelve a entrar con `ollama run qwen3:8b` y pídele algo tuyo: resumir un texto que pegues, explicar un tema de clase, redactar un correo. Y la prueba que lo cambia todo: desconecta el wifi y vuelve a preguntar. Sigue respondiendo, porque vive en tu ordenador. *¿Qué más puede hacer un asistente local? Capítulo 1.*
+**Paso 3. Úsalo de verdad, sin instalar nada más.** Vuelve a entrar con `ollama run qwen3:8b` y pídele algo tuyo: resumir un texto que pegues, explicar un tema de clase, redactar un correo. Y la prueba que lo cambia todo: desconecta el wifi y vuelve a preguntar. Sigue respondiendo, porque vive en tu ordenador. *¿Qué más puede hacer un asistente local? Capítulo 1.*
 
-4. **¿Quieres una cara bonita tipo ChatGPT?** Se llama Open WebUI y se abre en el navegador, pero necesita Docker, otro programa que hay que instalar y configurar: no cabe en esta receta sin convertirla en un curso. El paso a paso completo, sin buscar nada fuera, está en el capítulo 5; déjalo para cuando la terminal se te quede pequeña.
+**Paso 4. ¿Quieres una cara bonita tipo ChatGPT?** Se llama Open WebUI y se abre en el navegador, pero necesita Docker, otro programa que hay que instalar y configurar: no cabe en esta receta sin convertirla en un curso. El paso a paso completo, sin buscar nada fuera, está en el capítulo 5; déjalo para cuando la terminal se te quede pequeña.
 
 > Ojo: la letra pequeña, en una caja. El modelo se inventa cosas con mucha seguridad —comprueba lo importante, capítulo 0.9—; y cuando el asistente toque tus archivos, permisos mínimos siempre —capítulo 0.4 y, más adelante, el 13—. El tutorial para impacientes se salta esto; tú ya lo sabes.
 
