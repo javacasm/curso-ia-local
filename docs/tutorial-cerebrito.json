@@ -95,6 +95,10 @@
    "ayuda": "No encuentro el modelo Qwen3 o la descarga falla",
    "errores": [
     {
+     "sintoma": "Salen varios autores con el mismo modelo y no sé cuál elegir",
+     "rescate": "Elige el oficial: el que empieza por «Qwen/». Los demás (bartowski, tensorblock y otros) son copias o versiones preparadas por la comunidad; pueden estar bien, pero para comparar equipos necesitamos todos el mismo, el del creador."
+    },
+    {
      "rescate": "Es más de 1 GB en el modelo mediano: con wifi flojo tarda. Deja PocketPal abierta en primer plano y el dispositivo sin bloquear. Si se corta, vuelve a pulsar Download: suele continuar o empezar de nuevo sin problema.",
      "sintoma": "La descarga va muy lenta o se para"
     },
@@ -111,7 +115,7 @@
      "sintoma": "No tengo espacio suficiente"
     }
    ],
-   "texto": "Conéctate a wifi. En PocketPal AI abre el menú (☰) y entra en «Models». Si tu modelo aparece en la lista, pulsa «Download». Si no aparece, pulsa «+», elige añadir desde Hugging Face —la biblioteca pública de modelos— y busca el nombre exacto de tu caso. Cuando te pregunte la variante, elige la que termina en Q4_K_M: es la versión comprimida que equilibra tamaño y calidad.",
+   "texto": "Conéctate a wifi. En PocketPal AI abre el menú (☰) y entra en «Models». Si tu modelo aparece en la lista, pulsa «Download». Si no aparece, pulsa «+», elige añadir desde Hugging Face —la biblioteca pública de modelos— y busca el nombre exacto de tu caso. Cuando te pregunte la variante, elige la que termina en Q4_K_M: es la versión comprimida que equilibra tamaño y calidad. Ojo con los autores: en Hugging Face cualquiera puede subir una copia de un modelo, así que al buscar verás el mismo nombre subido por gente distinta. Fíjate en el autor, lo que va antes de la barra: para Qwen3 debe poner «Qwen», que es el creador oficial (si un día pruebas Gemma, el oficial es Google). Las descargas y los «me gusta» son una pista de popularidad, pero manda el autor. Verás también nombres conocidos como bartowski, famoso por preparar versiones comprimidas (cuantizadas) de muchos modelos: es trabajo serio y con crédito, pero para esta prueba queremos el oficial de Qwen, para que todos probemos exactamente lo mismo.",
    "titulo": "4. Descarga el modelo",
    "variantes": {
     "Modelo mediano 1.7B": {
