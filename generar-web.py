@@ -196,7 +196,7 @@ header .titulo{font-family:system-ui,sans-serif;font-weight:700}
 .control-letra .a{color:#14508c;font-weight:700;font-family:system-ui,sans-serif}
 .cabecera-botones{display:flex;gap:.5rem}
 .portada{text-align:center;margin:1rem 0 2rem}
-.portada img{border-radius:.8rem;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.portada img{width:100%;height:min(46vh,24rem);object-fit:cover;object-position:center 80%;border-radius:.8rem;box-shadow:0 6px 24px rgba(0,0,0,.18)}
 html[data-tema="oscuro"] .portada-clara{display:none}
 html:not([data-tema="oscuro"]) .portada-oscura{display:none}
 nav#indice{position:fixed;top:0;left:0;height:100dvh;width:min(22rem,88vw);background:var(--superficie);color:var(--texto);box-shadow:4px 0 18px rgba(0,0,0,.18);transform:translateX(-105%);transition:transform .25s;overflow:auto;padding:1rem;z-index:40;font-family:system-ui,sans-serif;font-size:.95rem}
@@ -234,12 +234,12 @@ footer{max-width:54rem;margin:0 auto;padding:1rem 1.4rem;color:var(--pie);font-s
 </style>
 </head>
 <body>
-<header><span class="titulo">Crea tu agente local · v0.4.29</span>
+<header><span class="titulo">Crea tu agente local · v0.4.30</span>
 <span class="cabecera-botones"><select id="selector-nivel" aria-label="Nivel de lectura"><option value="expres">Exprés</option><option value="basico">Básico</option><option value="medio">Medio</option><option value="todo" selected>Todo</option></select><span class="control-letra"><button class="boton-letra" id="letra-menos" aria-label="Reducir tamaño de letra">−</button><span class="a">A</span><button class="boton-letra" id="letra-mas" aria-label="Aumentar tamaño de letra">+</button></span><button id="boton-tema" aria-label="Cambiar tema claro u oscuro">🌙</button><button id="boton-indice" aria-label="Abrir índice">☰ Índice</button></span></header>
 <div id="velo"></div>
 <nav id="indice"><button id="cerrar-indice" aria-label="Cerrar índice">✕</button><h2>Contenidos</h2>{{NAV}}</nav>
 <main><div class="portada"><img class="portada-clara" src="https://raw.githubusercontent.com/javacasm/curso-ia-local/main/images/portada-curso-ia-local.webp" alt="Portada del curso: adolescente con su ordenador, un robot a medio montar y una impresora 3D"><img class="portada-oscura" src="https://raw.githubusercontent.com/javacasm/curso-ia-local/main/images/portada-alternativa-hacker.webp" alt="Portada oscura del curso: puesto de trabajo con pantallas de terminal y código"></div>{{CUERPO}}</main>
-<footer>Versión 0.4.28, documento en construcción (6 de 16 capítulos). Será 0.9 con todos los capítulos redactados y 1.0 tras la revisión completa. Curso de Jose Antonio Vacas (@javacasm), licencia CC BY-SA 4.0.
+<footer>Versión 0.4.30, documento en construcción (6 de 16 capítulos). Será 0.9 con todos los capítulos redactados y 1.0 tras la revisión completa. Curso de Jose Antonio Vacas (@javacasm), licencia CC BY-SA 4.0.
 Fuentes en <a href="https://github.com/javacasm/curso-ia-local">github.com/javacasm/curso-ia-local</a>.</footer>
 <div id="popup" role="dialog" aria-live="polite">
 <button class="cerrar" aria-label="Cerrar">×</button>
@@ -259,7 +259,15 @@ document.getElementById('letra-mas').addEventListener('click',()=>{tamLetra+=10;
 const RANGO_NIVEL={expres:0,basico:1,medio:2,profundiza:3,todo:3};
 const aplicarNivel=nivel=>{
   const permitido=nivel==='expres'?0:nivel==='basico'?1:nivel==='medio'?2:3;
-  document.querySelectorAll('main section.capitulo').forEach(sec=>{
+  if(nivel==='expres'){
+    document.querySelectorAll('main section.capitulo').forEach(sec=>{
+      let dentro=false;
+      [...sec.children].forEach(el=>{
+        if(el.tagName==='H2') dentro=el.dataset.nivel==='expres';
+        el.hidden=!dentro;
+      });
+    });
+  }else document.querySelectorAll('main section.capitulo').forEach(sec=>{
     let ocultoHasta=null;
     [...sec.children].forEach(el=>{
       const m=/^H([123])$/.exec(el.tagName);

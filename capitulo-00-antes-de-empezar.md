@@ -18,29 +18,33 @@ Como todo lo relacionado con la tecnología es algo que cambia muy rápido, tan 
 
 ## Para impacientes: tu primer asistente en 15 minutos · Exprés
 
-¿Quieres verlo funcionando esta tarde y entenderlo después? Este es tu camino. Una sola receta, sin alternativas: al final tendrás un asistente de IA en tu propio ordenador, sin pagar cuota y sin que tus preguntas salgan de casa. Cada paso enlaza al capítulo que lo explica, por si te engancha.
+¿Quieres verlo funcionando esta tarde y entenderlo después? Este es tu camino: una sola receta completa, sin buscar nada en internet. Al final tendrás un asistente de IA en tu propio ordenador, sin pagar cuota y sin que tus preguntas salgan de casa. Cada paso apunta al capítulo del itinerario básico que lo explica con calma, por si te engancha.
 
-1. **Instala Ollama**, el programa que ejecuta el modelo. En Linux, un comando en la terminal; en Windows y macOS, el instalador de su web. *¿Por qué Ollama? Capítulo 3.*
+> Ojo: antes de empezar, el hardware. Esta receta pide un ordenador con **16 GB de RAM como mínimo —32 GB, cómodo— y, a ser posible, tarjeta gráfica con 8 GB de memoria propia**; en un Mac con chip Apple, 16 GB de memoria total valen para empezar. Con menos, el modelo irá muy lento o no cabrá. Cómo saber qué tienes y qué modelo te conviene según tu equipo: capítulo 2.
 
-```bash
-curl -fsSL https://ollama.com/install.sh | sh
-```
+1. **Instala Ollama**, el programa que ejecuta el modelo. En Linux, un comando en la terminal —la aplicación de texto negro; en Mint se abre con Ctrl+Alt+T—:
 
-2. **Descarga el modelo** qwen3:8b —unos 5 GB, paciencia con la conexión— y hazle tu primera pregunta:
+    ```bash
+    curl -fsSL https://ollama.com/install.sh | sh
+    ```
 
-```bash
-ollama run qwen3:8b "Hola, ¿quién eres y qué sabes hacer?"
-```
+    En Windows y macOS, descarga el instalador de ollama.com y ábrelo como cualquier programa. Para comprobar que quedó instalado, escribe `ollama --version`: debe responder con un número. *¿Por qué Ollama y no otro motor? Capítulo 3.*
 
-Si responde en español, ya tienes IA local. *¿Qué es un modelo y por qué este? Capítulos 0.9 y 4.*
+2. **Descarga el modelo y haz tu primera pregunta.** El modelo es el «cerebro»; elegimos qwen3:8b porque entiende bien el español y cabe en una gráfica doméstica —la elección completa, con alternativas según tu hardware, está en el capítulo 4—. Son unos 5 GB de descarga, paciencia:
 
-3. **Ponle una cara bonita** con Open WebUI, una interfaz de chat en el navegador parecida a la de los servicios de pago, pero en tu equipo. Necesita Docker; la receta completa, con sus avisos, está en el capítulo 5. Si Docker te suena a chino, salta este paso: la terminal ya funciona.
+    ```bash
+    ollama run qwen3:8b
+    ```
 
-4. **Pregúntale algo tuyo**: resume un texto, explica un tema de clase, escribe un correo. Y comprueba lo importante: desconecta el wifi y vuelve a preguntar. Sigue respondiendo, porque vive en tu ordenador. *¿Qué más puede hacer? Capítulo 1.*
+    Cuando aparezca el símbolo `>>>`, ya estás hablando con él: escribe «Hola, ¿quién eres y qué sabes hacer?» y pulsa Enter. Para salir, escribe `/bye`. Si tu equipo es justo de memoria, prueba en su lugar `ollama run qwen3:4b`, más ligero.
 
-> Ojo: la letra pequeña, en una caja. El modelo se inventa cosas con mucha seguridad —comprueba lo importante—; la receta rinde distinto según tu equipo —capítulo 2—; y cuando el asistente toque tus archivos, permisos mínimos siempre —capítulo 0.4 y, más adelante, el 13—. El tutorial para impacientes se salta esto; tú ya lo sabes.
+3. **Úsalo de verdad, sin instalar nada más.** Vuelve a entrar con `ollama run qwen3:8b` y pídele algo tuyo: resumir un texto que pegues, explicar un tema de clase, redactar un correo. Y la prueba que lo cambia todo: desconecta el wifi y vuelve a preguntar. Sigue respondiendo, porque vive en tu ordenador. *¿Qué más puede hacer un asistente local? Capítulo 1.*
 
-¿Te ha gustado? Entonces empieza el curso por el itinerario básico, desde 0.1: es el mismo camino, contado con calma.
+4. **¿Quieres una cara bonita tipo ChatGPT?** Se llama Open WebUI y se abre en el navegador, pero necesita Docker, otro programa que hay que instalar y configurar: no cabe en esta receta sin convertirla en un curso. El paso a paso completo, sin buscar nada fuera, está en el capítulo 5; déjalo para cuando la terminal se te quede pequeña.
+
+> Ojo: la letra pequeña, en una caja. El modelo se inventa cosas con mucha seguridad —comprueba lo importante, capítulo 0.9—; y cuando el asistente toque tus archivos, permisos mínimos siempre —capítulo 0.4 y, más adelante, el 13—. El tutorial para impacientes se salta esto; tú ya lo sabes.
+
+¿Te ha gustado? Entonces sigue por el itinerario básico desde 0.1: es el mismo camino, contado con calma y con todos los porqués.
 
 ## 0.1. Para quién es este curso
 
