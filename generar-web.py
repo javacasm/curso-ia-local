@@ -174,7 +174,7 @@ PLANTILLA = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Asistente/agente con IA local</title>
+<title>Crea tu agente local — curso de IA en tu propio ordenador, desde cero</title>
 <style>
 :root{--azul:#14508c;--azul-claro:#e8f1fa;--texto:#1c2733;--fondo:#fdfefe;--superficie:#fff;--borde:#d7e3ef;--ejemplo:#eef2f6;--idea:#e6f4fb;--aviso:#fdf3e0;--pie:#5a6b7a}
 html[data-tema="oscuro"]{--azul:#7db8ec;--azul-claro:#16324f;--texto:#e6eef6;--fondo:#0d1622;--superficie:#13202f;--borde:#27435f;--ejemplo:#16283c;--idea:#12304a;--aviso:#3a2f16;--pie:#9db4c8}
@@ -234,7 +234,7 @@ footer{max-width:54rem;margin:0 auto;padding:1rem 1.4rem;color:var(--pie);font-s
 </style>
 </head>
 <body>
-<header><span class="titulo">Asistente/agente con IA local · v0.4.28</span>
+<header><span class="titulo">Crea tu agente local · v0.4.29</span>
 <span class="cabecera-botones"><select id="selector-nivel" aria-label="Nivel de lectura"><option value="expres">Exprés</option><option value="basico">Básico</option><option value="medio">Medio</option><option value="todo" selected>Todo</option></select><span class="control-letra"><button class="boton-letra" id="letra-menos" aria-label="Reducir tamaño de letra">−</button><span class="a">A</span><button class="boton-letra" id="letra-mas" aria-label="Aumentar tamaño de letra">+</button></span><button id="boton-tema" aria-label="Cambiar tema claro u oscuro">🌙</button><button id="boton-indice" aria-label="Abrir índice">☰ Índice</button></span></header>
 <div id="velo"></div>
 <nav id="indice"><button id="cerrar-indice" aria-label="Cerrar índice">✕</button><h2>Contenidos</h2>{{NAV}}</nav>
