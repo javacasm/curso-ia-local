@@ -56,12 +56,16 @@
    "titulo": "2. Instala PocketPal AI",
    "variantes": {
     "Android": {
-     "comando": "PocketPal AI",
-     "nota": "Copia ese nombre y búscalo en Google Play. Instala la aplicación llamada exactamente «PocketPal AI». Ábrela una vez y acepta solo los permisos que te parezcan normales; no necesita acceso a tus contactos ni a tus fotos para chatear."
+     "comando": "https://play.google.com/store/apps/details?id=com.pocketpalai&hl=es",
+     "enlace": "https://play.google.com/store/apps/details?id=com.pocketpalai&hl=es",
+     "enlace_texto": "▶ Instalar desde Google Play",
+     "nota": "Pulsa el botón y se abre la ficha oficial de PocketPal AI (de LLM Ventures, icono amarillo con carita). Pulsa «Instalar» y, cuando termine, abre la aplicación. Acepta solo los permisos que te parezcan normales; no necesita acceso a tus contactos ni a tus fotos para chatear."
     },
     "iPhone / iPad": {
-     "comando": "PocketPal AI",
-     "nota": "Copia ese nombre y búscalo en el App Store. Instala «PocketPal AI» (pide iOS/iPadOS 15.1 o posterior). Ábrela una vez; no crees ninguna cuenta ni pagues la compra opcional."
+     "comando": "https://apps.apple.com/es/app/pocketpal-ai/id6502579498",
+     "enlace": "https://apps.apple.com/es/app/pocketpal-ai/id6502579498",
+     "enlace_texto": "▶ Instalar desde el App Store",
+     "nota": "Pulsa el botón y se abre la ficha oficial de PocketPal AI en el App Store (pide iOS/iPadOS 15.1 o posterior). Instálala y ábrela una vez; no crees ninguna cuenta ni pagues la compra opcional."
     }
    },
    "ver": "PocketPal AI se abre y ves una pantalla de chat o de bienvenida, todavía sin modelo cargado."

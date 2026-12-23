@@ -11,9 +11,12 @@ el contexto del paso. Extensible a recetas de cocina («huele a
 quemado», foto de las lentejas).
 
 Prototipo con el tutorial exprés del curso:
-`docs/tutorial.html` (reproductor genérico v0.2.0) +
-`docs/tutorial-expres.json` (datos) y `docs/tutorial-lentejas.json`
-(receta de ejemplo, `tutorial.html?t=lentejas`). Publicado en
+`docs/tutorial.html` (reproductor genérico) +
+`docs/tutorial-expres.json` (datos), `docs/tutorial-lentejas.json`
+(receta de ejemplo, `tutorial.html?t=lentejas`) y
+`docs/tutorial-cerebrito.json` (IA diminuta en móvil/tableta,
+`tutorial.html?t=cerebrito`, con enlaces directos a Google Play y
+App Store en el paso de instalación). Publicado en
 https://javacasm.github.io/curso-ia-local/tutorial.html
 
 ## Formato de datos (un JSON por tutorial)
@@ -24,6 +27,9 @@ Tutorial: `titulo`, `subtitulo`, `intro`, `materiales` (lista previa),
 Cada paso, todo opcional salvo `titulo` y `texto`:
 
 - `comando`: texto con botón de copiar (comando, enlace…).
+- `enlace` + `enlace_texto`: botón grande que abre una URL
+  (tiendas de aplicaciones, descargas…). También dentro de
+  cada variante.
 - `variantes`: `{ "Linux": {"comando": …, "nota": …}, "Windows": … }`.
 - `comprobar`: comando de comprobación con botón de copiar.
 - `cantidades`: lista (ingredientes de ese paso, materiales…).
