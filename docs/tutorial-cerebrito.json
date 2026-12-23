@@ -216,16 +216,29 @@
   },
   {
    "ayuda": "El modelo falla las preguntas del mini examen",
-   "comando": "1) Resume en una frase: «María salió temprano porque el tren de las ocho se había cancelado; al llegar a la estación descubrió que el siguiente salía a las nueve y media, así que desayunó tranquila». /no_think\n2) Explícame qué es una contraseña segura como si tuviera diez años, en tres frases. /no_think\n3) Si un tren tarda 40 minutos en recorrer 60 kilómetros, ¿cuál es su velocidad media en kilómetros por hora? Responde solo con el número y la unidad. /no_think",
    "errores": [
     {
      "rescate": "Normal en un modelo diminuto: razona peor que una calculadora y resume peor que tú. Anota qué falló. Si quieres, repite la pregunta sin el /no_think para dejarle pensar más, y compara.",
      "sintoma": "Falla la cuenta o el resumen"
     }
    ],
-   "texto": "Tres preguntas cortas, una a una, para ver cómo de listo es tu cerebrito. Copia cada una, pégala en PocketPal y observa: ¿responde bien?, ¿en español?, ¿cuánto tarda? No hay nota; queremos comparar equipos y tamaños de modelo.",
+   "texto": "Tres preguntas cortas, una a una, para ver cómo de listo es tu cerebrito. Copia cada pregunta por separado, pégala en PocketPal, espera su respuesta y sigue con la siguiente: ¿responde bien?, ¿en español?, ¿cuánto tarda? No hay nota; queremos comparar equipos y tamaños de modelo.",
    "titulo": "8. Mini examen",
-   "ver": "Tienes tres respuestas. La tercera debería ser 90 km/h; si dice otra cosa, el cerebrito ha patinado y también queremos saberlo."
+   "ver": "Tienes tres respuestas. La tercera debería ser 90 km/h; si dice otra cosa, el cerebrito ha patinado y también queremos saberlo.",
+   "comandos": [
+    {
+     "etiqueta": "Pregunta 1 · Resumir",
+     "texto": "Resume en una frase: «María salió temprano porque el tren de las ocho se había cancelado; al llegar a la estación descubrió que el siguiente salía a las nueve y media, así que desayunó tranquila». /no_think"
+    },
+    {
+     "etiqueta": "Pregunta 2 · Explicar",
+     "texto": "Explícame qué es una contraseña segura como si tuviera diez años, en tres frases. /no_think"
+    },
+    {
+     "etiqueta": "Pregunta 3 · Calcular",
+     "texto": "Si un tren tarda 40 minutos en recorrer 60 kilómetros, ¿cuál es su velocidad media en kilómetros por hora? Responde solo con el número y la unidad. /no_think"
+    }
+   ]
   },
   {
    "ayuda": "Quiero probar un modelo más grande o borrar el que descargué",

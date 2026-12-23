@@ -26,6 +26,7 @@ h1{font-size:1.35rem;margin:.1rem 0 .6rem}
 .variantes button{border:1px solid var(--borde);background:var(--tarjeta);color:var(--texto);border-radius:999px;padding:.4rem .9rem;cursor:pointer}
 .variantes button.activa{background:#14508c;color:#fff;border-color:#14508c}
 html[data-tema=oscuro] .variantes button.activa{background:#2e6da8}
+.etiqueta-caja{font-weight:700;margin:1em 0 .3em}
 .caja{position:relative;background:var(--codigo);color:var(--codigo-texto);border-radius:.7rem;padding:1rem 3.2rem 1rem 1rem;overflow-x:auto;margin:.6rem 0}
 .caja code{font-family:ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:break-word}
 .copiar{position:absolute;top:.45rem;right:.45rem;width:2rem;height:2rem;display:flex;align-items:center;justify-content:center;background:rgba(219,234,254,.18);color:#dbeafe;border:0;border-radius:.4rem;padding:.35rem .5rem;cursor:pointer;line-height:0}
@@ -115,12 +116,14 @@ const claveProgreso='pulgarcito-progreso-'+(TUTORIALES[clave]?clave:'expres');
 const guardarProgreso=()=>{try{localStorage.setItem(claveProgreso,JSON.stringify({paso:paso,variante:variante}))}catch(e){}};
 const leerProgreso=()=>{try{return JSON.parse(localStorage.getItem(claveProgreso)||'null')}catch(e){return null}};
 const svgCopiar='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
-function cajaCodigo(texto){
+function cajaCodigo(texto,etiqueta){
+  const frag=document.createDocumentFragment();
+  if(etiqueta){const e=document.createElement('p');e.className='etiqueta-caja';e.textContent=etiqueta;frag.appendChild(e)}
   const d=document.createElement('div');d.className='caja';
   const c=document.createElement('code');c.textContent=texto;d.appendChild(c);
   const b=document.createElement('button');b.className='copiar';b.innerHTML=svgCopiar;b.title='Copiar';b.setAttribute('aria-label','Copiar');
   b.onclick=()=>navigator.clipboard.writeText(texto).then(()=>{b.textContent='✓';setTimeout(()=>b.innerHTML=svgCopiar,1200)});
-  d.appendChild(b);return d;
+  d.appendChild(b);frag.appendChild(d);return frag;
 }
 let cuentaAtras=null;
 function temporizador(segundos){
@@ -204,11 +207,13 @@ function pintar(){
       nombres.forEach(n=>{const b=document.createElement('button');b.textContent=n;if(n===variante)b.className='activa';b.onclick=()=>{variante=n;pintar()};fila.appendChild(b)});
       cuerpo.appendChild(fila);
       if(s.variantes[variante].enlace)cuerpo.appendChild(enlaceBoton(s.variantes[variante].enlace,s.variantes[variante].enlace_texto));
-      cuerpo.appendChild(cajaCodigo(s.variantes[variante].comando));
+      if(s.variantes[variante].comando)cuerpo.appendChild(cajaCodigo(s.variantes[variante].comando));
+      (s.variantes[variante].comandos||[]).forEach(c=>cuerpo.appendChild(cajaCodigo(c.texto,c.etiqueta)));
       const nota=document.createElement('p');nota.textContent=s.variantes[variante].nota;cuerpo.appendChild(nota);
     }
     if(s.enlace)cuerpo.appendChild(enlaceBoton(s.enlace,s.enlace_texto));
     if(s.comando)cuerpo.appendChild(cajaCodigo(s.comando));
+    (s.comandos||[]).forEach(c=>cuerpo.appendChild(cajaCodigo(c.texto,c.etiqueta)));
     if(s.comprobar){const q=document.createElement('p');q.textContent='Compruébalo con:';cuerpo.appendChild(q);cuerpo.appendChild(cajaCodigo(s.comprobar))}
     if(s.temporizador_segundos)cuerpo.appendChild(temporizador(s.temporizador_segundos));
     const sentidos=[['ver','Qué deberías ver'],['oler','Qué deberías oler'],['oir','Qué deberías oír']].filter(([k])=>s[k]);
@@ -244,7 +249,7 @@ $('creditos').addEventListener('click',e=>{if(e.target===$('creditos'))$('credit
 $('abrir-ayuda').onclick=()=>$('panel-ayuda').classList.toggle('abierto');
 function consulta(){
   const s=datos.pasos[Math.min(Math.max(paso,0),datos.pasos.length-1)];
-  const cmd=s.comando||(s.variantes&&variante?s.variantes[variante].comando:'');
+  const cmd=s.comando||(s.comandos?s.comandos.map(c=>c.texto).join(' | '):'')||(s.variantes&&variante?(s.variantes[variante].comando||(s.variantes[variante].comandos||[]).map(c=>c.texto).join(' | ')):'');
   return 'Estoy siguiendo el tutorial «'+datos.titulo+'», paso '+(paso+1)+' de '+datos.pasos.length+': '+s.titulo+'.\n'+
     'Lo que tenía que hacer: '+(Array.isArray(s.texto)?s.texto.join(' '):s.texto)+'\n'+(s.puntos?'Puntos: '+s.puntos.join('; ')+'\n':'')+(cmd?'Comando o enlace del paso: '+cmd+'\n':'')+
     (s.cantidades?'Cantidades: '+s.cantidades.join('; ')+'\n':'')+
