@@ -115,7 +115,7 @@
      "sintoma": "No tengo espacio suficiente"
     }
    ],
-   "texto": "Conéctate a wifi. En PocketPal AI abre el menú (☰) y entra en «Models». Si tu modelo aparece en la lista, pulsa «Download». Si no aparece, pulsa «+», elige añadir desde Hugging Face —la biblioteca pública de modelos— y busca el nombre exacto de tu caso. Cuando te pregunte la variante, elige la que termina en Q4_K_M: es la versión comprimida que equilibra tamaño y calidad. Ojo con los autores: en Hugging Face cualquiera puede subir una copia de un modelo, así que al buscar verás el mismo nombre subido por gente distinta. Fíjate en el autor, lo que va antes de la barra: para Qwen3 debe poner «Qwen», que es el creador oficial (si un día pruebas Gemma, el oficial es Google). Las descargas y los «me gusta» son una pista de popularidad, pero manda el autor. Verás también nombres conocidos como bartowski, famoso por preparar versiones comprimidas (cuantizadas) de muchos modelos: es trabajo serio y con crédito, pero para esta prueba queremos el oficial de Qwen, para que todos probemos exactamente lo mismo.",
+   "texto": "Conéctate a wifi. En PocketPal AI abre el menú (☰) y entra en «Models». Si tu modelo aparece en la lista, pulsa «Download». Si no aparece, pulsa «+», elige «Add from Hugging Face» y busca el nombre exacto de tu caso. Cuando te pregunte la variante, elige la que termina en Q4_K_M: es la versión comprimida que equilibra tamaño y calidad. Ojo con los autores: en Hugging Face cualquiera puede subir una copia de un modelo, así que al buscar verás el mismo nombre subido por gente distinta. Fíjate en el autor, lo que va antes de la barra: para Qwen3 debe poner «Qwen», que es el creador oficial (si un día pruebas Gemma, el oficial es Google). Las descargas y los «me gusta» son una pista de popularidad, pero manda el autor. Verás también nombres conocidos como bartowski, famoso por preparar versiones comprimidas (cuantizadas) de muchos modelos: es trabajo serio y con crédito, pero para esta prueba queremos el oficial de Qwen, para que todos probemos exactamente lo mismo. ¿Y qué es Hugging Face? Piensa en una tienda de aplicaciones, pero de modelos de IA: es la gran biblioteca pública donde cada modelo tiene su ficha, con su autor, su licencia, su tamaño y sus ficheros para descargar. PocketPal se conecta a ella para traerte el cerebrito; una vez descargado, ya no la necesitas. En el capítulo 1 del curso «Crea tu agente local» lo contamos con calma (botón de abajo).",
    "titulo": "4. Descarga el modelo",
    "variantes": {
     "Modelo mediano 1.7B": {
@@ -127,7 +127,9 @@
      "nota": "Copia ese nombre en el buscador de Hugging Face dentro de PocketPal y elige el archivo que termina en Q4_K_M.gguf. Son unos 0,5 GB: deja la aplicación abierta hasta que termine."
     }
    },
-   "ver": "La descarga llega al 100 % y el modelo aparece en tu lista con un botón «Load» (cargar)."
+   "ver": "La descarga llega al 100 % y el modelo aparece en tu lista con un botón «Load» (cargar).",
+   "enlace": "https://javacasm.github.io/curso-ia-local/#capitulo-1-posibles-usos-de-un-asistente-agente-con-ia-local--1-1-que-necesitamos-para-construir-un-sistema-de-ia-local",
+   "enlace_texto": "📖 Hugging Face explicado en el capítulo 1 del curso"
   },
   {
    "ayuda": "Al cargar el modelo la aplicación se cierra o da un error de memoria",
