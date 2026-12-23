@@ -4,8 +4,8 @@
  "intro": "Vamos a instalar una aplicación gratuita y descargar un modelo de IA muy pequeño para que responda dentro de tu propio dispositivo, sin nube y hasta en modo avión. No necesitas saber de informática: una pantalla por paso, y si algo falla, pulsa «Algo ha fallado». Al final podrás contarle a Jose cómo ha ido en tu equipo: eso es justo lo que queremos probar.",
  "materiales": [
   "Tu móvil o tableta, Android o Apple (iPhone/iPad)",
-  "Wifi para descargar el modelo una sola vez (entre 0,5 y 1,3 GB según tu equipo)",
-  "Al menos 2 GB libres de almacenamiento",
+  "Wifi para descargar el modelo una sola vez (entre 0,6 y 1,9 GB según tu equipo)",
+  "Al menos 3 GB libres de almacenamiento",
   "Batería por encima del 50 % si quieres medir cuánto gasta",
   "Unos 15 minutos, la mayor parte esperando la descarga"
  ],
@@ -77,8 +77,8 @@
   {
    "ayuda": "No sé qué tamaño de modelo elegir para mi dispositivo",
    "cantidades": [
-    "Equipo pequeño o antiguo (4 GB de RAM, iPhone 11 o anterior): Qwen3 0.6B, descarga de unos 0,5 GB",
-    "Equipo normal (6 GB de RAM o más, iPhone 12 o posterior, iPad reciente): Qwen3 1.7B, descarga de unos 1,3 GB",
+    "Equipo pequeño o antiguo (4 GB de RAM, iPhone 11 o anterior): Qwen3 0.6B oficial, descarga de unos 0,6 GB",
+    "Equipo normal (6 GB de RAM o más, iPhone 12 o posterior, iPad reciente): Qwen3 1.7B oficial, descarga de unos 1,9 GB",
     "Equipo potente (12 GB o más, iPad con chip M): empieza también con Qwen3 1.7B para comparar; el grande viene al final"
    ],
    "errores": [
@@ -99,11 +99,11 @@
      "rescate": "Elige el oficial: el que empieza por «Qwen/». Los demás (bartowski, tensorblock y otros) son copias o versiones preparadas por la comunidad; pueden estar bien, pero para comparar equipos necesitamos todos el mismo, el del creador."
     },
     {
-     "rescate": "Es más de 1 GB en el modelo mediano: con wifi flojo tarda. Deja PocketPal abierta en primer plano y el dispositivo sin bloquear. Si se corta, vuelve a pulsar Download: suele continuar o empezar de nuevo sin problema.",
+     "rescate": "Es casi 2 GB en el modelo mediano: con wifi flojo tarda. Deja PocketPal abierta en primer plano y el dispositivo sin bloquear. Si se corta, vuelve a pulsar Download: suele continuar o empezar de nuevo sin problema.",
      "sintoma": "La descarga va muy lenta o se para"
     },
     {
-     "rescate": "Elige solo el que termina en Q4_K_M.gguf. Ignora los que digan mmproj, vision o projector: son piezas para imágenes y no los necesitamos.",
+     "rescate": "En el oficial de Qwen solo hay un fichero .gguf, el Q8_0: ese. Si ves muchos archivos (Q4_K_M, Q5, IQ…), estás en la copia de un tercero como bartowski; vuelve atrás y entra en el de autor Qwen. Ignora siempre los que digan mmproj, vision o projector: son piezas para imágenes y no los necesitamos.",
      "sintoma": "Aparecen muchos archivos y no sé cuál elegir"
     },
     {
@@ -111,20 +111,20 @@
      "sintoma": "Me pide un token o una cuenta de Hugging Face"
     },
     {
-     "rescate": "Necesitas unos 2 GB libres. Borra alguna aplicación o vídeo grande, o prueba el modelo pequeño 0.6B, que ocupa unos 0,5 GB.",
+     "rescate": "Necesitas unos 3 GB libres para el mediano. Borra alguna aplicación o vídeo grande, o prueba el modelo pequeño 0.6B oficial, que ocupa unos 0,6 GB.",
      "sintoma": "No tengo espacio suficiente"
     }
    ],
-   "texto": "Conéctate a wifi. En PocketPal AI abre el menú (☰) y entra en «Models». Si tu modelo aparece en la lista, pulsa «Download». Si no aparece, pulsa «+», elige «Add from Hugging Face» y busca el nombre exacto de tu caso. Cuando te pregunte la variante, elige la que termina en Q4_K_M: es la versión comprimida que equilibra tamaño y calidad. Ojo con los autores: en Hugging Face cualquiera puede subir una copia de un modelo, así que al buscar verás el mismo nombre subido por gente distinta. Fíjate en el autor, lo que va antes de la barra: para Qwen3 debe poner «Qwen», que es el creador oficial (si un día pruebas Gemma, el oficial es Google). Las descargas y los «me gusta» son una pista de popularidad, pero manda el autor. Verás también nombres conocidos como bartowski, famoso por preparar versiones comprimidas (cuantizadas) de muchos modelos: es trabajo serio y con crédito, pero para esta prueba queremos el oficial de Qwen, para que todos probemos exactamente lo mismo. ¿Y qué es Hugging Face? Piensa en una tienda de aplicaciones, pero de modelos de IA: es la gran biblioteca pública donde cada modelo tiene su ficha, con su autor, su licencia, su tamaño y sus ficheros para descargar. PocketPal se conecta a ella para traerte el cerebrito; una vez descargado, ya no la necesitas. En el capítulo 1 del curso «Crea tu agente local» lo contamos con calma (botón de abajo).",
+   "texto": "Conéctate a wifi. En PocketPal AI abre el menú (☰) y entra en «Models». Si tu modelo aparece en la lista, pulsa «Download». Si no aparece, pulsa «+», elige «Add from Hugging Face» y busca el nombre exacto de tu caso. Buena noticia: el repositorio oficial de Qwen ofrece un único fichero, el que termina en Q8_0.gguf, así que no hay que elegir entre variantes: ese es el nuestro. Q8_0 es la versión poco comprimida: más calidad, a cambio de pesar más (1,9 GB el mediano, 0,6 GB el pequeño) y puede ir algo más lenta. Ojo con los autores: en Hugging Face cualquiera puede subir una copia de un modelo, así que al buscar verás el mismo nombre subido por gente distinta. Fíjate en el autor, lo que va antes de la barra: para Qwen3 debe poner «Qwen», que es el creador oficial (si un día pruebas Gemma, el oficial es Google). Las descargas y los «me gusta» son una pista de popularidad, pero manda el autor. Verás también nombres conocidos como bartowski, famoso por preparar versiones más comprimidas (cuantizadas) de muchos modelos: su Qwen3 1.7B en Q4_K_M ocupa unos 1,3 GB y es trabajo serio, con su crédito, pero es de un tercero y ofrece muchos ficheros entre los que elegir. Para esta prueba recomendamos el oficial de Qwen: un solo fichero, sin dudas, y todos probamos exactamente lo mismo. Solo si tu equipo va muy justo de espacio o el oficial te va demasiado lento, prueba el Q4_K_M de bartowski (bartowski/Qwen_Qwen3-1.7B-GGUF) y anótalo en la plantilla final. ¿Y qué es Hugging Face? Piensa en una tienda de aplicaciones, pero de modelos de IA: es la gran biblioteca pública donde cada modelo tiene su ficha, con su autor, su licencia, su tamaño y sus ficheros para descargar. PocketPal se conecta a ella para traerte el cerebrito; una vez descargado, ya no la necesitas. En el capítulo 1 del curso «Crea tu agente local» lo contamos con calma (botón de abajo).",
    "titulo": "4. Descarga el modelo",
    "variantes": {
     "Modelo mediano 1.7B": {
      "comando": "Qwen/Qwen3-1.7B-GGUF",
-     "nota": "Copia ese nombre en el buscador de Hugging Face dentro de PocketPal y elige el archivo que termina en Q4_K_M.gguf. Son unos 1,3 GB: deja la aplicación abierta hasta que termine."
+     "nota": "Copia ese nombre en el buscador de Hugging Face dentro de PocketPal, entra en el de autor Qwen y descarga el único fichero, Qwen3-1.7B-Q8_0.gguf. Son unos 1,9 GB: deja la aplicación abierta hasta que termine."
     },
     "Modelo pequeño 0.6B": {
      "comando": "Qwen/Qwen3-0.6B-GGUF",
-     "nota": "Copia ese nombre en el buscador de Hugging Face dentro de PocketPal y elige el archivo que termina en Q4_K_M.gguf. Son unos 0,5 GB: deja la aplicación abierta hasta que termine."
+     "nota": "Copia ese nombre en el buscador de Hugging Face dentro de PocketPal, entra en el de autor Qwen y descarga el único fichero, Qwen3-0.6B-Q8_0.gguf. Son unos 0,6 GB: deja la aplicación abierta hasta que termine."
     }
    },
    "ver": "La descarga llega al 100 % y el modelo aparece en tu lista con un botón «Load» (cargar).",
@@ -196,10 +196,10 @@
   },
   {
    "ayuda": "Quiero probar un modelo más grande o borrar el que descargué",
-   "comando": "📱 Cerebrito de bolsillo — mi prueba\nDispositivo: (modelo exacto)\nRAM: (si la sé; en iPhone/iPad, el modelo basta)\nModelo probado: Qwen3 0.6B / 1.7B (Q4_K_M)\nPrimera respuesta: tardó unos ___ segundos en empezar\nVelocidad: cómoda / lenta / desesperante (o tokens/s si la app los muestra)\nBatería: empecé al ___ % y terminé al ___ %\nCalor: nada / tibio / caliente\nModo avión: respondió sí / no\nMini examen: acertó ___ de 3\nLo más sorprendente o divertido: ",
+   "comando": "📱 Cerebrito de bolsillo — mi prueba\nDispositivo: (modelo exacto)\nRAM: (si la sé; en iPhone/iPad, el modelo basta)\nModelo probado: Qwen3 0.6B / 1.7B (oficial Q8_0 / bartowski Q4_K_M)\nPrimera respuesta: tardó unos ___ segundos en empezar\nVelocidad: cómoda / lenta / desesperante (o tokens/s si la app los muestra)\nBatería: empecé al ___ % y terminé al ___ %\nCalor: nada / tibio / caliente\nModo avión: respondió sí / no\nMini examen: acertó ___ de 3\nLo más sorprendente o divertido: ",
    "errores": [
     {
-     "rescate": "Prueba Qwen3 4B en Q4_K_M (unos 2,5 GB) si tienes 8 GB de RAM o más, o un iPad con chip M. Repite el mini examen y compara velocidad, calor y batería con el 1.7B. En equipos modestos irá lento: es el experimento de «hasta dónde llega».",
+     "rescate": "Prueba Qwen3 4B si tienes 8 GB de RAM o más, o un iPad con chip M. Ahí sí compensa la versión comprimida de bartowski (bartowski/Qwen_Qwen3-4B-GGUF, archivo Q4_K_M, unos 2,5 GB), porque el oficial Q8_0 pesaría más de 4 GB. Repite el mini examen y compara velocidad, calor y batería con el 1.7B. En equipos modestos irá lento: es el experimento de «hasta dónde llega».",
      "sintoma": "Mi equipo va sobrado, quiero más cerebro"
     },
     {
