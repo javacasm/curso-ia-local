@@ -6,7 +6,7 @@
 <script>
   // Pulgarcito vive ahora en su propio repo; conservamos el tutorial pedido.
   const t = new URLSearchParams(location.search).get('t');
-  location.replace('https://javacasm.github.io/pulgarcito/' + (t ? '?t=' + encodeURIComponent(t) : ''));
+  location.replace('https://javacasm.github.io/pulgarcito/?t=' + encodeURIComponent(t || 'expres'));
 </script>
 </head>
 <body>
