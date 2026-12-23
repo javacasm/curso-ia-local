@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Descarga del modelo desde Hugging Face a PocketPal</title>
+  <desc id="descripcion">PocketPal busca en Hugging Face el modelo oficial de Qwen, descarga su único fichero Q8_0 y después funciona en el dispositivo sin internet.</desc>
+  <rect width="900" height="300" rx="24" fill="#f4f8fc"/>
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#14508c"/>
+    </marker>
+  </defs>
+  <g font-family="system-ui,-apple-system,Segoe UI,sans-serif" text-anchor="middle">
+    <rect x="35" y="72" width="190" height="150" rx="20" fill="#ffffff" stroke="#c9dcee" stroke-width="3"/>
+    <circle cx="130" cy="126" r="34" fill="#ffd43b"/>
+    <path d="M112 116v22M148 116v22" stroke="#17324f" stroke-width="7" stroke-linecap="round"/>
+    <path d="M119 151q11 9 22 0" fill="none" stroke="#17324f" stroke-width="5" stroke-linecap="round"/>
+    <text x="130" y="190" font-size="25" font-weight="700" fill="#17324f">PocketPal</text>
+    <text x="130" y="216" font-size="18" fill="#5a7186">en tu equipo</text>
+
+    <path d="M238 147h72" stroke="#14508c" stroke-width="5" marker-end="url(#flecha)"/>
+    <text x="274" y="126" font-size="17" fill="#14508c">busca</text>
+
+    <rect x="330" y="52" width="240" height="190" rx="20" fill="#ffffff" stroke="#c9dcee" stroke-width="3"/>
+    <text x="450" y="94" font-size="27" font-weight="700" fill="#17324f">Hugging Face</text>
+    <text x="450" y="124" font-size="18" fill="#5a7186">biblioteca de modelos</text>
+    <rect x="370" y="145" width="160" height="58" rx="12" fill="#dcebf7"/>
+    <text x="450" y="170" font-size="19" font-weight="700" fill="#14508c">Qwen oficial</text>
+    <text x="450" y="193" font-size="17" fill="#17324f">un fichero Q8_0</text>
+
+    <path d="M583 147h72" stroke="#14508c" stroke-width="5" marker-end="url(#flecha)"/>
+    <text x="619" y="126" font-size="17" fill="#14508c">descarga</text>
+
+    <rect x="675" y="62" width="190" height="170" rx="24" fill="#17324f"/>
+    <rect x="700" y="88" width="140" height="92" rx="12" fill="#ffffff"/>
+    <text x="770" y="126" font-size="22" font-weight="700" fill="#17324f">¡Hola!</text>
+    <text x="770" y="154" font-size="17" fill="#5a7186">sin internet</text>
+    <circle cx="770" cy="206" r="8" fill="#dbeafe"/>
+    <text x="770" y="258" font-size="19" font-weight="700" fill="#17324f">IA en el bolsillo</text>
+  </g>
+</svg>

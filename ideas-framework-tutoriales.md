@@ -24,7 +24,12 @@ https://javacasm.github.io/curso-ia-local/tutorial.html
 Tutorial: `titulo`, `subtitulo`, `intro`, `materiales` (lista previa),
 `creditos` (autoría/referencias, norma del usuario) y `final`.
 
-Cada paso, todo opcional salvo `titulo` y `texto`:
+Cada paso, todo opcional salvo `titulo` y `texto`. `texto` puede ser
+un párrafo o una lista de párrafos; para pasos largos se combina con
+`puntos` (lista con viñetas), `imagen` (`src`, `alt`, `pie`) y
+`apartados` (cajas con `titulo` y `texto`), en vez de un bloque
+apelotonado. El pie visible es corto: créditos y otros tutoriales
+van en una ventana emergente al pulsar su botón.
 
 - `comando`: texto con botón de copiar (comando, enlace…).
 - `enlace` + `enlace_texto`: botón grande que abre una URL

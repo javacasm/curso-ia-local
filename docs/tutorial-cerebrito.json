@@ -115,7 +115,40 @@
      "sintoma": "No tengo espacio suficiente"
     }
    ],
-   "texto": "Conéctate a wifi. En PocketPal AI abre el menú (☰) y entra en «Models». Si tu modelo aparece en la lista, pulsa «Download». Si no aparece, pulsa «+», elige «Add from Hugging Face» y busca el nombre exacto de tu caso. Buena noticia: el repositorio oficial de Qwen ofrece un único fichero, el que termina en Q8_0.gguf, así que no hay que elegir entre variantes: ese es el nuestro. Q8_0 es la versión poco comprimida: más calidad, a cambio de pesar más (1,9 GB el mediano, 0,6 GB el pequeño) y puede ir algo más lenta. Ojo con los autores: en Hugging Face cualquiera puede subir una copia de un modelo, así que al buscar verás el mismo nombre subido por gente distinta. Fíjate en el autor, lo que va antes de la barra: para Qwen3 debe poner «Qwen», que es el creador oficial (si un día pruebas Gemma, el oficial es Google). Las descargas y los «me gusta» son una pista de popularidad, pero manda el autor. Verás también nombres conocidos como bartowski, famoso por preparar versiones más comprimidas (cuantizadas) de muchos modelos: su Qwen3 1.7B en Q4_K_M ocupa unos 1,3 GB y es trabajo serio, con su crédito, pero es de un tercero y ofrece muchos ficheros entre los que elegir. Para esta prueba recomendamos el oficial de Qwen: un solo fichero, sin dudas, y todos probamos exactamente lo mismo. Solo si tu equipo va muy justo de espacio o el oficial te va demasiado lento, prueba el Q4_K_M de bartowski (bartowski/Qwen_Qwen3-1.7B-GGUF) y anótalo en la plantilla final. ¿Y qué es Hugging Face? Piensa en una tienda de aplicaciones, pero de modelos de IA: es la gran biblioteca pública donde cada modelo tiene su ficha, con su autor, su licencia, su tamaño y sus ficheros para descargar. PocketPal se conecta a ella para traerte el cerebrito; una vez descargado, ya no la necesitas. En el capítulo 1 del curso «Crea tu agente local» lo contamos con calma (botón de abajo).",
+   "texto": [
+    "Conéctate a wifi y descarga el modelo desde Hugging Face. No tienes que salir de PocketPal: la aplicación hace de mensajera.",
+    "Hazlo en este orden:"
+   ],
+   "puntos": [
+    "Abre el menú ☰ de PocketPal AI y entra en «Models».",
+    "Si tu modelo aparece en la lista, pulsa «Download».",
+    "Si no aparece, pulsa «+», elige «Add from Hugging Face» y busca el nombre exacto de tu caso, de abajo.",
+    "Entra en el resultado cuyo autor sea Qwen y descarga su único fichero, el que termina en Q8_0.gguf.",
+    "Deja PocketPal abierta hasta que termine: son unos 1,9 GB el mediano y 0,6 GB el pequeño."
+   ],
+   "imagen": {
+    "src": "images/cerebrito-descarga.svg",
+    "alt": "Esquema: PocketPal busca en Hugging Face el modelo oficial de Qwen, descarga su único fichero Q8_0 y después responde en el dispositivo sin internet.",
+    "pie": "PocketPal trae el modelo una sola vez; después, el cerebrito vive en tu equipo."
+   },
+   "apartados": [
+    {
+     "titulo": "¿Por qué Q8_0?",
+     "texto": "Es la versión poco comprimida del modelo oficial: más calidad, a cambio de pesar más y poder ir algo más lenta. Como Qwen solo ofrece ese fichero, no hay que elegir entre variantes."
+    },
+    {
+     "titulo": "Ojo con los autores",
+     "texto": [
+      "En Hugging Face cualquiera puede subir una copia de un modelo, así que verás el mismo nombre subido por gente distinta. Fíjate en el autor, lo que va antes de la barra: para Qwen3 debe poner «Qwen», su creador oficial. Si un día pruebas Gemma, el oficial es Google.",
+      "Las descargas y los «me gusta» son una pista de popularidad, pero manda el autor. Verás nombres conocidos como bartowski, famoso por preparar versiones más comprimidas de muchos modelos: su Qwen3 1.7B en Q4_K_M ocupa unos 1,3 GB y es trabajo serio, con su crédito, pero es de un tercero y ofrece muchos ficheros entre los que elegir.",
+      "Para esta prueba recomendamos el oficial de Qwen: un solo fichero, sin dudas, y todos probamos exactamente lo mismo. Solo si tu equipo va muy justo de espacio o el oficial te va demasiado lento, prueba el Q4_K_M de bartowski (bartowski/Qwen_Qwen3-1.7B-GGUF) y anótalo en la plantilla final."
+     ]
+    },
+    {
+     "titulo": "¿Y qué es Hugging Face?",
+     "texto": "Piensa en una tienda de aplicaciones, pero de modelos de IA: es la gran biblioteca pública donde cada modelo tiene su ficha, con su autor, su licencia, su tamaño y sus ficheros para descargar. PocketPal se conecta a ella para traerte el cerebrito; una vez descargado, ya no la necesitas. En el capítulo 1 del curso «Crea tu agente local» lo contamos con calma (botón de abajo)."
+    }
+   ],
    "titulo": "4. Descarga el modelo",
    "variantes": {
     "Modelo mediano 1.7B": {
