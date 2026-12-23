@@ -82,6 +82,8 @@ Inconvenientes:
   - **Strata** (Niko1221, MIT): para MoE gigantes en PC de consumo, repartiendo el modelo entre VRAM, RAM y SSD, con los expertos en RAM y una caché en la gráfica que aprende cuáles se usan más. Pide 12 GB de VRAM y 48–64 GB de RAM para lo útil: fuera de la zona de nuestro equipo de referencia.
   - **Basalt** (Jesús Gulfo, MIT, derivado de Strata): solo funciona en NVIDIA Blackwell —la serie RTX 50, como la 5060 del equipo de referencia— y exprime su formato NVFP4 de 4 bits, dejando en RAM los expertos que no caben en VRAM. Es el especialista que más nos toca, pero sus paquetes de modelo son enormes y el proyecto es jovencísimo: para vigilar y probar algún día, no para montar el asistente.
   - **Gufo** (MIT): motor vertical para AMD Strix Halo —Ryzen AI MAX+ con hasta 128 GiB de memoria unificada—, con texto, voz, imagen y vídeo en un solo binario. La misma idea que Apple, en versión AMD.
+- **Magnitude** (Apache 2.0): motor abierto que reparte un modelo MoE entre VRAM, RAM y SSD, precargando expertos antes de que la gráfica los pida; tiene instalador Linux, así que sí podríamos probarlo en el equipo de referencia frente a Ollama con un modelo que no quepa entero en 8 GB. Lo conocimos por el «supertutorial para impacientes» de Pablo Ochoa (@OchoaLabs, diciembre de 2026), que lo presentaba como «el de Windows»: al mirar el proyecto resultó ser multiplataforma.
+- **oMLX** (Apache 2.0): servidor solo para Apple Silicon, con la caché KV en dos niveles —RAM y SSD— persistente entre peticiones. Referencia para quien tenga Mac; sin práctica posible en nuestro equipo.
 - **Docker**: no es un motor, sino una forma de empaquetar programas. Lo usaremos en capítulos posteriores para la interfaz web y otros servicios.
 
 ### Tabla comparativa
@@ -400,6 +402,9 @@ En **Windows** el equivalente al modo híbrido se llama **Optimus**: en Lenovo V
 - **Jesús Gulfo**: Basalt, motor MIT solo para NVIDIA Blackwell, derivado de Strata. <https://github.com/jesdga95/basalt>
 - **Equipo Gufo**: motor MIT para AMD Ryzen AI con memoria unificada. <https://github.com/gufo-org/gufo>
 - **AlehandoroVR**: «Qwen4 35B ¡IA LOCAL a 300 tokens por segundo!» (2026), el vídeo por el que conocimos estos motores especialistas. <https://youtu.be/T2g_1S69FOM>
+- **Equipo Magnitude**: motor abierto que reparte modelos MoE entre VRAM, RAM y SSD. <https://github.com/magnitudedev/magnitude>
+- **Equipo oMLX**: servidor de inferencia para Apple Silicon con caché KV en RAM y SSD. <https://github.com/jundot/omlx>
+- **Pablo Ochoa (@OchoaLabs)**: «supertutorial para impacientes» del 22 de diciembre de 2026, por el que conocimos Magnitude, oMLX y Hermes Agent. <https://x.com/OchoaLabs/status/2135324076725911930>
 - **Hugging Face**: la plataforma donde la comunidad publica modelos, fichas y variantes cuantizadas; mucho del ecosistema local se apoya en su trabajo. <https://huggingface.co>
 
 ## Lista de comprobación del capítulo

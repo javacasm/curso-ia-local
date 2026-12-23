@@ -49,3 +49,10 @@ La propia documentación de OpenClaw avisa de que con modelos pequeños el riesg
 - Guía de modelos locales para OpenClaw (recetas por memoria, tamaños y licencias): https://solorack.com/es/blog/best-local-models-for-openclaw/
 - Guía de OpenClaw con Ollama (contexto de 64k, sandbox desactivado por defecto, Node): https://hearthscale.com/blog/openclaw-local-model
 - Qué es OpenClaw (autor, licencia MIT, origen como Clawdbot en noviembre de 2025): https://www.datacamp.com/es/blog/what-is-openclaw
+
+
+## Hermes Agent como alternativa (añadido el 23/12/2026)
+
+Conocido por el post de Pablo Ochoa (@OchoaLabs, 22/12/2026). Agente personal abierto (MIT) de Nous Research: https://github.com/NousResearch/hermes-agent — memoria persistente, habilidades reutilizables que escribe tras las tareas, tareas programadas y pasarela a Telegram/Discord/Slack/WhatsApp; funciona con modelos en la nube o endpoint local (Ollama, llama.cpp…).
+
+**Trampa de contexto:** exige un modelo con al menos 64.000 tokens de contexto y rechaza al arrancar los que no llegan. Nuestro qwen3:8b en Ollama anuncia 40.960, así que tal cual no arrancaría: habría que subir num_ctx asumiendo la memoria extra de la KV cache en 8 GB de VRAM, o elegir otro modelo. Comparar en el capítulo 7 junto a OpenClaw, con seguridad y permisos como requisito previo.
