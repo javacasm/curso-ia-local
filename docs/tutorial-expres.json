@@ -1,1 +1,94 @@
-{"final":"Ya tienes tu primer asistente local. ¿Te ha gustado? Sigue por el itinerario básico del curso, desde 0.1: el mismo camino, contado con calma y con todos los porqués.","intro":"Una pantalla por paso. Haz lo que dice, comprueba que ves lo esperado y pulsa Hecho. Si algo falla, el botón de ayuda prepara la consulta para tu IA local.","pasos":[{"ayuda":"No sé cuánta RAM ni qué gráfica tiene mi equipo","texto":"Necesitas 16 GB de RAM como mínimo (32 GB, cómodo) y, a ser posible, tarjeta gráfica con 8 GB de memoria propia. En un Mac con chip Apple, 16 GB de memoria total valen para empezar. Con menos, el modelo irá muy lento o no cabrá.","titulo":"Antes de empezar: tu equipo","ver":"Sabes cuánta RAM tiene tu equipo. Si no, capítulo 2 del curso: cómo identificar tu hardware."},{"ayuda":"La instalación de Ollama ha fallado o el comando ollama no se reconoce","comprobar":"ollama --version","texto":"Ollama es el programa que ejecuta el modelo. Elige tu sistema:","titulo":"Instala Ollama","variantes":{"Linux":{"comando":"curl -fsSL https://ollama.com/install.sh | sh","nota":"Pégalo en la terminal (en Mint, Ctrl+Alt+T) y pulsa Enter."},"Windows":{"comando":"https://ollama.com/download","nota":"Descarga el instalador de Windows y ábrelo como cualquier programa."},"macOS":{"comando":"https://ollama.com/download","nota":"Descarga el instalador de macOS y ábrelo como cualquier programa."}},"ver":"Al escribir ollama --version en la terminal responde con un número de versión."},{"ayuda":"La descarga del modelo falla, va muy lenta o el modelo no responde","comando":"ollama run qwen3:8b","texto":"El modelo es el «cerebro». Elegimos qwen3:8b: entiende bien el español y cabe en una gráfica doméstica. Son unos 5 GB de descarga, paciencia. Si tu equipo es justo de memoria, usa qwen3:4b en su lugar.","titulo":"Descarga el modelo y saluda","ver":"Aparece el símbolo >>>. Escribe «Hola, ¿quién eres y qué sabes hacer?» y responde en español. Para salir: /bye"},{"ayuda":"El modelo responde raro, en inglés o se inventa cosas","comando":"ollama run qwen3:8b","texto":"Vuelve a entrar y pídele algo tuyo: resumir un texto que pegues, explicar un tema de clase, redactar un correo. Después desconecta el wifi y vuelve a preguntar: sigue respondiendo, porque vive en tu ordenador.","titulo":"Úsalo de verdad, sin wifi","ver":"Responde a tu petición y sigue respondiendo sin conexión a internet."},{"ayuda":"Quiero la interfaz bonita y no sé por dónde empezar con Docker","texto":"Open WebUI pone una interfaz de chat en el navegador, tipo ChatGPT, pero necesita Docker: no cabe en esta receta. El paso a paso completo está en el capítulo 5 del curso. Déjalo para cuando la terminal se te quede pequeña.","titulo":"¿Quieres una cara bonita?","ver":"Has decidido: seguir en terminal por ahora o ir al capítulo 5 a montar Open WebUI."}],"subtitulo":"Tutorial exprés · Crea tu agente local","titulo":"Tu primer asistente en 15 minutos"}
+{
+ "final": "Ya tienes tu primer asistente local. ¿Te ha gustado? Sigue por el itinerario básico del curso, desde 0.1: el mismo camino, contado con calma y con todos los porqués.",
+ "intro": "Una pantalla por paso. Haz lo que dice, comprueba que ves lo esperado y pulsa Hecho. Si algo falla, el botón de ayuda prepara la consulta para tu IA local.",
+ "pasos": [
+  {
+   "ayuda": "No sé cuánta RAM ni qué gráfica tiene mi equipo",
+   "texto": "Necesitas 16 GB de RAM como mínimo (32 GB, cómodo) y, a ser posible, tarjeta gráfica con 8 GB de memoria propia. En un Mac con chip Apple, 16 GB de memoria total valen para empezar. Con menos, el modelo irá muy lento o no cabrá.",
+   "titulo": "Antes de empezar: tu equipo",
+   "ver": "Sabes cuánta RAM tiene tu equipo. Si no, capítulo 2 del curso: cómo identificar tu hardware.",
+   "errores": [
+    {
+     "sintoma": "No sé cuánta RAM tiene mi equipo",
+     "rescate": "En Linux abre la terminal y escribe free -h; en Windows, Configuración → Sistema → Información; en Mac, menú Apple → Acerca de este Mac. El capítulo 2 del curso lo explica con calma."
+    }
+   ]
+  },
+  {
+   "ayuda": "La instalación de Ollama ha fallado o el comando ollama no se reconoce",
+   "comprobar": "ollama --version",
+   "texto": "Ollama es el programa que ejecuta el modelo. Elige tu sistema:",
+   "titulo": "Instala Ollama",
+   "variantes": {
+    "Linux": {
+     "comando": "curl -fsSL https://ollama.com/install.sh | sh",
+     "nota": "Pégalo en la terminal (en Mint, Ctrl+Alt+T) y pulsa Enter."
+    },
+    "Windows": {
+     "comando": "https://ollama.com/download",
+     "nota": "Descarga el instalador de Windows y ábrelo como cualquier programa."
+    },
+    "macOS": {
+     "comando": "https://ollama.com/download",
+     "nota": "Descarga el instalador de macOS y ábrelo como cualquier programa."
+    }
+   },
+   "ver": "Al escribir ollama --version en la terminal responde con un número de versión.",
+   "errores": [
+    {
+     "sintoma": "«ollama» no se reconoce como comando",
+     "rescate": "Cierra y vuelve a abrir la terminal (en Windows, reinicia si hace falta) para que reconozca el programa nuevo. Si sigue, repite la instalación y fíjate en si termina sin mensajes de error."
+    },
+    {
+     "sintoma": "La instalación se queda parada",
+     "rescate": "Espera un par de minutos: descarga unos cientos de MB. Si no avanza, cancela con Ctrl+C y repite el comando; suele ser la conexión."
+    }
+   ]
+  },
+  {
+   "ayuda": "La descarga del modelo falla, va muy lenta o el modelo no responde",
+   "comando": "ollama run qwen3:8b",
+   "texto": "El modelo es el «cerebro». Elegimos qwen3:8b: entiende bien el español y cabe en una gráfica doméstica. Son unos 5 GB de descarga, paciencia. Si tu equipo es justo de memoria, usa qwen3:4b en su lugar.",
+   "titulo": "Descarga el modelo y saluda",
+   "ver": "Aparece el símbolo >>>. Escribe «Hola, ¿quién eres y qué sabes hacer?» y responde en español. Para salir: /bye",
+   "errores": [
+    {
+     "sintoma": "La descarga va muy lenta",
+     "rescate": "Son unos 5 GB: con wifi flojo puede tardar. Déjalo descargando y sigue cuando aparezca >>>. Si tu equipo es justo, cancela con Ctrl+C y usa qwen3:4b."
+    },
+    {
+     "sintoma": "Responde muy despacio, letra a letra",
+     "rescate": "Probablemente el modelo no cabe en la gráfica y trabaja con la CPU. Cierra programas que usen la gráfica o prueba qwen3:4b, más ligero. El capítulo 4 compara tamaños."
+    }
+   ]
+  },
+  {
+   "ayuda": "El modelo responde raro, en inglés o se inventa cosas",
+   "comando": "ollama run qwen3:8b",
+   "texto": "Vuelve a entrar y pídele algo tuyo: resumir un texto que pegues, explicar un tema de clase, redactar un correo. Después desconecta el wifi y vuelve a preguntar: sigue respondiendo, porque vive en tu ordenador.",
+   "titulo": "Úsalo de verdad, sin wifi",
+   "ver": "Responde a tu petición y sigue respondiendo sin conexión a internet.",
+   "errores": [
+    {
+     "sintoma": "Responde en inglés o se inventa cosas",
+     "rescate": "Pídele que responda en español y dale el texto sobre el que trabajar: sin contexto, un modelo pequeño improvisa. Comprueba siempre lo importante (capítulo 0.9)."
+    }
+   ]
+  },
+  {
+   "ayuda": "Quiero la interfaz bonita y no sé por dónde empezar con Docker",
+   "texto": "Open WebUI pone una interfaz de chat en el navegador, tipo ChatGPT, pero necesita Docker: no cabe en esta receta. El paso a paso completo está en el capítulo 5 del curso. Déjalo para cuando la terminal se te quede pequeña.",
+   "titulo": "¿Quieres una cara bonita?",
+   "ver": "Has decidido: seguir en terminal por ahora o ir al capítulo 5 a montar Open WebUI.",
+   "errores": [
+    {
+     "sintoma": "No tengo Docker ni sé qué es",
+     "rescate": "No pasa nada: la terminal ya es un asistente completo. Docker se instala paso a paso en el capítulo 5 cuando quieras la interfaz bonita."
+    }
+   ]
+  }
+ ],
+ "subtitulo": "Tutorial exprés · Crea tu agente local",
+ "titulo": "Tu primer asistente en 15 minutos",
+ "creditos": "Tutorial del curso «Crea tu agente local» de Jose Antonio Vacas (@javacasm), CC BY-SA 4.0. Ollama es un proyecto abierto: ollama.com. El modelo qwen3 es de Alibaba (Qwen)."
+}

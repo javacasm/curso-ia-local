@@ -1,30 +1,39 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tutorial paso a paso · Crea tu agente local</title>
+<title>🍞 Pulgarcito paso a paso</title>
 <style>
-:root{--fondo:#f4f8fc;--tarjeta:#fff;--texto:#17324f;--suave:#5a7186;--azul:#14508c;--azul-claro:#dcebf7;--codigo:#0f2a44;--codigo-texto:#dbeafe;--borde:#c9dcee;--ambar:#fdf3e0;--ambar-borde:#e5b95c}
+:root{--fondo:#f4f8fc;--tarjeta:#fff;--texto:#17324f;--suave:#5a7186;--azul:#14508c;--azul-claro:#dcebf7;--codigo:#0f2a44;--codigo-texto:#dbeafe;--borde:#c9dcee;--ambar:#fdf3e0;--ambar-borde:#e5b95c;--verde:#2e9e5b}
 html[data-tema=oscuro]{--fondo:#0d1b29;--tarjeta:#132a40;--texto:#e6f0f8;--suave:#a9bfd2;--azul:#a9cff2;--azul-claro:#16324f;--codigo:#081726;--codigo-texto:#dbeafe;--borde:#2a4a68;--ambar:#3a2f14;--ambar-borde:#a9832f}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--fondo);color:var(--texto);font-size:1.06rem;line-height:1.55}
-header{background:var(--azul);color:#fff;padding:.7rem 1rem;display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}
+header{background:#14508c;color:#fff;padding:.7rem 1rem;display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}
 html[data-tema=oscuro] header{background:#0a2036}
-header .titulo{font-weight:700}header button{background:#fff;color:#14508c;border:0;border-radius:.5rem;padding:.45rem .8rem;cursor:pointer;font-size:1rem}
+header .titulo{font-weight:700;font-size:.98rem}header button{background:#fff;color:#14508c;border:0;border-radius:.5rem;padding:.45rem .8rem;cursor:pointer;font-size:1rem}
 main{max-width:44rem;margin:0 auto;padding:1rem}
 .progreso{height:.55rem;background:var(--azul-claro);border-radius:1rem;overflow:hidden;margin:.8rem 0 .3rem}
-.progreso div{height:100%;background:#2e9e5b;width:0;transition:width .45s ease}
+.progreso div{height:100%;background:var(--verde);width:0;transition:width .45s ease}
 .cuenta{color:var(--suave);font-size:.92rem}
 .tarjeta{background:var(--tarjeta);border:1px solid var(--borde);border-radius:1rem;padding:1.2rem;margin-top:.8rem;box-shadow:0 4px 18px rgba(20,80,140,.10)}
-.tarjeta.entra{animation:entra .45s ease}@keyframes entra{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+.tarjeta.entra{animation:entra .45s ease}.tarjeta.entra-atras{animation:entraAtras .45s ease}
+@keyframes entra{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes entraAtras{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
 h1{font-size:1.35rem;margin:.1rem 0 .6rem}
 .variantes{display:flex;gap:.45rem;flex-wrap:wrap;margin:.7rem 0}
 .variantes button{border:1px solid var(--borde);background:var(--tarjeta);color:var(--texto);border-radius:999px;padding:.4rem .9rem;cursor:pointer}
-.variantes button.activa{background:var(--azul);color:#fff;border-color:var(--azul)}
+.variantes button.activa{background:#14508c;color:#fff;border-color:#14508c}
 html[data-tema=oscuro] .variantes button.activa{background:#2e6da8}
-.caja{position:relative;background:var(--codigo);color:var(--codigo-texto);border-radius:.7rem;padding:1rem 3.2rem 1rem 1rem;overflow-x:auto}
+.caja{position:relative;background:var(--codigo);color:var(--codigo-texto);border-radius:.7rem;padding:1rem 3.2rem 1rem 1rem;overflow-x:auto;margin:.6rem 0}
 .caja code{font-family:ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-all}
-.copiar{position:absolute;top:.45rem;right:.45rem;background:rgba(219,234,254,.18);color:#dbeafe;border:0;border-radius:.4rem;padding:.35rem .5rem;cursor:pointer;line-height:0}
+.copiar{position:absolute;top:.45rem;right:.45rem;width:2rem;height:2rem;display:flex;align-items:center;justify-content:center;background:rgba(219,234,254,.18);color:#dbeafe;border:0;border-radius:.4rem;padding:.35rem .5rem;cursor:pointer;line-height:0}
 .ver{background:var(--azul-claro);border-radius:.7rem;padding:.8rem 1rem;margin-top:1rem}
+.ver p{margin:.25rem 0}
+.cantidades{background:var(--azul-claro);border-radius:.7rem;padding:.8rem 1rem;margin:.8rem 0}
+.cantidades ul{margin:.3rem 0;padding-left:1.2rem}
+.temporizador{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;border:1px solid var(--borde);border-radius:.7rem;padding:.7rem 1rem;margin-top:1rem}
+.temporizador .reloj{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.6rem;font-weight:700;min-width:5.2rem}
+.temporizador button{border-radius:.55rem;padding:.5rem .9rem;cursor:pointer;border:1px solid var(--borde);background:var(--tarjeta);color:var(--texto)}
+.temporizador .principal{background:var(--verde);border-color:var(--verde);color:#fff;font-weight:700}
 .acciones{display:flex;justify-content:space-between;gap:.6rem;margin-top:1.2rem;flex-wrap:wrap}
 .acciones button{border-radius:.6rem;padding:.65rem 1.1rem;cursor:pointer;font-size:1rem;border:1px solid var(--borde);background:var(--tarjeta);color:var(--texto)}
-.acciones .hecho{background:#2e9e5b;border-color:#2e9e5b;color:#fff;font-weight:700}
+.acciones .hecho{background:var(--verde);border-color:var(--verde);color:#fff;font-weight:700}
 .acciones button:disabled{opacity:.45;cursor:default}
 .ayuda-boton{margin-top:1rem;background:var(--ambar);border:1px solid var(--ambar-borde);color:var(--texto);border-radius:.6rem;padding:.6rem 1rem;cursor:pointer}
 .panel-ayuda{display:none;margin-top:1rem;border:1px solid var(--ambar-borde);background:var(--ambar);border-radius:.8rem;padding:1rem}
@@ -32,35 +41,48 @@ html[data-tema=oscuro] .variantes button.activa{background:#2e6da8}
 .panel-ayuda textarea,.panel-ayuda input{width:100%;border:1px solid var(--borde);border-radius:.5rem;padding:.55rem;background:var(--tarjeta);color:var(--texto);font:inherit;margin:.3rem 0 .7rem}
 .panel-ayuda label{font-size:.92rem;color:var(--suave)}
 .panel-ayuda button{border-radius:.55rem;padding:.55rem 1rem;cursor:pointer;border:1px solid var(--borde);background:var(--tarjeta);color:var(--texto);margin-right:.45rem;margin-top:.3rem}
+.chips{display:flex;gap:.45rem;flex-wrap:wrap;margin:.4rem 0 .7rem}
+.chips button{border-radius:999px;padding:.35rem .8rem;font-size:.92rem}
+.rescate{background:var(--tarjeta);border:1px solid var(--borde);border-radius:.6rem;padding:.7rem .9rem;margin-top:.6rem;display:none}
 .respuesta{white-space:pre-wrap;background:var(--tarjeta);border:1px solid var(--borde);border-radius:.6rem;padding:.8rem;margin-top:.8rem;display:none}
 footer{max-width:44rem;margin:0 auto;padding:0 1rem 2rem;color:var(--suave);font-size:.92rem}
+footer a{color:var(--azul)}
+@media (max-width:480px){.acciones button{flex:1}.temporizador .reloj{font-size:1.35rem}}
 </style></head><body>
-<header><span class="titulo">Crea tu agente local · tutorial paso a paso · v0.1.0</span><button id="tema" aria-label="Cambiar tema claro u oscuro">🌙</button></header>
+<header><span class="titulo" id="cabecera">🍞 Pulgarcito paso a paso · v0.2.0</span><button id="tema" aria-label="Cambiar tema claro u oscuro">☾</button></header>
 <main>
 <div class="progreso"><div id="barra"></div></div><div class="cuenta" id="cuenta">Cargando tutorial…</div>
 <section class="tarjeta" id="tarjeta"><h1 id="titulo-paso">Cargando…</h1><div id="cuerpo"></div>
 <div class="ver" id="ver" style="display:none"></div>
 <button class="ayuda-boton" id="abrir-ayuda">Algo ha fallado</button>
 <div class="panel-ayuda" id="panel-ayuda">
-<p><strong>Cuéntale el problema a tu IA local.</strong> Pega el error o sube una captura; la consulta se prepara con el contexto de este paso.</p>
-<label>Qué ha pasado / código de error<textarea id="error" rows="4" placeholder="Pega aquí el mensaje de error…"></textarea></label>
-<label>Captura de pantalla (opcional)<input type="file" id="captura" accept="image/*"></label>
+<p><strong>Cuéntale el problema a tu IA local.</strong> Pega el error o sube una captura/foto; la consulta se prepara con el contexto de este paso.</p>
+<div class="chips" id="chips"></div>
+<div class="rescate" id="rescate"></div>
+<label>Qué ha pasado / código de error<textarea id="error" rows="4" placeholder="Pega aquí el mensaje de error o describe lo que pasa…"></textarea></label>
+<label>Captura o foto (opcional)<input type="file" id="captura" accept="image/*"></label>
 <label>Dirección de Ollama<input id="ollama-url" value="http://localhost:11434"></label>
 <label>Modelo<input id="ollama-modelo" value="qwen3:8b"></label>
-<p style="font-size:.9rem">Ojo: esta página se sirve por HTTPS y Ollama en tu equipo va por HTTP; el navegador puede bloquear la llamada (CORS/contenido mixto). Si pasa, copia la consulta preparada y pégala en tu chat local. La captura solo la «ve» un modelo con visión (por ejemplo gemma3:4b); con qwen3:8b se avisará y no se enviará la imagen.</p>
+<p style="font-size:.9rem">Ojo: esta página se sirve por HTTPS y Ollama en tu equipo va por HTTP; el navegador puede bloquear la llamada (CORS/contenido mixto). Si pasa, copia la consulta preparada y pégala en tu chat local. La imagen solo la «ve» un modelo con visión (por ejemplo gemma3:4b); con un modelo sin visión se avisará y no se enviará.</p>
 <button id="preguntar">Preguntar a mi IA local</button><button id="copiar-consulta">Copiar consulta preparada</button>
 <div class="respuesta" id="respuesta"></div>
 </div>
 <div class="acciones"><button id="anterior">← Anterior</button><button class="hecho" id="hecho">Hecho, siguiente →</button></div>
 </section></main>
-<footer>Prototipo del reproductor de tutoriales: el reproductor es siempre el mismo y lo que cambia es el fichero de datos (<code>tutorial-expres.json</code>). Otro tutorial —una receta, por ejemplo— sería solo otro fichero. <a href="./">Volver al curso</a></footer>
+<footer id="pie">🍞 <strong>Pulgarcito paso a paso</strong>, prototipo del reproductor de tutoriales (las migas que marcan el camino): el reproductor es siempre el mismo y lo que cambia es el fichero de datos. Otro tutorial —una receta, por ejemplo— es solo otro fichero: prueba <a href="?t=lentejas">las lentejas</a> o vuelve al <a href="?t=expres">tutorial exprés</a>. <a href="./">Volver al curso</a></footer>
 <script>
 const $=id=>document.getElementById(id);
-const temaGuardado=localStorage.getItem('tema-curso');
-const aplicarTema=t=>{document.documentElement.dataset.tema=t;$('tema').textContent=t==='oscuro'?'☀️':'🌙';try{localStorage.setItem('tema-curso',t)}catch(e){}};
-aplicarTema(temaGuardado||(matchMedia('(prefers-color-scheme: dark)').matches?'oscuro':'claro'));
+const aplicarTema=t=>{document.documentElement.dataset.tema=t;$('tema').textContent=t==='oscuro'?'☀':'☾';try{localStorage.setItem('tema-curso',t)}catch(e){}};
+aplicarTema(localStorage.getItem('tema-curso')||(matchMedia('(prefers-color-scheme: dark)').matches?'oscuro':'claro'));
 $('tema').onclick=()=>aplicarTema(document.documentElement.dataset.tema==='oscuro'?'claro':'oscuro');
-let datos=null,paso=0,variante=null;
+// Configuración de Ollama recordada entre visitas
+try{const cfg=JSON.parse(localStorage.getItem('tutorial-ollama')||'{}');if(cfg.url)$('ollama-url').value=cfg.url;if(cfg.modelo)$('ollama-modelo').value=cfg.modelo}catch(e){}
+const guardarCfg=()=>{try{localStorage.setItem('tutorial-ollama',JSON.stringify({url:$('ollama-url').value,modelo:$('ollama-modelo').value}))}catch(e){}};
+$('ollama-url').onchange=guardarCfg;$('ollama-modelo').onchange=guardarCfg;
+
+const TUTORIALES={expres:'tutorial-expres.json',lentejas:'tutorial-lentejas.json'};
+const clave=new URLSearchParams(location.search).get('t')||'expres';
+let datos=null,paso=-1,variante=null,direccion=1; // paso -1 = portada/intro
 const svgCopiar='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
 function cajaCodigo(texto){
   const d=document.createElement('div');d.className='caja';
@@ -69,14 +91,48 @@ function cajaCodigo(texto){
   b.onclick=()=>navigator.clipboard.writeText(texto).then(()=>{b.textContent='✓';setTimeout(()=>b.innerHTML=svgCopiar,1200)});
   d.appendChild(b);return d;
 }
+let cuentaAtras=null;
+function temporizador(segundos){
+  const caja=document.createElement('div');caja.className='temporizador';
+  const reloj=document.createElement('span');reloj.className='reloj';
+  const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+  let quedan=segundos;reloj.textContent=fmt(quedan);
+  const bIniciar=document.createElement('button');bIniciar.className='principal';bIniciar.textContent='Iniciar';
+  const bReiniciar=document.createElement('button');bReiniciar.textContent='Reiniciar';
+  const parar=()=>{if(cuentaAtras){clearInterval(cuentaAtras);cuentaAtras=null;bIniciar.textContent='Seguir'}};
+  const pitar=()=>{try{const ctx=new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(t=>{const o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=880;g.gain.setValueAtTime(.25,ctx.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+t+.3);o.start(ctx.currentTime+t);o.stop(ctx.currentTime+t+.3)})}catch(e){}};
+  bIniciar.onclick=()=>{
+    if(cuentaAtras){parar();return}
+    bIniciar.textContent='Pausar';
+    cuentaAtras=setInterval(()=>{quedan--;reloj.textContent=fmt(Math.max(quedan,0));
+      if(quedan<=0){parar();bIniciar.textContent='Iniciar';quedan=segundos;reloj.textContent='¡Tiempo!';pitar();if(navigator.vibrate)navigator.vibrate([200,100,200])}},1000);
+  };
+  bReiniciar.onclick=()=>{parar();quedan=segundos;reloj.textContent=fmt(quedan);bIniciar.textContent='Iniciar'};
+  caja.append(reloj,bIniciar,bReiniciar);return caja;
+}
+function listaCantidades(items,titulo){
+  const d=document.createElement('div');d.className='cantidades';
+  const t=document.createElement('strong');t.textContent=titulo||'Necesitas:';d.appendChild(t);
+  const ul=document.createElement('ul');items.forEach(i=>{const li=document.createElement('li');li.textContent=i;ul.appendChild(li)});
+  d.appendChild(ul);return d;
+}
 function pintar(){
-  const total=datos.pasos.length,fin=paso>=total;
-  $('barra').style.width=(fin?100:paso/total*100)+'%';
-  $('cuenta').textContent=fin?'Tutorial completado':'Paso '+(paso+1)+' de '+total+' · '+datos.titulo;
-  const tarjeta=$('tarjeta');tarjeta.classList.remove('entra');void tarjeta.offsetWidth;tarjeta.classList.add('entra');
+  if(cuentaAtras){clearInterval(cuentaAtras);cuentaAtras=null}
+  const total=datos.pasos.length,fin=paso>=total,intro=paso<0;
+  $('barra').style.width=(fin?100:intro?0:(paso+1)/total*100)+'%';
+  $('cuenta').textContent=fin?'Tutorial completado':intro?datos.titulo:'Paso '+(paso+1)+' de '+total+' · '+datos.titulo;
+  const tarjeta=$('tarjeta');tarjeta.classList.remove('entra','entra-atras');void tarjeta.offsetWidth;
+  tarjeta.classList.add(direccion<0?'entra-atras':'entra');
   const cuerpo=$('cuerpo');cuerpo.innerHTML='';
-  $('panel-ayuda').classList.remove('abierto');$('respuesta').style.display='none';
-  if(fin){
+  $('panel-ayuda').classList.remove('abierto');$('respuesta').style.display='none';$('rescate').style.display='none';$('error').value='';
+  if(intro){
+    $('titulo-paso').textContent=datos.titulo;
+    if(datos.subtitulo){const p=document.createElement('p');p.textContent=datos.subtitulo;cuerpo.appendChild(p)}
+    if(datos.intro){const p=document.createElement('p');p.textContent=datos.intro;cuerpo.appendChild(p)}
+    if(datos.materiales)cuerpo.appendChild(listaCantidades(datos.materiales,'Antes de empezar, ten a mano:'));
+    $('ver').style.display='none';$('abrir-ayuda').style.display='none';
+    $('hecho').textContent='Empezar →';
+  }else if(fin){
     $('titulo-paso').textContent='Hecho';
     const p=document.createElement('p');p.textContent=datos.final;cuerpo.appendChild(p);
     $('ver').style.display='none';$('abrir-ayuda').style.display='none';
@@ -85,6 +141,7 @@ function pintar(){
     const s=datos.pasos[paso];
     $('titulo-paso').textContent=s.titulo;
     const p=document.createElement('p');p.textContent=s.texto;cuerpo.appendChild(p);
+    if(s.cantidades)cuerpo.appendChild(listaCantidades(s.cantidades));
     if(s.variantes){
       const nombres=Object.keys(s.variantes);
       if(!variante||!s.variantes[variante])variante=nombres[0];
@@ -96,31 +153,51 @@ function pintar(){
     }
     if(s.comando)cuerpo.appendChild(cajaCodigo(s.comando));
     if(s.comprobar){const q=document.createElement('p');q.textContent='Compruébalo con:';cuerpo.appendChild(q);cuerpo.appendChild(cajaCodigo(s.comprobar))}
-    $('ver').style.display='block';$('ver').innerHTML='<strong>Qué deberías ver:</strong> ';$('ver').append(document.createTextNode(s.ver));
+    if(s.temporizador_segundos)cuerpo.appendChild(temporizador(s.temporizador_segundos));
+    const sentidos=[['ver','Qué deberías ver'],['oler','Qué deberías oler'],['oir','Qué deberías oír']].filter(([k])=>s[k]);
+    if(sentidos.length){
+      $('ver').style.display='block';$('ver').innerHTML='';
+      sentidos.forEach(([k,etiqueta])=>{const q=document.createElement('p');const b=document.createElement('strong');b.textContent=etiqueta+': ';q.append(b,document.createTextNode(s[k]));$('ver').appendChild(q)});
+    }else $('ver').style.display='none';
+    // Errores típicos como botones rápidos en el panel de ayuda
+    const chips=$('chips');chips.innerHTML='';
+    (s.errores||[]).forEach(e=>{
+      const b=document.createElement('button');b.textContent=e.sintoma;
+      b.onclick=()=>{$('error').value=e.sintoma;const r=$('rescate');r.style.display='block';r.textContent='Rescate rápido: '+e.rescate};
+      chips.appendChild(b);
+    });
     $('abrir-ayuda').style.display='inline-block';
     $('hecho').textContent=paso===total-1?'Hecho, terminar':'Hecho, siguiente →';
   }
-  $('anterior').disabled=paso===0;
+  $('anterior').disabled=intro;
 }
-$('anterior').onclick=()=>{if(paso>0){paso--;pintar()}};
-$('hecho').onclick=()=>{paso=paso>=datos.pasos.length?0:paso+1;pintar();scrollTo({top:0,behavior:'smooth'})};
+$('anterior').onclick=()=>{if(paso>-1){direccion=-1;paso--;pintar()}};
+$('hecho').onclick=()=>{direccion=1;paso=paso>=datos.pasos.length?-1:paso+1;pintar();scrollTo({top:0,behavior:'smooth'})};
+document.addEventListener('keydown',e=>{
+  if(e.target.matches('textarea,input'))return;
+  if(e.key==='ArrowRight')$('hecho').click();
+  if(e.key==='ArrowLeft'&&paso>-1)$('anterior').click();
+});
 $('abrir-ayuda').onclick=()=>$('panel-ayuda').classList.toggle('abierto');
 function consulta(){
-  const s=datos.pasos[Math.min(paso,datos.pasos.length-1)];
+  const s=datos.pasos[Math.min(Math.max(paso,0),datos.pasos.length-1)];
   const cmd=s.comando||(s.variantes&&variante?s.variantes[variante].comando:'');
   return 'Estoy siguiendo el tutorial «'+datos.titulo+'», paso '+(paso+1)+' de '+datos.pasos.length+': '+s.titulo+'.\n'+
     'Lo que tenía que hacer: '+s.texto+'\n'+(cmd?'Comando o enlace del paso: '+cmd+'\n':'')+
-    'Lo que debería ver: '+s.ver+'\nProblema: '+($('error').value.trim()||s.ayuda||'algo ha fallado')+
+    (s.cantidades?'Cantidades: '+s.cantidades.join('; ')+'\n':'')+
+    (s.ver?'Lo que debería ver: '+s.ver+'\n':'')+(s.oler?'Lo que debería oler: '+s.oler+'\n':'')+
+    'Problema: '+($('error').value.trim()||s.ayuda||'algo ha fallado')+
     '\nExplícame en español, paso a paso y sin dar nada por sabido, qué ha podido pasar y cómo lo arreglo.';
 }
 $('copiar-consulta').onclick=()=>navigator.clipboard.writeText(consulta()).then(()=>{const r=$('respuesta');r.style.display='block';r.textContent='Consulta copiada. Pégala en tu chat local (ollama run '+$('ollama-modelo').value+').'});
 $('preguntar').onclick=async()=>{
+  guardarCfg();
   const r=$('respuesta');r.style.display='block';r.textContent='Preguntando a tu IA local…';
   const modelo=$('ollama-modelo').value.trim(),url=$('ollama-url').value.trim().replace(/\/$/,'');
   const fichero=$('captura').files[0];
   const mensaje={role:'user',content:consulta()};
   if(fichero){
-    if(!/gemma|vision|llava|moondream/i.test(modelo)){r.textContent='Aviso: '+modelo+' no tiene visión, así que la captura no se enviaría. Cambia el modelo por uno con visión (por ejemplo gemma3:4b) o describe el error en texto. La consulta preparada sigue disponible para copiar.';return}
+    if(!/gemma|vision|llava|moondream|qwen.*vl/i.test(modelo)){r.textContent='Aviso: '+modelo+' no tiene visión, así que la imagen no se enviaría. Cambia el modelo por uno con visión (por ejemplo gemma3:4b) o describe el problema en texto. La consulta preparada sigue disponible para copiar.';return}
     const b64=await new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result.split(',')[1]);fr.readAsDataURL(fichero)});
     mensaje.images=[b64];
   }
@@ -132,5 +209,10 @@ $('preguntar').onclick=async()=>{
     r.textContent='No he podido hablar con Ollama en '+url+' ('+e.message+'). Puede ser que no esté en marcha o que el navegador bloquee la llamada por HTTPS/CORS. Copia la consulta preparada y pégala en tu chat local.';
   }
 };
-fetch('tutorial-expres.json').then(r=>r.json()).then(j=>{datos=j;pintar()}).catch(e=>{$('titulo-paso').textContent='No se ha podido cargar el tutorial';$('cuenta').textContent=e.message});
+fetch(TUTORIALES[clave]||TUTORIALES.expres).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>{
+  datos=j;document.title=datos.titulo+' · 🍞 Pulgarcito paso a paso';
+  $('cabecera').textContent='🍞 Pulgarcito paso a paso · '+datos.titulo+' · v0.2.0';
+  if(datos.creditos){const p=document.createElement('p');p.textContent=datos.creditos;$('pie').prepend(p)}
+  pintar();
+}).catch(e=>{$('titulo-paso').textContent='No se ha podido cargar el tutorial';$('cuenta').textContent=e.message});
 </script></body></html>
