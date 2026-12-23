@@ -120,6 +120,10 @@ La estrategia del curso será una **caja de herramientas**, no un único modelo:
 
 - Un modelo de embeddings para los documentos: servirá para preguntar sobre la colección de Raspberry Pi Press, enlazar el *second brain* y comparar trabajos de alumnos por similitud de significado en el revisor automático.
 
+### Una clasificación independiente de modelos locales · Profundiza
+
+> Diario del curso, 22 de diciembre de 2026: @HBDS791095 difundió en X que Hugging Face ya tiene una clasificación de modelos locales, el *Local LLM Leaderboard* de OpenEvals, construida tras 12.000 horas de GPU evaluando cuantizaciones y versiones ajustadas de modelos abiertos en pruebas de tipo agente. Hasta ahora, elegir modelo local era un poco a ciegas: cifras del fabricante y vídeos sueltos. Una tabla independiente, con el mismo examen para todos y pensando en hardware doméstico, es justo lo que necesitamos para comparar sin engañarnos, como veremos en la siguiente sección. El dato que destacaba el post: Muse Glimmer 1.5 en NVFP4 ocupa 21 GB y obtiene 70 puntos, pensado para tarjetas de 24 GB; en nuestro equipo de 8 GB no entra entero, pero sirve de referencia. Comprobamos que el enlace es el Space oficial de OpenEvals en Hugging Face; las cifras concretas son del post, sin verificar por nosotros, porque la tabla no se deja leer sin ejecutar la aplicación.
+
 ## 4.8. Cómo comparar sin engañarnos · Medio
 
 Las clasificaciones y *benchmarks* de internet orientan, pero la comparación que vale es la nuestra, con nuestras preguntas y nuestro equipo. El método:
@@ -273,6 +277,8 @@ Por dentro, el script no hace magia: habla con la API local de Ollama que vimos 
 - **Equipo Unsloth**: versiones GGUF de Muse Glimmer 1.5 y guía de requisitos de RAM/VRAM para ejecutarlo en local. <https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF>
 - **@NFT_Chen**: post del 21 de diciembre de 2026 sobre la versión comunitaria de Muse Glimmer 1.5 en 8 GB, con las cuantizaciones IQ2_XXS y Q4_K_M. <https://x.com/NFT_Chen/status/2134972057654054934>
 - **AI/ML API y AtomicChat**: GGUF «sin censura» de Muse Glimmer 1.5 citado en ese post y ablación de la dirección de rechazo. <https://huggingface.co/aimlapi/Muse-Glimmer-1.5-30B-Uncensored-GGUF>
+- **OpenEvals y Hugging Face**: *Local LLM Leaderboard*, clasificación independiente de cuantizaciones y versiones ajustadas de modelos abiertos en pruebas de agente. <https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard>
+- **@HBDS791095**: post del 22 de diciembre de 2026 que difundió esa clasificación y el dato de Muse Glimmer 1.5 NVFP4. <https://x.com/hbds791095/status/2135404700656889866>
 - **Comunidad de cuantizadores** —como TheBloke o bartowski en Hugging Face—: su trabajo paciente de convertir y cuantizar modelos es lo que permite que quepan en nuestras tarjetas. <https://huggingface.co>
 
 ## Lista de comprobación del capítulo

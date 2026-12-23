@@ -116,7 +116,7 @@ PORTADA = """
     Nivel inicial muy, muy bajo: no se da nada por sabido.<br>
     Linux, Windows y macOS · Glosario incluido
   </div>
-  <div class="badge">Versión 0.4.24 · Documento en construcción · Capítulos 0–5 y glosario</div>
+  <div class="badge">Versión 0.4.25 · Documento en construcción · Capítulos 0–5 y glosario</div>
 </section>
 """
 
@@ -144,7 +144,7 @@ INDICE = """
   </ul>
   <p>El porcentaje indica la completación de redacción de cada capítulo: 6 de 16
   capítulos redactados (38 % del libro). Los capítulos en gris aún están por redactar.
-  Versión del libro: 0.4.24. Será 0.9 cuando estén redactados todos los capítulos
+  Versión del libro: 0.4.25. Será 0.9 cuando estén redactados todos los capítulos
   y 1.0 tras la revisión completa.</p>
 </section>
 """
