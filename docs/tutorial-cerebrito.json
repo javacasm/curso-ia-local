@@ -1,0 +1,203 @@
+{
+ "creditos": "Tutorial de Jose Antonio Vacas (@javacasm), CC BY-SA 4.0, dentro de 🍞 Pulgarcito paso a paso. PocketPal AI es un proyecto abierto de a-ghorbani (licencia MIT) que ejecuta modelos con llama.cpp, del equipo de ggml-org. Los modelos Qwen3 son de Alibaba (Qwen) y se descargan desde Hugging Face. Referencia consultada: «IA local en el móvil» de sobolewski.pro.",
+ "final": "Ya tienes una IA viviendo en tu bolsillo: pequeña, imperfecta y completamente tuya, sin enviar tus preguntas a ningún servidor. Si te ha picado la curiosidad, el curso «Crea tu agente local» de Jose cuenta cómo montar la versión grande en un ordenador. Y no olvides enviarle tu plantilla del último paso: cada equipo probado ayuda a afinar el tutorial.",
+ "intro": "Vamos a instalar una aplicación gratuita y descargar un modelo de IA muy pequeño para que responda dentro de tu propio dispositivo, sin nube y hasta en modo avión. No necesitas saber de informática: una pantalla por paso, y si algo falla, pulsa «Algo ha fallado». Al final podrás contarle a Jose cómo ha ido en tu equipo: eso es justo lo que queremos probar.",
+ "materiales": [
+  "Tu móvil o tableta, Android o Apple (iPhone/iPad)",
+  "Wifi para descargar el modelo una sola vez (entre 0,5 y 1,3 GB según tu equipo)",
+  "Al menos 2 GB libres de almacenamiento",
+  "Batería por encima del 50 % si quieres medir cuánto gasta",
+  "Unos 15 minutos, la mayor parte esperando la descarga"
+ ],
+ "pasos": [
+  {
+   "ayuda": "No encuentro la RAM ni sé qué modelo de iPhone o iPad tengo",
+   "errores": [
+    {
+     "rescate": "En Ajustes usa el buscador de arriba y escribe «RAM» o «memoria». En Xiaomi/Redmi está en Ajustes → Sobre el teléfono → Información detallada y especificaciones. Si no aparece, no pasa nada: elige luego el modelo pequeño y, si va bien, probamos el mediano.",
+     "sintoma": "No encuentro la RAM en mi Android"
+    },
+    {
+     "rescate": "Perfecto para el experimento: queremos saber hasta dónde llega. Elige el modelo pequeño (0.6B). Si la aplicación ni se instala o se cierra, anótalo y cuéntaselo a Jose: también es un dato.",
+     "sintoma": "Mi equipo es muy antiguo"
+    }
+   ],
+   "texto": "El tamaño del cerebrito depende de la memoria RAM de tu dispositivo. En Android se puede mirar; en iPhone e iPad Apple no la muestra, así que nos guiamos por el modelo. Elige tu caso:",
+   "titulo": "1. ¿Qué equipo tienes?",
+   "variantes": {
+    "Android": {
+     "comando": "Ajustes → Información del teléfono",
+     "nota": "Busca la RAM. Ojo: si pone «8+4 GB», la de verdad son los 8; el +4 es memoria virtual prestada del almacenamiento y para la IA no cuenta. Con 6 GB o más, perfecto. Con 4 GB, probaremos el modelo más pequeño y puede que el equipo se queje: también es un resultado válido."
+    },
+    "iPhone / iPad": {
+     "comando": "Ajustes → General → Información",
+     "nota": "Mira el nombre del modelo. iPhone 12 o posterior e iPad Air 4 o posterior: vamos al modelo mediano. iPhone 11 o anterior, o iPad más antiguo: el modelo pequeño. iPad con chip M1 o posterior: el mediano irá sobrado y luego podrás probar uno mayor."
+    }
+   },
+   "ver": "Sabes si tu equipo es de los pequeños, medianos o grandes. Apunta el modelo exacto y la RAM si la ves: te lo pediremos al final."
+  },
+  {
+   "ayuda": "No encuentro PocketPal AI en la tienda o me pide pagar",
+   "errores": [
+    {
+     "rescate": "Elige la que se llama exactamente «PocketPal AI» y habla de ejecutar modelos GGUF sin conexión. Si dudas, haz una captura de la tienda y pregúntale a Jose antes de instalar otra cosa.",
+     "sintoma": "Hay varias aplicaciones con nombres parecidos"
+    },
+    {
+     "rescate": "No pagues ni te registres: el chat con modelos descargados es gratuito y sin cuenta. Cierra esa pantalla con la X o vuelve atrás; la compra «Plus» es opcional y no la necesitamos.",
+     "sintoma": "Me pide pagar o crear una cuenta"
+    },
+    {
+     "rescate": "Anota el modelo de tu equipo y el mensaje exacto, y cuéntaselo a Jose. En equipos muy antiguos puede pasar, y saberlo también forma parte de la prueba.",
+     "sintoma": "Dice que mi dispositivo no es compatible"
+    }
+   ],
+   "texto": "PocketPal AI es la aplicación que ejecutará el modelo dentro de tu dispositivo. Es gratuita y de código abierto, no pide cuenta y no necesitas pagar nada: si ofrece una compra «Plus», ignórala, para esta prueba no hace falta.",
+   "titulo": "2. Instala PocketPal AI",
+   "variantes": {
+    "Android": {
+     "comando": "PocketPal AI",
+     "nota": "Copia ese nombre y búscalo en Google Play. Instala la aplicación llamada exactamente «PocketPal AI». Ábrela una vez y acepta solo los permisos que te parezcan normales; no necesita acceso a tus contactos ni a tus fotos para chatear."
+    },
+    "iPhone / iPad": {
+     "comando": "PocketPal AI",
+     "nota": "Copia ese nombre y búscalo en el App Store. Instala «PocketPal AI» (pide iOS/iPadOS 15.1 o posterior). Ábrela una vez; no crees ninguna cuenta ni pagues la compra opcional."
+    }
+   },
+   "ver": "PocketPal AI se abre y ves una pantalla de chat o de bienvenida, todavía sin modelo cargado."
+  },
+  {
+   "ayuda": "No sé qué tamaño de modelo elegir para mi dispositivo",
+   "cantidades": [
+    "Equipo pequeño o antiguo (4 GB de RAM, iPhone 11 o anterior): Qwen3 0.6B, descarga de unos 0,5 GB",
+    "Equipo normal (6 GB de RAM o más, iPhone 12 o posterior, iPad reciente): Qwen3 1.7B, descarga de unos 1,3 GB",
+    "Equipo potente (12 GB o más, iPad con chip M): empieza también con Qwen3 1.7B para comparar; el grande viene al final"
+   ],
+   "errores": [
+    {
+     "rescate": "Elige Qwen3 0.6B, el pequeño. Si responde rápido y sin cerrarse, luego repetimos con el 1.7B. Empezar por el pequeño nunca rompe nada.",
+     "sintoma": "No sé cuánta RAM tengo"
+    }
+   ],
+   "texto": "El modelo es el «cerebro». Todos se llaman Qwen3; cambia el tamaño. El número con B son miles de millones de parámetros: más grande, más listo, pero más lento y más batería. Para comparar entre equipos, casi todos probaremos el mismo mediano.",
+   "titulo": "3. Elige tu cerebrito",
+   "ver": "Sabes qué modelo vas a descargar: 0.6B si tu equipo es pequeño, 1.7B en casi todos los demás casos."
+  },
+  {
+   "ayuda": "No encuentro el modelo Qwen3 o la descarga falla",
+   "errores": [
+    {
+     "rescate": "Es más de 1 GB en el modelo mediano: con wifi flojo tarda. Deja PocketPal abierta en primer plano y el dispositivo sin bloquear. Si se corta, vuelve a pulsar Download: suele continuar o empezar de nuevo sin problema.",
+     "sintoma": "La descarga va muy lenta o se para"
+    },
+    {
+     "rescate": "Elige solo el que termina en Q4_K_M.gguf. Ignora los que digan mmproj, vision o projector: son piezas para imágenes y no los necesitamos.",
+     "sintoma": "Aparecen muchos archivos y no sé cuál elegir"
+    },
+    {
+     "rescate": "Los modelos Qwen de esta prueba son públicos y no deberían pedirlo. Comprueba que has buscado el nombre exacto, con Qwen/ delante. Si sigue pidiéndolo, haz una captura y pregúntale a Jose; no crees cuentas ni pegues contraseñas.",
+     "sintoma": "Me pide un token o una cuenta de Hugging Face"
+    },
+    {
+     "rescate": "Necesitas unos 2 GB libres. Borra alguna aplicación o vídeo grande, o prueba el modelo pequeño 0.6B, que ocupa unos 0,5 GB.",
+     "sintoma": "No tengo espacio suficiente"
+    }
+   ],
+   "texto": "Conéctate a wifi. En PocketPal AI abre el menú (☰) y entra en «Models». Si tu modelo aparece en la lista, pulsa «Download». Si no aparece, pulsa «+», elige añadir desde Hugging Face —la biblioteca pública de modelos— y busca el nombre exacto de tu caso. Cuando te pregunte la variante, elige la que termina en Q4_K_M: es la versión comprimida que equilibra tamaño y calidad.",
+   "titulo": "4. Descarga el modelo",
+   "variantes": {
+    "Modelo mediano 1.7B": {
+     "comando": "Qwen/Qwen3-1.7B-GGUF",
+     "nota": "Copia ese nombre en el buscador de Hugging Face dentro de PocketPal y elige el archivo que termina en Q4_K_M.gguf. Son unos 1,3 GB: deja la aplicación abierta hasta que termine."
+    },
+    "Modelo pequeño 0.6B": {
+     "comando": "Qwen/Qwen3-0.6B-GGUF",
+     "nota": "Copia ese nombre en el buscador de Hugging Face dentro de PocketPal y elige el archivo que termina en Q4_K_M.gguf. Son unos 0,5 GB: deja la aplicación abierta hasta que termine."
+    }
+   },
+   "ver": "La descarga llega al 100 % y el modelo aparece en tu lista con un botón «Load» (cargar)."
+  },
+  {
+   "ayuda": "Al cargar el modelo la aplicación se cierra o da un error de memoria",
+   "errores": [
+    {
+     "rescate": "Suele ser falta de RAM. Cierra las demás aplicaciones, reinicia el dispositivo y prueba otra vez. Si sigue cerrándose, descarga el modelo pequeño Qwen3 0.6B y prueba con ese: anota que el mediano no cupo en tu equipo.",
+     "sintoma": "La aplicación se cierra al cargar"
+    },
+    {
+     "rescate": "La primera carga puede tardar medio minuto en equipos modestos. Espera con la aplicación abierta. Si pasan varios minutos sin avanzar, ciérrala, vuelve a abrirla y pulsa Load otra vez.",
+     "sintoma": "Tarda mucho en cargar"
+    }
+   ],
+   "texto": "Pulsa «Load» junto al modelo descargado y espera unos segundos a que se cargue en memoria. Si la aplicación te deja ajustar el «contexto» o «context size», déjalo en 2048 para esta prueba: es la memoria de la conversación y un valor corto hace que responda antes. El resto de ajustes, como vienen. Cierra aplicaciones pesadas que tengas abiertas, sobre todo si tu equipo es justo de RAM.",
+   "titulo": "5. Carga el modelo",
+   "ver": "Estás en la pantalla de chat y el modelo elegido aparece como cargado o seleccionado arriba."
+  },
+  {
+   "ayuda": "El modelo no responde, responde en inglés o tarda demasiado",
+   "comando": "Explícame en español, en menos de 80 palabras, qué es un modelo de lenguaje local y dime una ventaja y un inconveniente de ejecutarlo en el móvil. /no_think",
+   "errores": [
+    {
+     "rescate": "Es típico de los modelos pequeños. Respóndele: «Contesta solo en español». Anota si obedece: también es parte de la prueba.",
+     "sintoma": "Responde en inglés o mezcla idiomas"
+    },
+    {
+     "rescate": "La primera respuesta incluye cargar y «leer» tu pregunta; en equipos modestos puede tardar 10–30 segundos. Si pasa de un minuto, prueba el modelo pequeño y anota los tiempos de ambos.",
+     "sintoma": "Tarda mucho en empezar a responder"
+    },
+    {
+     "rescate": "Bienvenido al cerebrito: es diminuto y se equivoca con mucha seguridad. No lo uses para temas médicos, legales ni importantes. Anota el disparate más divertido para contárselo a Jose.",
+     "sintoma": "La respuesta es rara o se inventa cosas"
+    }
+   ],
+   "texto": "Anota el porcentaje de batería que tienes ahora. Copia esta pregunta, pégala en el chat de PocketPal y envíala. El «/no_think» del final le dice a Qwen3 que responda directamente, sin ponerse a pensar en voz alta.",
+   "titulo": "6. Primera pregunta",
+   "ver": "Responde en español, palabra a palabra, como escribiendo en directo. Fíjate en cuánto tarda en empezar y si el ritmo es cómodo o desesperante."
+  },
+  {
+   "ayuda": "En modo avión no responde",
+   "comando": "Sin conexión a internet, ¿cómo es posible que me estés respondiendo? Explícalo en dos frases y en español. /no_think",
+   "errores": [
+    {
+     "rescate": "Comprueba que el modelo sigue cargado (a veces al cambiar de aplicación se descarga de memoria y hay que pulsar Load otra vez). Si aun así no responde sin conexión, haz una captura y cuéntaselo a Jose: sería un resultado sorprendente.",
+     "sintoma": "En modo avión deja de responder"
+    }
+   ],
+   "texto": "Ahora la comprobación de que la IA vive de verdad en tu dispositivo: activa el modo avión (sin wifi ni datos) y hazle otra pregunta. Si responde, no hay ningún servidor escondido: todo ocurre dentro de tu móvil o tableta.",
+   "titulo": "7. La prueba del modo avión",
+   "ver": "Responde igual que antes, con el modo avión activado. Cuando termines, desactiva el modo avión."
+  },
+  {
+   "ayuda": "El modelo falla las preguntas del mini examen",
+   "comando": "1) Resume en una frase: «María salió temprano porque el tren de las ocho se había cancelado; al llegar a la estación descubrió que el siguiente salía a las nueve y media, así que desayunó tranquila». /no_think\n2) Explícame qué es una contraseña segura como si tuviera diez años, en tres frases. /no_think\n3) Si un tren tarda 40 minutos en recorrer 60 kilómetros, ¿cuál es su velocidad media en kilómetros por hora? Responde solo con el número y la unidad. /no_think",
+   "errores": [
+    {
+     "rescate": "Normal en un modelo diminuto: razona peor que una calculadora y resume peor que tú. Anota qué falló. Si quieres, repite la pregunta sin el /no_think para dejarle pensar más, y compara.",
+     "sintoma": "Falla la cuenta o el resumen"
+    }
+   ],
+   "texto": "Tres preguntas cortas, una a una, para ver cómo de listo es tu cerebrito. Copia cada una, pégala en PocketPal y observa: ¿responde bien?, ¿en español?, ¿cuánto tarda? No hay nota; queremos comparar equipos y tamaños de modelo.",
+   "titulo": "8. Mini examen",
+   "ver": "Tienes tres respuestas. La tercera debería ser 90 km/h; si dice otra cosa, el cerebrito ha patinado y también queremos saberlo."
+  },
+  {
+   "ayuda": "Quiero probar un modelo más grande o borrar el que descargué",
+   "comando": "📱 Cerebrito de bolsillo — mi prueba\nDispositivo: (modelo exacto)\nRAM: (si la sé; en iPhone/iPad, el modelo basta)\nModelo probado: Qwen3 0.6B / 1.7B (Q4_K_M)\nPrimera respuesta: tardó unos ___ segundos en empezar\nVelocidad: cómoda / lenta / desesperante (o tokens/s si la app los muestra)\nBatería: empecé al ___ % y terminé al ___ %\nCalor: nada / tibio / caliente\nModo avión: respondió sí / no\nMini examen: acertó ___ de 3\nLo más sorprendente o divertido: ",
+   "errores": [
+    {
+     "rescate": "Prueba Qwen3 4B en Q4_K_M (unos 2,5 GB) si tienes 8 GB de RAM o más, o un iPad con chip M. Repite el mini examen y compara velocidad, calor y batería con el 1.7B. En equipos modestos irá lento: es el experimento de «hasta dónde llega».",
+     "sintoma": "Mi equipo va sobrado, quiero más cerebro"
+    },
+    {
+     "rescate": "En PocketPal, menú (☰) → Models, busca el modelo descargado y usa su opción de eliminar. La aplicación puedes desinstalarla como cualquier otra; no queda ninguna cuenta creada.",
+     "sintoma": "Quiero borrar el modelo y recuperar el espacio"
+    }
+   ],
+   "texto": "Último paso: rellena esta plantilla con tus datos y envíasela a Jose por donde te pasó este tutorial. Con respuestas de varios móviles y tabletas podremos comparar qué cerebrito cabe en cada equipo. Gracias por hacer de conejillo de indias. 🐹",
+   "titulo": "9. Cuenta cómo ha ido",
+   "ver": "Has enviado tu plantilla. Si el cerebrito te ha gustado, déjalo instalado y pregúntale cosas sin conexión cuando quieras; si no, borra el modelo desde PocketPal para recuperar el espacio."
+  }
+ ],
+ "subtitulo": "Una IA diminuta viviendo en tu móvil o tableta · Android, iPhone e iPad",
+ "titulo": "📱 Cerebrito de bolsillo"
+}
