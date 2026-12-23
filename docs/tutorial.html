@@ -6,7 +6,7 @@ html[data-tema=oscuro]{--fondo:#0d1b29;--tarjeta:#132a40;--texto:#e6f0f8;--suave
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--fondo);color:var(--texto);font-size:1.06rem;line-height:1.55}
 header{background:#14508c;color:#fff;padding:.7rem 1rem;display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}
 html[data-tema=oscuro] header{background:#0a2036}
-header .titulo{font-weight:700;font-size:.98rem}header button{background:#fff;color:#14508c;border:0;border-radius:.5rem;padding:.45rem .8rem;cursor:pointer;font-size:1rem}
+header .titulo{font-weight:700;font-size:.98rem}.controles-cabecera{display:flex;gap:.4rem;align-items:center;margin-left:auto}header button{background:#fff;color:#14508c;border:0;border-radius:.5rem;padding:.45rem .8rem;cursor:pointer;font-size:1rem}
 main{max-width:58rem;margin:0 auto;padding:1rem}
 .progreso{height:.55rem;background:var(--azul-claro);border-radius:1rem;overflow:hidden;margin:.8rem 0 .3rem}
 .progreso div{height:100%;background:var(--verde);width:0;transition:width .45s ease}
@@ -62,10 +62,10 @@ dialog#creditos{border:1px solid var(--borde);border-radius:1rem;background:var(
 dialog#creditos::backdrop{background:rgba(8,25,40,.55)}
 dialog#creditos h2{margin:.1rem 0 .7rem;font-size:1.2rem}dialog#creditos a{color:var(--azul)}
 dialog#creditos .cerrar{float:right;border:0;background:transparent;color:var(--texto);font-size:1.35rem;cursor:pointer;line-height:1}
-@media (max-width:600px){.tarjeta{padding:1.1rem}{header{flex-wrap:nowrap}header .titulo{font-size:.86rem;line-height:1.3}header button{margin-left:auto;flex:none}.panel-ayuda input[type=file]{font-size:.88rem}}
+@media (max-width:600px){.tarjeta{padding:1.1rem}{header{flex-wrap:nowrap}header .titulo{font-size:.86rem;line-height:1.3}.controles-cabecera{flex:none}header button{padding:.4rem .55rem}.panel-ayuda input[type=file]{font-size:.88rem}}
 @media (max-width:480px){.acciones button{flex:1}.temporizador .reloj{font-size:1.35rem}}
 </style></head><body>
-<header><span class="titulo" id="cabecera">🍞 Pulgarcito paso a paso · v0.3.1</span><button id="tema" aria-label="Cambiar tema claro u oscuro">☾</button></header>
+<header><span class="titulo" id="cabecera">🍞 Pulgarcito paso a paso · v0.3.2</span><span class="controles-cabecera"><button id="letra-menos" aria-label="Reducir tamaño" title="Reducir tamaño">A−</button><button id="letra-mas" aria-label="Aumentar tamaño" title="Aumentar tamaño">A+</button><button id="tema" aria-label="Cambiar tema claro u oscuro">☾</button></span></header>
 <main>
 <div class="progreso"><div id="barra"></div></div><div class="fila-cuenta"><div class="cuenta" id="cuenta">Cargando tutorial…</div><label class="atajo">Ir a <select id="atajo-pasos" aria-label="Ir directamente a un paso"><option value="-1">Portada</option></select></label></div>
 <section class="tarjeta" id="tarjeta"><h1 id="titulo-paso">Cargando…</h1><div id="cuerpo"></div>
@@ -91,6 +91,13 @@ dialog#creditos .cerrar{float:right;border:0;background:transparent;color:var(--
 const $=id=>document.getElementById(id);
 const aplicarTema=t=>{document.documentElement.dataset.tema=t;$('tema').textContent=t==='oscuro'?'☀':'☾';try{localStorage.setItem('tema-curso',t)}catch(e){}};
 aplicarTema(localStorage.getItem('tema-curso')||(matchMedia('(prefers-color-scheme: dark)').matches?'oscuro':'claro'));
+const ESCALAS=[90,100,112,125,140];
+let escala=Number(localStorage.getItem('pulgarcito-escala')||100);if(!ESCALAS.includes(escala))escala=100;
+const aplicarEscala=()=>{document.documentElement.style.fontSize=escala+'%';try{localStorage.setItem('pulgarcito-escala',escala)}catch(e){}
+  $('letra-menos').disabled=escala===ESCALAS[0];$('letra-mas').disabled=escala===ESCALAS[ESCALAS.length-1]};
+$('letra-menos').onclick=()=>{escala=ESCALAS[Math.max(0,ESCALAS.indexOf(escala)-1)];aplicarEscala()};
+$('letra-mas').onclick=()=>{escala=ESCALAS[Math.min(ESCALAS.length-1,ESCALAS.indexOf(escala)+1)];aplicarEscala()};
+aplicarEscala();
 $('tema').onclick=()=>aplicarTema(document.documentElement.dataset.tema==='oscuro'?'claro':'oscuro');
 // Configuración de Ollama recordada entre visitas
 try{const cfg=JSON.parse(localStorage.getItem('tutorial-ollama')||'{}');if(cfg.url)$('ollama-url').value=cfg.url;if(cfg.modelo)$('ollama-modelo').value=cfg.modelo}catch(e){}
@@ -263,7 +270,7 @@ fetch(TUTORIALES[clave]||TUTORIALES.expres).then(r=>{if(!r.ok)throw new Error('H
   datos.pasos.forEach((s,i)=>{const op=document.createElement('option');op.value=String(i);op.textContent=s.titulo;atajo.appendChild(op)});
   const opFin=document.createElement('option');opFin.value=String(datos.pasos.length);opFin.textContent='Hecho';atajo.appendChild(opFin);
   document.title=datos.titulo+' · 🍞 Pulgarcito paso a paso';
-  $('cabecera').textContent='🍞 Pulgarcito paso a paso · '+datos.titulo+' · v0.3.1';
+  $('cabecera').textContent='🍞 Pulgarcito paso a paso · '+datos.titulo+' · v0.3.2';
   if(datos.creditos){const p=document.createElement('p');p.textContent=datos.creditos;$('creditos-texto').appendChild(p)}
   pintar();
 }).catch(e=>{$('titulo-paso').textContent='No se ha podido cargar el tutorial';$('cuenta').textContent=e.message});
