@@ -18,6 +18,8 @@ Como todo lo relacionado con la tecnología es algo que cambia muy rápido, tan 
 
 ## Para impacientes: tu primer asistente en 15 minutos · Exprés
 
+> Idea clave: ¿prefieres que te lo lleve de la mano, pantalla a pantalla? Hay un [tutorial paso a paso](https://javacasm.github.io/curso-ia-local/tutorial.html) con esta misma receta, botón de copiar en cada comando y botón de ayuda si algo falla.
+
 ¿Quieres verlo funcionando esta tarde y entenderlo después? Este es tu camino: una sola receta completa, sin buscar nada en internet. Al final tendrás un asistente de IA en tu propio ordenador, sin pagar cuota y sin que tus preguntas salgan de casa. Cada paso apunta al capítulo del itinerario básico que lo explica con calma, por si te engancha.
 
 > Ojo: antes de empezar, el hardware. Esta receta pide un ordenador con **16 GB de RAM como mínimo —32 GB, cómodo— y, a ser posible, tarjeta gráfica con 8 GB de memoria propia**; en un Mac con chip Apple, 16 GB de memoria total valen para empezar. Con menos, el modelo irá muy lento o no cabrá. Cómo saber qué tienes y qué modelo te conviene según tu equipo: capítulo 2.
