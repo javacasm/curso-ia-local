@@ -2,6 +2,7 @@
 
 Este glosario crece con el curso. Cada vez que aparezca un término nuevo en un capítulo, se añadirá aquí con una explicación breve y en lenguaje normal. La columna «Capítulo» indica dónde se explica por primera vez con más detalle.
 
+| Google Colab | Servicio gratuito de Google que presta un cuaderno de programación en la nube, a veces con GPU; las sesiones caducan y el disco se borra al desconectar. [↗](https://colab.research.google.com) | 2 |
 | Término | Qué significa | Capítulo |
 |---|---|---|
 | **Ablación (abliterated)** | Modificar los pesos de un modelo para debilitar o eliminar una conducta aprendida, por ejemplo la de rechazar ciertas peticiones. Puede dañar otras capacidades, como el razonamiento o la programación. [↗](https://en.wikipedia.org/wiki/Abliteration) | 4 |
@@ -105,3 +106,4 @@ Este glosario crece con el curso. Cada vez que aparezca un término nuevo en un 
 | **VRAM** | Memoria propia de la tarjeta gráfica. Decide qué tamaño de modelo cabe con comodidad en la GPU. [↗](https://es.wikipedia.org/wiki/VRAM) | 0, 2 |
 | **VS Code** | Editor de código muy extendido. Lo conectaremos al modelo local para programar con ayuda de la IA. [↗](https://es.wikipedia.org/wiki/Visual_Studio_Code) | 1, 9 |
 | **Wiki** | Conjunto de páginas enlazadas entre sí que se pueden editar y ampliar, como la Wikipedia. En este curso, una carpeta de notas en Markdown enlazadas. [↗](https://es.wikipedia.org/wiki/Wiki) | 1 |
+| VPS | Servidor privado virtual: un ordenador simulado que se alquila por meses en un centro de datos; se usa como un ordenador propio, pero vive en casa de otro. [↗](https://es.wikipedia.org/wiki/Servidor_virtual_privado) | 2 |
