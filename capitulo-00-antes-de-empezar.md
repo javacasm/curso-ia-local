@@ -261,6 +261,21 @@ El **entrenamiento** tiene tres fases. Primera, el **preentrenamiento**: leer un
 
 > Idea clave: el conocimiento de un modelo tiene fecha de caducidad, la del fin de su entrenamiento. No sabe nada de después salvo que se lo contemos en la conversación o se lo demos en documentos. Eso es justo el capítulo 6: darle los libros de verdad en el momento de preguntar, en vez de fiarlo todo a su memoria difusa.
 
+### ¿Y cómo razona? ¿Y cómo usa herramientas? · Medio
+
+La clave de todo lo demás: **el modelo solo hace una cosa, predecir el siguiente trozo de texto**. El razonamiento y las herramientas no son módulos aparte dentro de él; son formas de organizar esa predicción desde fuera.
+
+Cuando un modelo «razona», lo que hace es escribirse a sí mismo un borrador antes de responder. Como cada palabra que escribe pasa a formar parte del contexto —lo que tiene «en la cabeza»—, el siguiente paso ya se predice con ese borrador delante. No piensa y luego habla: **habla, y eso le sirve para pensar**. En diciembre de 2026 lo comprobamos con un modelo diminuto en un móvil: sin modo de pensar adivinaba la velocidad de un tren —15 km/h, mal— y pensando en voz alta escribió los pasos y acertó los 90 km/h. No es que ese modo encienda un cerebro matemático: le deja gastar palabras en pasos intermedios, y cada paso hace más fácil predecir bien el siguiente. Por eso razonar cuesta tiempo: son palabras de más. ¿Y cómo aprendió el hábito? En el entrenamiento se le enseñó con millones de problemas resueltos paso a paso, reforzando las cadenas que llevaban a respuestas correctas.
+
+Con las **herramientas** —en inglés, *tools*— pasa algo parecido, y aquí hay una idea que conviene fijar: la búsqueda en internet **no** sale del modelo. Lo que sale del modelo es una *petición escrita* con un formato acordado. El ciclo es así:
+
+1. El programa que envuelve al modelo le dice al principio: «tienes estas herramientas: buscar en internet, leer un fichero, ejecutar un comando; si quieres usar una, escríbela en este formato».
+2. El modelo, prediciendo texto, en vez de responder directamente escribe algo como `buscar("precio Mac mini")`. No ha buscado nada: solo ha escrito la petición, igual que escribe cualquier frase.
+3. El programa detecta ese formato, **ejecuta la búsqueda de verdad**, fuera del modelo, y le pega el resultado en el contexto, como un mensaje más de la conversación.
+4. El modelo continúa prediciendo, ya con esos datos delante, y responde usándolos. Si necesita otra herramienta, repite el ciclo.
+
+Es como un jefe que no toca nada: dicta notas —«busca esto», «lee aquello»— y un ayudante las ejecuta y le trae los papeles. El modelo decide *qué* pedir y *qué hacer* con lo que vuelve; las manos son del programa. Por eso un modelo pequeño usa mal las herramientas: se equivoca al dictar la nota —formato roto, herramienta inventada— o se lía con lo que le traen. En el capítulo 7 montaremos ese ayudante y profundizaremos en las herramientas, una a una.
+
 Este curso se centra en modelos de lenguaje, los que trabajan con texto. Pero hay otras familias muy conocidas: los **modelos generadores de imagen y vídeo**, que crean una imagen —o unos segundos de vídeo— a partir de una descripción escrita. También los hay que se pueden descargar y ejecutar en local, aunque piden bastante tarjeta gráfica. Los mencionaremos cuando encajen, pero el asistente que montamos aquí piensa con palabras.
 
 ## 0.10. Actividad del capítulo
@@ -278,6 +293,7 @@ No hace falta que sepas hacer nada más por ahora. De eso se encarga el curso.
 - La terminal es una ventana para dar órdenes escritas; cada orden es un comando.
 - «En local» significa que el modelo de IA trabaja en tu equipo, sin enviar tus datos fuera.
 - Un modelo no guarda los libros que leyó: guarda patrones en sus parámetros, puede alucinar y su conocimiento tiene fecha de caducidad.
+- Razonar es pensar en voz alta: el borrador escrito le sirve para predecir mejor. Y las herramientas las ejecuta el programa que lo envuelve; el modelo solo dicta la petición.
 - El glosario y las cajas de colores te acompañarán durante todo el curso.
 
 ## Para saber más · Profundiza

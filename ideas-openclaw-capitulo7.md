@@ -56,3 +56,12 @@ La propia documentación de OpenClaw avisa de que con modelos pequeños el riesg
 Conocido por el post de Pablo Ochoa (@OchoaLabs, 22/12/2026). Agente personal abierto (MIT) de Nous Research: https://github.com/NousResearch/hermes-agent — memoria persistente, habilidades reutilizables que escribe tras las tareas, tareas programadas y pasarela a Telegram/Discord/Slack/WhatsApp; funciona con modelos en la nube o endpoint local (Ollama, llama.cpp…).
 
 **Trampa de contexto:** exige un modelo con al menos 64.000 tokens de contexto y rechaza al arrancar los que no llegan. Nuestro qwen3:8b en Ollama anuncia 40.960, así que tal cual no arrancaría: habría que subir num_ctx asumiendo la memoria extra de la KV cache en 8 GB de VRAM, o elegir otro modelo. Comparar en el capítulo 7 junto a OpenClaw, con seguridad y permisos como requisito previo.
+
+## Profundizar: razonamiento y herramientas (24/12/2026)
+
+Pedido por el usuario tras la explicación cualitativa añadida al
+capítulo 0 («¿Y cómo razona? ¿Y cómo usa herramientas?»): en el
+capítulo 7, ya sabiendo más, profundizar en qué son las herramientas
+(tools), el ciclo pedir-ejecutar-devolver, formatos de llamada,
+errores típicos de modelos pequeños al dictar la petición y cómo se
+comprueba que la herramienta se ejecutó de verdad.
