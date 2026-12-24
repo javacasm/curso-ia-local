@@ -294,7 +294,9 @@ Y entre «en casa» y «en la nube de una empresa» hay todo un **espectro**, no
 - **GPU alquilada por horas**: tarjetas como una RTX 4090 de 24 GB desde unos 0,26–0,39 $/hora, o una A100 de 80 GB desde unos 0,75–1,51 €/hora, con plantillas de Ollama y Open WebUI listas para arrancar. Con 24 GB caben modelos de 27B que en el equipo de referencia no entran. Se paga mientras esté encendida, se use o no: ideal para una tarde de pruebas grandes, caro como asistente permanente.
 - **Google Colab**: un cuaderno de programación en la nube de Google que presta GPU; en el nivel gratuito suele tocar una NVIDIA T4 de 16 GB. Sí se puede ejecutar un modelo: hay kits que instalan Ollama dentro y conversan con un Qwen de 14B a unos 17,7 tokens/s. La letra pequeña manda: sesiones de máximo 12 horas, cierre por inactividad, disco efímero que se borra al desconectar y límites que Google no publica. Vale para probar un modelo grande una tarde; como asistente permanente, no, porque ni la máquina es tuya ni dura.
 
-En casa mandas tú y no hay cuota; en máquina alquilada el cerebro sigue siendo tuyo pero duerme en casa ajena; en Colab, ni eso. Elegir escalón es elegir cuánta soberanía cambias por cuánta memoria.
+En casa mandas tú y no hay cuota;
+
+> [!todo] Profundizar en el uso de Google Colab (itinerario Profundiza): qué es, cómo se elige GPU, instalar Ollama dentro paso a paso, límites del nivel gratuito —sesiones de máximo 12 h, cierre por inactividad, disco efímero— y para qué vale y para qué no. Pedido por el autor el 24/12/2026. en máquina alquilada el cerebro sigue siendo tuyo pero duerme en casa ajena; en Colab, ni eso. Elegir escalón es elegir cuánta soberanía cambias por cuánta memoria.
 
 > Idea clave: en la nube, la oficina puede ser pequeña porque el cerebro está fuera. En local, oficina y cerebro son el mismo ordenador, y por eso este capítulo entero trata de su memoria.
 
