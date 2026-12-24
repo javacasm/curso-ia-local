@@ -274,6 +274,22 @@ lscpu | grep -i 'nombre del modelo'
 - **Usar el portátil con batería**: muchos limitan la potencia de la GPU si no están enchufados.
 - **No dejar margen**: el sistema, la interfaz y otras aplicaciones también consumen memoria.
 
+### Diario de uso: otra forma de funcionar, cerebro en la nube y oficina prestada · Profundiza
+
+*Nota del 24 de diciembre de 2026, a partir de una pregunta del autor: «¿qué capacidad tiene tu PC donde tú trabajas?».*
+
+Este curso monta el asistente **en local**: el cerebro —el modelo— y los ficheros viven en tu ordenador. Pero hay otra forma de funcionar que conviene conocer para comparar: un asistente en la nube **con ordenador propio**. Es el caso de Muse, el asistente con el que se está escribiendo este curso, y sus números reales, comprobados ese día, son instructivos.
+
+Su «oficina» es una **máquina virtual** —un ordenador simulado dentro de un servidor ajeno— muy modesta: 4 núcleos de un procesador AMD EPYC, 7,8 GB de RAM, 150 GB de disco y **ninguna tarjeta gráfica**. Ahí guarda ficheros, ejecuta scripts y usa un navegador. Su «cerebro», en cambio, no vive en esa oficina: es Muse Spark, un modelo de Meta que corre en la nube, en servidores de la empresa. De su tamaño no constan cifras públicas, y no hacen falta para la comparación.
+
+La diferencia práctica se resume en tres líneas:
+
+- **Local**: sin cuota ni conexión, tus ficheros no salen de casa; a cambio, el tamaño del cerebro lo manda tu hardware —en el equipo de referencia, 8 GB de VRAM, modelos de 7–8B—.
+- **Nube con oficina**: cerebro gigante sin comprar gráfica y un ordenador siempre encendido que trabaja aunque el tuyo duerma; a cambio, hay cuota de uso —esa mañana el autor llevaba consumido el 59 % de su límite semanal— y tus ficheros viven, al menos en parte, en casa ajena.
+- **La moraleja**: no es mejor ni peor; es decidir dónde quieres que vivan tu cerebro y tus ficheros. Y nada impide mezclar: es justo la ampliación híbrida del capítulo 14.
+
+> Idea clave: en la nube, la oficina puede ser pequeña porque el cerebro está fuera. En local, oficina y cerebro son el mismo ordenador, y por eso este capítulo entero trata de su memoria.
+
 ## 2.8. Actividad del capítulo
 
 1. Identifica tu procesador, RAM, GPU/VRAM y disco libre con el método de tu sistema operativo.
