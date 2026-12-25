@@ -2,7 +2,6 @@
 
 Este glosario crece con el curso. Cada vez que aparezca un término nuevo en un capítulo, se añadirá aquí con una explicación breve y en lenguaje normal. La columna «Capítulo» indica dónde se explica por primera vez con más detalle.
 
-| Google Colab | Servicio gratuito de Google que presta un cuaderno de programación en la nube, a veces con GPU; las sesiones caducan y el disco se borra al desconectar. [↗](https://colab.research.google.com) | 2 |
 | Término | Qué significa | Capítulo |
 |---|---|---|
 | **Ablación (abliterated)** | Modificar los pesos de un modelo para debilitar o eliminar una conducta aprendida, por ejemplo la de rechazar ciertas peticiones. Puede dañar otras capacidades, como el razonamiento o la programación. [↗](https://en.wikipedia.org/wiki/Abliteration) | 4 |
@@ -35,6 +34,7 @@ Este glosario crece con el curso. Cada vez que aparezca un término nuevo en un 
 | **En local** | Que algo se ejecuta en nuestro propio equipo, sin enviar los datos a servidores externos. [↗](https://en.wikipedia.org/wiki/Local-first_software) | 0, 1 |
 | **Falso positivo** | Aviso de un sistema cuando en realidad no ocurre lo que señala: por ejemplo, marcar como «hecho con IA» un trabajo escrito por el alumno. [↗](https://es.wikipedia.org/wiki/Falso_positivo) | 1 |
 | **Fuente primaria** | La publicación original de quien hizo el trabajo —el artículo, la documentación oficial, el repositorio—, frente a resúmenes o noticias sobre ella. [↗](https://es.wikipedia.org/wiki/Fuente_primaria) | 0 |
+| **Google Colab** | Servicio gratuito de Google que presta un cuaderno de programación en la nube, a veces con GPU; las sesiones caducan y el disco se borra al desconectar. [↗](https://colab.research.google.com) | 2 |
 | **GGUF** | Formato de archivo de modelo que usa llama.cpp: un solo fichero que se puede copiar y mover. [↗](https://github.com/ggml-org/ggml/blob/master/docs/gguf.md) | 3 |
 | **Gráfica dedicada** | Tarjeta gráfica separada, con su propia memoria (VRAM). En el equipo de referencia, la NVIDIA RTX 5060 Laptop. [↗](https://es.wikipedia.org/wiki/Tarjeta_gr%C3%A1fica) | 2 |
 | **Gráfica integrada** | Gráfica incluida en el procesador, que usa parte de la RAM. Suele encargarse de la pantalla y ahorrar energía. [↗](https://en.wikipedia.org/wiki/Integrated_graphics_processing_unit) | 2 |

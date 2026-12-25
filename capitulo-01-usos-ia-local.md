@@ -150,7 +150,7 @@ El modelo local puede ser el motor de programas que creemos:
 - Comparar modelos con las mismas preguntas.
 - Medir velocidad, memoria y calidad.
 - Probar instrucciones del sistema y técnicas de prompting.
-- Estudiar cuantización, contexto, embeddings y llamada a herramientas.
+- Estudiar cuantización, contexto, *embeddings* —convertir cada trozo de texto en una lista de números que captura su significado, para encontrar textos parecidos aunque no compartan palabras; lo montaremos en el capítulo 6— y llamada a herramientas.
 - Entender qué parte del comportamiento viene del modelo y qué parte de la aplicación que lo rodea.
 
 ## 1.4. Qué no debemos prometer
