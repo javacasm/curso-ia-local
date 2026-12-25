@@ -68,10 +68,15 @@ def cajas_de_cita(html: str) -> str:
     return re.sub(r"<blockquote>(.*?)</blockquote>", reemplazo, html, flags=re.S)
 
 
+def pestanas_so_pdf(html):
+    nombres={"linux":"En Linux","windows":"En Windows","macos":"En macOS"}
+    html=re.sub(r"<p>::: (linux|windows|macos)</p>",lambda m:f"<h4>{nombres[m.group(1)]}</h4>",html)
+    return html.replace("<p>:::</p>","")
+
 def convertir(md_texto: str) -> str:
     html = markdown.markdown(
         md_texto, extensions=["tables", "fenced_code", "sane_lists"])
-    return cajas_de_cita(cajas_de_codigo(html))
+    return pestanas_so_pdf(cajas_de_cita(cajas_de_codigo(html)))
 
 
 def slug(texto):
@@ -116,7 +121,7 @@ PORTADA = """
     Nivel inicial muy, muy bajo: no se da nada por sabido.<br>
     Linux, Windows y macOS · Glosario incluido
   </div>
-  <div class="badge">Versión 0.4.43 · Documento en construcción · Capítulos 0–5 y glosario</div>
+  <div class="badge">Versión 0.4.44 · Documento en construcción · Capítulos 0–5 y glosario</div>
 </section>
 """
 
@@ -144,7 +149,7 @@ INDICE = """
   </ul>
   <p>El porcentaje indica la completación de redacción de cada capítulo: 6 de 16
   capítulos redactados (38 % del libro). Los capítulos en gris aún están por redactar.
-  Versión del libro: 0.4.43. Será 0.9 cuando estén redactados todos los capítulos
+  Versión del libro: 0.4.44. Será 0.9 cuando estén redactados todos los capítulos
   y 1.0 tras la revisión completa.</p>
 </section>
 """

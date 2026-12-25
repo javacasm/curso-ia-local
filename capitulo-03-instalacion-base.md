@@ -85,7 +85,8 @@ Inconvenientes:
 - **Magnitude** (Apache 2.0): motor abierto que reparte un modelo MoE entre VRAM, RAM y SSD, precargando expertos antes de que la gráfica los pida; tiene instalador Linux, así que sí podríamos probarlo en el equipo de referencia frente a Ollama con un modelo que no quepa entero en 8 GB. Lo conocimos por el «supertutorial para impacientes» de Pablo Ochoa (@OchoaLabs, diciembre de 2026), que lo presentaba como «el de Windows»: al mirar el proyecto resultó ser multiplataforma.
 - **Tintero** (MIT), anotado el 23 de diciembre de 2026: servidor local de inferencia que ejecuta Qwen4-35B-A3B —e Inkling-2-Mini— en un PC, con chat en el navegador y API compatible con OpenAI en `http://127.0.0.1:8085/v1`. Se construye sobre el motor Inkling de Project Maya, que a su vez surgió de Strata: la familia de motores especialistas se ramifica. Su README afirma 190,6 tokens/s en una RTX 4070 de 12 GB con el preset de programación —cifra suya, sin verificar aquí—. Pide RTX serie 30/40/50 con 12–16 GB de VRAM y 32 GB de RAM: nuestro Legion, con 8 GB, queda por debajo, así que de momento es para vigilar. Lo conocimos por Javi Santos (@javadex_), que el 22 de diciembre de 2026 contaba 71 tokens/s con Qwen4-35B-A3B en Q4 y 64k de contexto en una RTX 5070 Ti de 16 GB con LM Studio, y por la recomendación de @SergioGMN en sus respuestas.
 - **oMLX** (Apache 2.0): servidor solo para Apple Silicon, con la caché KV en dos niveles —RAM y SSD— persistente entre peticiones. Referencia para quien tenga Mac; sin práctica posible en nuestro equipo.
-- **Docker**: no es un motor, sino una forma de empaquetar programas. Lo usaremos en capítulos posteriores para la interfaz web y otros servicios.
+
+> Ojo: Docker no es un motor de inferencia, aunque aparece en casi todos los tutoriales. Es una forma de empaquetar programas; lo usaremos en capítulos posteriores para la interfaz web y otros servicios, pero quien ejecuta el modelo seguirá siendo Ollama o llama.cpp.
 
 ### Tabla comparativa
 
@@ -129,7 +130,9 @@ En el equipo de referencia ya está todo comprobado: RTX 5060 Laptop con control
 
 ## 3.5. Instalar Ollama
 
-### Linux (ejemplo: Linux Mint)
+::: linux
+
+**Linux (ejemplo: Linux Mint).**
 
 Abre una terminal y ejecuta el instalador oficial:
 
@@ -148,7 +151,11 @@ Qué hace ese comando, pieza a pieza:
 
 El instalador deja Ollama funcionando como servicio del sistema: arrancará solo al encender el equipo y estará esperando peticiones en segundo plano.
 
-### Windows
+:::
+
+::: windows
+
+**Windows.**
 
 Dos caminos equivalentes:
 
@@ -161,7 +168,11 @@ irm https://ollama.com/install.ps1 | iex
 
 Al terminar, Ollama queda en la bandeja del sistema, junto al reloj, y el comando `ollama` funciona en cualquier terminal.
 
-### macOS
+:::
+
+::: macos
+
+**macOS.**
 
 Descarga la aplicación desde la página oficial, ábrela y arrástrala a Aplicaciones. En el primer arranque ofrecerá enlazar el comando `ollama` para poder usarlo desde la terminal; acepta.
 
@@ -170,6 +181,8 @@ También funciona el mismo instalador que en Linux:
 ```bash
 curl -fsSL https://ollama.com/install.sh | sh
 ```
+
+:::
 
 ### Comprobar la instalación
 

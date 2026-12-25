@@ -97,6 +97,24 @@ def cajas(html_texto: str) -> str:
     return html_texto
 
 
+def pestanas_so(html_texto):
+    patron=re.compile(r"<p>::: (linux|windows|macos)</p>(.*?)<p>:::</p>",re.S)
+    bloques=list(patron.finditer(html_texto))
+    if not bloques: return html_texto
+    # agrupar consecutivos
+    grupos=[]; actual=[bloques[0]]
+    for b in bloques[1:]:
+        if html_texto[actual[-1].end():b.start()].strip()=="": actual.append(b)
+        else: grupos.append(actual); actual=[b]
+    grupos.append(actual)
+    nombres={"linux":"Linux","windows":"Windows","macos":"macOS"}
+    for grupo in reversed(grupos):
+        botones="".join(f'<button class="pestana-so" data-so="{b.group(1)}">{nombres[b.group(1)]}</button>' for b in grupo)
+        paneles="".join(f'<div class="panel-so" data-so="{b.group(1)}">{b.group(2)}</div>' for b in grupo)
+        html_texto=html_texto[:grupo[0].start()]+f'<div class="pestanas-so"><div class="barra-so">{botones}</div>{paneles}</div>'+html_texto[grupo[-1].end():]
+    return html_texto
+
+
 def main():
     terminos = terminos_glosario()
     capitulos = sorted(BASE.glob("capitulo-*.md")) + [BASE / "glosario-curso-ia-local.md"]
@@ -106,7 +124,7 @@ def main():
         titulo = re.search(r"^# (.+)$", texto, re.M).group(1)
         id_cap = slug(titulo)
         html_cap = markdown.markdown(texto, extensions=["tables", "fenced_code"])
-        html_cap = cajas(html_cap)
+        html_cap = pestanas_so(cajas(html_cap))
         # Anclas en títulos de sección para la barra lateral
         secciones = []
         def ancla(m):
@@ -232,15 +250,16 @@ button.termino{background:none;border:0;border-bottom:2px dotted var(--azul);col
 #popup .cerrar{float:right;border:0;background:none;font-size:1.3rem;cursor:pointer}
 img{max-width:100%;height:auto}
 footer{max-width:54rem;margin:0 auto;padding:1rem 1.4rem;color:var(--pie);font-size:.9rem}
+.pestanas-so{border:1px solid var(--borde,#ccc);border-radius:.6rem;padding:.8rem 1rem;margin:1rem 0}.barra-so{display:flex;gap:.4rem;margin-bottom:.6rem}.pestana-so{border:1px solid var(--borde,#ccc);background:transparent;color:inherit;border-radius:2rem;padding:.25rem .9rem;cursor:pointer}.pestana-so.activa{background:#123a6d;color:#fff}.panel-so{display:none}.panel-so.activa{display:block}
 </style>
 </head>
 <body>
-<header><span class="titulo">Crea tu agente local · v0.4.43</span>
-<span class="cabecera-botones"><select id="selector-nivel" aria-label="Nivel de lectura"><option value="expres">Exprés</option><option value="basico">Básico</option><option value="medio">Medio</option><option value="todo" selected>Todo</option></select><button id="boton-acerca" aria-label="Acerca de este curso">v0.4.43 ⓘ</button><span class="control-letra"><button class="boton-letra" id="letra-menos" aria-label="Reducir tamaño de letra">−</button><span class="a">A</span><button class="boton-letra" id="letra-mas" aria-label="Aumentar tamaño de letra">+</button></span><button id="boton-tema" aria-label="Cambiar tema claro u oscuro">🌙</button><button id="boton-indice" aria-label="Abrir índice">☰ Índice</button></span></header>
+<header><span class="titulo">Crea tu agente local · v0.4.44</span>
+<span class="cabecera-botones"><select id="selector-nivel" aria-label="Nivel de lectura"><option value="expres">Exprés</option><option value="basico">Básico</option><option value="medio">Medio</option><option value="todo" selected>Todo</option></select><button id="boton-acerca" aria-label="Acerca de este curso">v0.4.44 ⓘ</button><span class="control-letra"><button class="boton-letra" id="letra-menos" aria-label="Reducir tamaño de letra">−</button><span class="a">A</span><button class="boton-letra" id="letra-mas" aria-label="Aumentar tamaño de letra">+</button></span><button id="boton-tema" aria-label="Cambiar tema claro u oscuro">🌙</button><button id="boton-indice" aria-label="Abrir índice">☰ Índice</button></span></header>
 <div id="velo"></div>
 <nav id="indice"><button id="cerrar-indice" aria-label="Cerrar índice">✕</button><h2>Contenidos</h2>{{NAV}}</nav>
 <main><div class="portada"><img class="portada-clara" src="https://raw.githubusercontent.com/javacasm/curso-ia-local/main/images/portada-curso-ia-local.webp" alt="Portada del curso: adolescente con su ordenador, un robot a medio montar y una impresora 3D"><img class="portada-oscura" src="https://raw.githubusercontent.com/javacasm/curso-ia-local/main/images/portada-alternativa-hacker.webp" alt="Portada oscura del curso: puesto de trabajo con pantallas de terminal y código"></div>{{CUERPO}}</main>
-<footer>Versión 0.4.43, documento en construcción (6 de 16 capítulos). Será 0.9 con todos los capítulos redactados y 1.0 tras la revisión completa. Curso de Jose Antonio Vacas (@javacasm), licencia CC BY-SA 4.0.
+<footer>Versión 0.4.44, documento en construcción (6 de 16 capítulos). Será 0.9 con todos los capítulos redactados y 1.0 tras la revisión completa. Curso de Jose Antonio Vacas (@javacasm), licencia CC BY-SA 4.0.
 Fuentes en <a href="https://github.com/javacasm/curso-ia-local">github.com/javacasm/curso-ia-local</a>.</footer>
 <div id="popup" role="dialog" aria-live="polite">
 <button class="cerrar" aria-label="Cerrar">×</button>
@@ -333,15 +352,26 @@ document.addEventListener('click',e=>{
 });
 </script>
 <script>
-(function(){var actual='0.4.43';try{fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(h){var m=h.match(/Crea tu agente local · v([0-9.]+)/);if(m&&m[1]!==actual){var d=document.createElement('div');d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:1rem;z-index:99;background:#123a6d;color:#fff;padding:.6rem 1rem;border-radius:2rem;box-shadow:0 4px 16px rgba(0,0,0,.3);font-size:.95rem';d.innerHTML='Hay una versión nueva del curso (v'+m[1]+'). <a href="" onclick="location.reload(true);return false" style="color:#ffd166;font-weight:bold">Actualizar</a>';document.body.appendChild(d);}}).catch(function(){});}catch(e){}})();
+(function(){var actual='0.4.44';try{fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(h){var m=h.match(/Crea tu agente local · v([0-9.]+)/);if(m&&m[1]!==actual){var d=document.createElement('div');d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:1rem;z-index:99;background:#123a6d;color:#fff;padding:.6rem 1rem;border-radius:2rem;box-shadow:0 4px 16px rgba(0,0,0,.3);font-size:.95rem';d.innerHTML='Hay una versión nueva del curso (v'+m[1]+'). <a href="" onclick="location.reload(true);return false" style="color:#ffd166;font-weight:bold">Actualizar</a>';document.body.appendChild(d);}}).catch(function(){});}catch(e){}})();
 </script>
 <script>
 document.getElementById('boton-acerca').addEventListener('click',function(){
  document.getElementById('popup-titulo').textContent='Acerca de este curso';
- document.getElementById('popup-texto').innerHTML='<p><strong>Crea tu agente local</strong>, versión 0.4.43 (6 de 16 capítulos; será 0.9 con todos redactados y 1.0 tras la revisión completa).</p><p>Curso de Jose Antonio Vacas (@javacasm), licencia CC BY-SA 4.0. Fuentes en <a href="https://github.com/javacasm/curso-ia-local">github.com/javacasm/curso-ia-local</a>.</p>';
+ document.getElementById('popup-texto').innerHTML='<p><strong>Crea tu agente local</strong>, versión 0.4.44 (6 de 16 capítulos; será 0.9 con todos redactados y 1.0 tras la revisión completa).</p><p>Curso de Jose Antonio Vacas (@javacasm), licencia CC BY-SA 4.0. Fuentes en <a href="https://github.com/javacasm/curso-ia-local">github.com/javacasm/curso-ia-local</a>.</p>';
  document.getElementById('popup-enlace').innerHTML='';
  document.getElementById('popup').classList.add('visible');
 });
+</script>
+<script>
+(function(){var so='linux';try{so=localStorage.getItem('so-curso')||so}catch(e){}
+function activar(nuevo){so=nuevo;try{localStorage.setItem('so-curso',so)}catch(e){}
+ document.querySelectorAll('.pestanas-so').forEach(function(c){
+  var hay=c.querySelector('.panel-so[data-so="'+so+'"]');
+  var elegido=hay?so:c.querySelector('.panel-so').dataset.so;
+  c.querySelectorAll('.pestana-so').forEach(function(b){b.classList.toggle('activa',b.dataset.so===elegido)});
+  c.querySelectorAll('.panel-so').forEach(function(p){p.classList.toggle('activa',p.dataset.so===elegido)});});}
+document.querySelectorAll('.pestana-so').forEach(function(b){b.addEventListener('click',function(){activar(b.dataset.so)})});
+activar(so);})();
 </script>
 </body>
 </html>
