@@ -130,6 +130,16 @@ Datos de la primera lectura, con las cautelas de abajo: arriba queda DeepSeek-V4
 
 > Ojo: es una versión 0.1 en vista previa, con filas provisionales que cambiarán, intervalos de confianza amplios —113 tareas y un intento dan márgenes grandes— y mediciones hechas en tarjetas de servidor, no domésticas: la memoria es comparable, la velocidad no. Comprobamos que el enlace es el Space oficial de OpenEvals en Hugging Face; las cifras vienen de la tabla y de quienes la leyeron el 22 de diciembre, no de pruebas nuestras.
 
+### Diario de uso: Nemotron Bolt, el modelo de NVIDIA que cabe en un pendrive · Profundiza
+
+*Nota del 25 de diciembre de 2026, a partir de un vídeo de PCenPasos (@pcenpasos) que trajo el autor.*
+
+El vídeo presentaba una «IA de NVIDIA que pesa 6 GB, cabe en un pendrive y funciona sin wifi», a 270 tokens/s en una RTX 5070 con LM Studio. Al ir a las fuentes, el modelo es **Nemotron-3.5-Bolt-E4B**, publicado por NVIDIA el 23 de octubre de 2026: unos 8B de parámetros totales con 4B «efectivos», post-entrenado por NVIDIA sobre **Gemma 4** de Google —de ahí que el vídeo dijera «por dentro es Gemma 4»—, contexto de 64K y licencia **OpenMDW-1.1**, con uso comercial permitido según su ficha. El GGUF oficial en Q4_K_M ocupa 6,18 GB: el pendrive es marketing, pero el fichero es real.
+
+La lección interesante es otra: **el tamaño del fichero no es la memoria que ocupa al ejecutarse**. En mediciones ajenas con llama.cpp, ese GGUF de 6,18 GB puso solo unos 3,3 GB en la VRAM de una RTX 2060 Super y escribió a 73,5 tokens/s, porque buena parte de sus parámetros son tablas de embeddings —la parte que convierte palabras en números— que el motor puede dejar fuera de la gráfica. En un Mac mini M4 dio 28,9 tokens/s y en un NUC de 2018 sin GPU, 5,0. Los 270 tokens/s del vídeo, en una 5070 de sobremesa, quedan como cifra del vídeo sin verificar: plausible con pocos parámetros efectivos, pero sin saber si es mediana, pico o lectura.
+
+Para nuestro equipo de referencia es un candidato serio a probar: cabría en los 8 GB de VRAM con más holgura de la que sugiere su fichero, entiende español según el vídeo y su licencia permite uso comercial. Queda anotado para la caja de herramientas, pendiente de pasarlo por las mismas cuatro preguntas que a qwen3:8b antes de recomendarlo. La familia Bolt tiene además un hermano mayor, el 74B-A9B —74B totales, 9B activos, visión incluida—, que ni en cuantización de 2 bits baja de 24 GB: otra liga.
+
 ## 4.8. Cómo comparar sin engañarnos · Medio
 
 Las clasificaciones y *benchmarks* de internet orientan, pero la comparación que vale es la nuestra, con nuestras preguntas y nuestro equipo. El método:
@@ -283,6 +293,8 @@ Por dentro, el script no hace magia: habla con la API local de Ollama que vimos 
 - **Equipo Unsloth**: versiones GGUF de Muse Glimmer 1.5 y guía de requisitos de RAM/VRAM para ejecutarlo en local. <https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF>
 - **@NFT_Chen**: post del 21 de diciembre de 2026 sobre la versión comunitaria de Muse Glimmer 1.5 en 8 GB, con las cuantizaciones IQ2_XXS y Q4_K_M. <https://x.com/NFT_Chen/status/2134972057654054934>
 - **AI/ML API y AtomicChat**: GGUF «sin censura» de Muse Glimmer 1.5 citado en ese post y ablación de la dirección de rechazo. <https://huggingface.co/aimlapi/Muse-Glimmer-1.5-30B-Uncensored-GGUF>
+- **NVIDIA**: Nemotron-3.5-Bolt-E4B, post-entrenado sobre Gemma 4 de Google, licencia OpenMDW-1.1. <https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB>
+- **PCenPasos (@pcenpasos)**: vídeo divulgativo sobre Nemotron Bolt, diciembre de 2026, por el que lo conocimos. <https://www.tiktok.com/@pcenpasos/video/7713699341382339862>
 - **OpenEvals y Hugging Face**: *Local LLM Leaderboard*, clasificación independiente de cuantizaciones y versiones ajustadas de modelos abiertos en pruebas de agente. <https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard>
 - **@HBDS791095**: post del 22 de diciembre de 2026 que difundió esa clasificación y el dato de Muse Glimmer 1.5 NVFP4. <https://x.com/hbds791095/status/2135404700656889866>
 - **Niels Rogge (Hugging Face)**: anuncio del *Local LLM Leaderboard* el 22 de diciembre de 2026, con la metodología del índice. <https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard>
