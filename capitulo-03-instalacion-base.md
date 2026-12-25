@@ -140,17 +140,6 @@ Abre una terminal y ejecuta el instalador oficial:
 curl -fsSL https://ollama.com/install.sh | sh
 ```
 
-Qué hace ese comando, pieza a pieza:
-
-- `curl` descarga un archivo de internet.
-- La dirección es el instalador oficial de Ollama.
-- La barra `|` entrega lo descargado al siguiente programa.
-- `sh` ejecuta ese instalador.
-
-> Precaución: ejecutar un script descargado de internet es una decisión de confianza. Hazlo solo desde la dirección oficial, `ollama.com`. Si quieres revisarlo antes, descárgalo con `curl -fsSL https://ollama.com/install.sh -o install.sh`, ábrelo con un editor de texto y ejecútalo después con `sh install.sh`.
-
-El instalador deja Ollama funcionando como servicio del sistema: arrancará solo al encender el equipo y estará esperando peticiones en segundo plano.
-
 :::
 
 ::: windows
@@ -165,8 +154,6 @@ Dos caminos equivalentes:
 ```powershell
 irm https://ollama.com/install.ps1 | iex
 ```
-
-Al terminar, Ollama queda en la bandeja del sistema, junto al reloj, y el comando `ollama` funciona en cualquier terminal.
 
 :::
 
@@ -183,6 +170,14 @@ curl -fsSL https://ollama.com/install.sh | sh
 ```
 
 :::
+
+### Lo común a los tres sistemas
+
+El comando de Linux y macOS merece explicación pieza a pieza, porque lo veremos más veces: `curl` descarga un archivo de internet, la dirección es el instalador oficial de Ollama, la barra `|` entrega lo descargado al siguiente programa y `sh` ejecuta ese instalador. En Windows, `irm` e `iex` hacen lo mismo en PowerShell: descargar y ejecutar.
+
+> Precaución: ejecutar un script descargado de internet es una decisión de confianza. Hazlo solo desde la dirección oficial. Si quieres revisarlo antes, descárgalo añadiendo `-o install.sh` al comando, ábrelo con un editor de texto y ejecútalo después con `sh install.sh`.
+
+Y en los tres sistemas el resultado es el mismo: Ollama queda funcionando en segundo plano —como servicio del sistema en Linux, en la bandeja junto al reloj en Windows y como aplicación residente en macOS—, arranca solo al encender el equipo y espera peticiones sin que tengamos que abrir nada.
 
 ### Comprobar la instalación
 
