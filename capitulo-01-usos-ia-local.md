@@ -138,7 +138,7 @@ El modelo local puede ser el motor de programas que creemos:
 - clasificar textos, correos o incidencias;
 - extraer datos estructurados en JSON;
 - resumir y etiquetar documentos;
-- crear chatbots para una web de la red local;
+- crear *chatbots* —programas que conversan por texto con quien visita una página, respondiendo preguntas— para una web de la red local;
 - generar descripciones de productos;
 - analizar respuestas de formularios;
 - automatizar tareas repetitivas con revisión humana.
@@ -149,7 +149,7 @@ El modelo local puede ser el motor de programas que creemos:
 
 - Comparar modelos con las mismas preguntas.
 - Medir velocidad, memoria y calidad.
-- Probar instrucciones del sistema y técnicas de prompting.
+- Probar instrucciones del sistema y técnicas de *prompting*: formas de redactar lo que le pedimos al modelo para que responda mejor.
 - Estudiar cuantización, contexto, *embeddings* —convertir cada trozo de texto en una lista de números que captura su significado, para encontrar textos parecidos aunque no compartan palabras; lo montaremos en el capítulo 6— y llamada a herramientas.
 - Entender qué parte del comportamiento viene del modelo y qué parte de la aplicación que lo rodea.
 

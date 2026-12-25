@@ -16,6 +16,7 @@ Este glosario crece con el curso. Cada vez que aparezca un término nuevo en un 
 | **Atribución** | Dar crédito a las personas y equipos cuyo trabajo usamos, citando su nombre y la fuente. En este curso, cada capítulo cierra con «Para saber más». [↗](https://es.wikipedia.org/wiki/Atribuci%C3%B3n_%28derechos_de_autor%29) | 0 |
 | **Benchmark** | Prueba estándar para comparar modelos con las mismas preguntas y puntuación. Orienta, pero no sustituye probar con nuestras preguntas. [↗](https://es.wikipedia.org/wiki/Benchmark_%28inform%C3%A1tica%29) | 4 |
 | **Carpeta / directorio** | Contenedor de archivos y de otras carpetas. [↗](https://es.wikipedia.org/wiki/Directorio) | 0 |
+| **Chatbot** | Programa que conversa por texto con una persona, respondiendo preguntas en una página web o aplicación. [↗](https://es.wikipedia.org/wiki/Chatbot) | 1 |
 | **Comando** | Orden escrita que damos al ordenador en la terminal, por ejemplo para preguntar qué tarjeta gráfica tenemos. [↗](https://es.wikipedia.org/wiki/Comando_%28inform%C3%A1tica%29) | 0 |
 | **Contenedor** | Paquete cerrado que ejecuta una aplicación con todo lo que necesita, aislada del resto del ordenador. Se arranca, se para y se borra como una unidad; sus datos viven en volúmenes. [↗](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/) | 5 |
 | **Contexto / ventana de contexto** | Cantidad de texto que el modelo puede tener «en la cabeza» a la vez: la conversación y los documentos que le pasemos. Se mide en tokens. [↗](https://en.wikipedia.org/wiki/Context_window) | 2, 4 |
@@ -78,6 +79,7 @@ Este glosario crece con el curso. Cada vez que aparezca un término nuevo en un 
 | **Plagio** | Presentar como propio el trabajo o las ideas de otra persona sin citarla. La similitud alta entre trabajos es un indicio, no una prueba automática. [↗](https://es.wikipedia.org/wiki/Plagio) | 1 |
 | **PowerShell** | Terminal moderna de Windows, donde se ejecutan comandos como los de Linux. [↗](https://es.wikipedia.org/wiki/PowerShell) | 3 |
 | **Prompt** | El texto que le damos al modelo: la pregunta, la instrucción y el contexto que la acompaña. [↗](https://es.wikipedia.org/wiki/Prompt) | 5 |
+| **Prompting** | Formas de redactar lo que le pedimos al modelo —el *prompt*— para que responda mejor: dar ejemplos, pedir pasos, fijar formato. [↗](https://es.wikipedia.org/wiki/Ingenier%C3%ADa_de_prompts) | 1 |
 | **Q4_K_M** | Nivel de cuantización muy usado en local: ocupa unos 0,6 GB por cada 1.000 millones de parámetros. [↗](https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/README.md) | 2 |
 | **RAG** | *Retrieval-Augmented Generation*: buscar primero los fragmentos relevantes de nuestros documentos y pasárselos al modelo para que responda basándose en ellos. [↗](https://es.wikipedia.org/wiki/Generaci%C3%B3n_aumentada_por_recuperaci%C3%B3n) | 1, 6 |
 | **RAM** | Memoria de trabajo del ordenador: lo que está abierto ocupa sitio en ella y se borra al apagar. [↗](https://es.wikipedia.org/wiki/Memoria_de_acceso_aleatorio) | 0, 2 |
