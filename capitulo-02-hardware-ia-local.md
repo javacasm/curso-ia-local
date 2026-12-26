@@ -138,7 +138,9 @@ Vamos a tratar de conseguir más detalles sobre nuestro hardware. Para ello anot
 - espacio libre en disco;
 - versión del controlador gráfico, si es NVIDIA.
 
-### Linux (ejemplo: Linux Mint)
+::: linux
+
+**Linux (ejemplo: Linux Mint).**
 
 Abre una terminal y ejecuta:
 
@@ -162,7 +164,11 @@ Si `nvidia-smi` da un error, puede que el controlador propietario de NVIDIA no e
 
 Conversión rápida: 8.192 MiB son 8 GB de VRAM; 12.288 MiB son 12 GB; 16.384 MiB son 16 GB. En la práctica, `nvidia-smi` puede mostrar cifras como 8.188 MiB en una tarjeta comercial de 8 GB.
 
-### Windows
+:::
+
+::: windows
+
+**Windows.**
 
 La forma visual más fiable:
 
@@ -187,7 +193,11 @@ Precaución: el campo `AdapterRAM` de Windows puede mostrar como máximo unos 4 
 
 También se puede usar `dxdiag`, pero hay que distinguir la memoria dedicada de la memoria compartida: la compartida es RAM del sistema y no equivale a VRAM.
 
-### macOS
+:::
+
+::: macos
+
+**macOS.**
 
 La forma visual:
 
@@ -205,6 +215,8 @@ df -h ~
 En un Mac con Apple Silicon no busques una cifra separada de VRAM: el dato que importa es la **memoria unificada total**, dejando varios gigabytes para macOS y las aplicaciones.
 
 En Mac Intel antiguos con gráfica dedicada, `system_profiler SPDisplaysDataType` puede mostrar la VRAM de esa tarjeta; esos equipos suelen ser mucho más limitados para modelos actuales.
+
+:::
 
 ### AMD e Intel en Linux · Profundiza
 
