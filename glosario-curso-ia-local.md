@@ -110,3 +110,4 @@ Este glosario crece con el curso. Cada vez que aparezca un término nuevo en un 
 | **VS Code** | Editor de código muy extendido. Lo conectaremos al modelo local para programar con ayuda de la IA. [↗](https://es.wikipedia.org/wiki/Visual_Studio_Code) | 1, 9 |
 | **Wiki** | Conjunto de páginas enlazadas entre sí que se pueden editar y ampliar, como la Wikipedia. En este curso, una carpeta de notas en Markdown enlazadas. [↗](https://es.wikipedia.org/wiki/Wiki) | 1 |
 | VPS | Servidor privado virtual: un ordenador simulado que se alquila por meses en un centro de datos; se usa como un ordenador propio, pero vive en casa de otro. [↗](https://es.wikipedia.org/wiki/Servidor_virtual_privado) | 2 |
+| curl | Herramienta que descarga o envía datos por internet desde la terminal, como un navegador sin ventana; la usamos para instalar y para hablar con la API local. |

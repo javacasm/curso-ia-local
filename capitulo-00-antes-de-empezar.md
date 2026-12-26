@@ -28,6 +28,8 @@ Como todo lo relacionado con la tecnología es algo que cambia muy rápido, tan 
 curl -fsSL https://ollama.com/install.sh | sh
 ```
 
+¿Qué hace ese comando? `curl` es una herramienta que descarga cosas de internet desde la terminal, como un navegador sin ventana: aquí trae el instalador oficial de Ollama y la barra `|` se lo entrega a `sh`, que lo ejecuta. Es la forma habitual de instalar en Linux; en el capítulo 3 lo desarmamos pieza a pieza y hablamos de la precaución de ejecutar solo instaladores de sitios oficiales.
+
 En Windows y macOS, descarga el instalador de [ollama.com](https://ollama.com/download) y ábrelo como cualquier programa. Para comprobar que quedó instalado, escribe `ollama --version`: debe responder con un número. *¿Por qué Ollama y no otro motor? Capítulo 3.*
 
 **Paso 2. Descarga el modelo y haz tu primera pregunta.** El modelo es el «cerebro»; elegimos qwen3:8b porque entiende bien el español y cabe en una gráfica doméstica —la elección completa, con alternativas según tu hardware, está en el capítulo 4—. Son unos 5 GB de descarga, paciencia:
