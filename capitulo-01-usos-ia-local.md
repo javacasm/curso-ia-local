@@ -355,7 +355,22 @@ El resultado es una carpeta-ciclo lista para usar: películas ordenadas por fech
 - Capítulo 7 (Herramientas y agentes) y capítulo 11 (Desarrollo de aplicaciones): búsqueda en los archivos públicos, descarga con comprobación, inventario de lo ya descargado y fichas automáticas.
 - Capítulo 13 (Seguridad, privacidad y mantenimiento): verificar derechos y licencias, y limitar la escritura a la carpeta del ciclo.
 
-## 1.10. Actividad del capítulo
+## 1.10. Microproyecto: el escaneador de tickets · Medio
+
+Un proyecto pequeño para estrenar el agente con algo útil desde la primera semana: fotografiar los tickets de la compra y que acaben convertidos en una tabla —fecha, tienda, productos, precios y total— sin teclear nada.
+
+La pieza central es extraer texto de una imagen, y ahí hay dos caminos que conviene conocer porque enseñan la lección más importante del curso: **no todo necesita un modelo de IA**.
+
+- **OCR clásico** —*optical character recognition*, reconocimiento óptico de caracteres—: un programa como **Tesseract**, creado en HP en los años ochenta y hoy mantenido por Google y la comunidad, lee las letras de la imagen y devuelve texto plano. Es rapidísimo, ocupa poco, funciona sin gráfica y no «entiende» nada: si el ticket está torcido o borroso, devuelve lo que ve, errores incluidos.
+- **Modelo de visión**: un modelo que además de texto acepta imágenes, como los que veremos en el capítulo 4. No solo lee: interpreta. Sabe que el número grande al final es el total y que «2 x 1,25» es una cantidad por un precio, aunque el ticket sea de otra tienda con otro formato. A cambio pide gráfica, tarda más y puede inventarse un precio con total seguridad.
+
+El microproyecto consiste en montar los dos caminos y compararlos con tickets reales midiendo lo que importa: tiempo por ticket, memoria y disco que ocupa cada procedimiento, dificultad de instalación y, sobre todo, cuántos datos salen bien. Esa comparativa, con números de nuestro equipo, es el diario de uso de este microproyecto.
+
+El agente entra después: vigila una carpeta —o las fotos que le mandemos desde el móvil—, procesa cada ticket nuevo, guarda la fila en la tabla, archiva la foto y avisa si algo no cuadra, por ejemplo si la suma de productos no da el total. Y como los tickets dicen mucho de una casa —qué compramos, dónde y cuándo—, es un ejemplo perfecto de por qué esto se hace en local: esos datos no salen del ordenador.
+
+**En qué capítulos se construye:** capítulo 4 para el modelo de visión, capítulo 7 para el agente que vigila la carpeta y capítulo 11 si lo convertimos en aplicación con su tablita de gastos.
+
+## 1.11. Actividad del capítulo
 
 Elige tres usos que te interesen y completa esta tabla:
 
@@ -368,7 +383,7 @@ Elige tres usos que te interesen y completa esta tabla:
 
 Al terminar el curso deberías poder construir al menos uno de esos tres usos y explicar qué piezas lo componen.
 
-## 1.11. Resumen
+## 1.12. Resumen
 
 - El modelo es solo una pieza del sistema.
 - Un asistente añade contexto e interfaz; un agente añade planificación, herramientas y acciones.

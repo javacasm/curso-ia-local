@@ -68,6 +68,7 @@ Este glosario crece con el curso. Cada vez que aparezca un término nuevo en un 
 | **Motor de inferencia** | Programa que carga el modelo y lo ejecuta en nuestro hardware, por ejemplo Ollama o llama.cpp. [↗](https://en.wikipedia.org/wiki/Inference_engine) | 1, 3 |
 | **Multimodal** | Modelo que acepta más de un tipo de entrada, por ejemplo texto e imágenes. [↗](https://en.wikipedia.org/wiki/Multimodal_learning) | 4 |
 | **nvidia-smi** | Comando oficial de NVIDIA para ver el modelo de la tarjeta gráfica, su VRAM y la versión del controlador. [↗](https://docs.nvidia.com/deploy/nvidia-smi/) | 2 |
+| **OCR** | Reconocimiento óptico de caracteres: leer el texto que hay en una imagen y devolverlo como texto editable. Tesseract es el programa clásico. [↗](https://es.wikipedia.org/wiki/Reconocimiento_%C3%B3ptico_de_caracteres) | 1 |
 | **Ollama** | Programa que facilita descargar y ejecutar modelos de IA en local, y ofrecerlos a otras aplicaciones mediante una API. [↗](https://ollama.com/) | 1, 3 |
 | **Open WebUI** | Interfaz web local, parecida a un chat, para hablar con los modelos que ejecuta Ollama. [↗](https://docs.openwebui.com/) | 5 |
 | **Parámetro** | Cada uno de los números internos que el modelo ajustó al entrenar. Su cantidad da una idea de su capacidad y de la memoria que ocupa. [↗](https://en.wikipedia.org/wiki/Parameter_%28machine_learning%29) | 0, 4 |
