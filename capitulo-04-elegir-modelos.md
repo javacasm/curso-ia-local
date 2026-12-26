@@ -211,7 +211,7 @@ Dos sorpresas y una lección:
 
 **Segunda pasada, 20 de diciembre de 2026.** Repetimos la comparación con el script corregido —API de chat, instrucción de responder directamente en español, `/no_think` y 512 tokens por respuesta—. El 8B completó las cuatro respuestas, incluido el razonamiento de las impresoras con su resultado correcto, 160 minutos. El 4B volvió a gastar los 512 tokens en borrador interno en inglés en las cuatro preguntas: 0 de 4 respuestas completas. La conclusión se refuerza: en esta versión, `qwen3:4b` no obedece la orden de no pensar y no sirve como modelo general con respuestas acotadas.
 
-Ojo con un detalle de esta segunda pasada: ambos modelos corrieron al 0 % en GPU, es decir, solo con CPU, y las velocidades cayeron a la mitad —10,8 tokens/s de escritura el 8B y 19,2 el 4B—. Antes de medir hay que comprobar con `ollama ps` que el modelo está en GPU; si no, la comparación mide el procesador, no la tarjeta.
+Ojo con un detalle de esta segunda pasada: ambos modelos corrieron al 0 % en GPU, es decir, solo con CPU, y la velocidad del 8B cayó a la mitad —10,8 tokens/s de escritura; el 4B apenas bajó, a 19,2—. Antes de medir hay que comprobar con `ollama ps` que el modelo está en GPU; si no, la comparación mide el procesador, no la tarjeta.
 
 ### Práctica opcional de diario: Muse Glimmer 1.5 en reparto CPU/GPU · Profundiza
 

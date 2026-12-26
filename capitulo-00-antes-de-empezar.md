@@ -42,7 +42,7 @@ Cuando aparezca el símbolo `>>>`, ya estás hablando con él: escribe «Hola, �
 
 **Paso 3. Úsalo de verdad, sin instalar nada más.** Vuelve a entrar con `ollama run qwen3:8b` y pídele algo tuyo: resumir un texto que pegues, explicar un tema de clase, redactar un correo. Y la prueba que lo cambia todo: desconecta el wifi y vuelve a preguntar. Sigue respondiendo, porque vive en tu ordenador. *¿Qué más puede hacer un asistente local? Capítulo 1.*
 
-**Paso 4. ¿Quieres una cara bonita tipo ChatGPT?** Se llama Open WebUI y se abre en el navegador, pero necesita Docker, otro programa que hay que instalar y configurar: no cabe en esta receta sin convertirla en un curso. El paso a paso completo, sin buscar nada fuera, está en el capítulo 5; déjalo para cuando la terminal se te quede pequeña.
+**Paso 4. ¿Quieres una cara bonita tipo ChatGPT?** Se llama Open WebUI y se abre en el navegador, pero en este curso lo instalaremos con Docker, otro programa que hay que instalar y configurar: no cabe en esta receta sin convertirla en un curso. El paso a paso completo, sin buscar nada fuera, está en el capítulo 5; déjalo para cuando la terminal se te quede pequeña.
 
 > Ojo: la letra pequeña, en una caja. El modelo se inventa cosas con mucha seguridad —comprueba lo importante, capítulo 0.9—; y cuando el asistente toque tus archivos, permisos mínimos siempre —capítulo 0.4 y, más adelante, el 13—. El tutorial para impacientes se salta esto; tú ya lo sabes.
 

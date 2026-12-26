@@ -4,7 +4,7 @@
 
 Un sistema de IA local no es solo «un ChatGPT sin internet». Es un conjunto de piezas que podemos combinar:
 
-1. **El modelo**: el programa de IA que genera texto, código o respuestas a partir de una instrucción. Ejemplos de familias de modelos abiertos (accesibles al 100 % por el usuario) son Llama, de Meta; Qwen, de Alibaba; Gemma, de Google DeepMind; y Mistral, de la empresa francesa Mistral AI. Otras familias conocidas, como Claude, de Anthropic, o GPT, de OpenAI, no se pueden descargar: solo se usan a través de internet, pagando o con límites. En el capítulo 4 veremos cómo elegir entre los descargables y qué licencia tiene cada uno.
+1. **El modelo**: los pesos —los números internos que ajustó al entrenar, guardados en uno o varios ficheros— que generan texto, código o respuestas a partir de una instrucción. Ejemplos de familias de modelos descargables —cada uno con su licencia, algunas con condiciones— son Llama, de Meta; Qwen, de Alibaba; Gemma, de Google DeepMind; y Mistral, de la empresa francesa Mistral AI. Otras familias conocidas, como Claude, de Anthropic, o los GPT principales de OpenAI, no se pueden descargar —aunque OpenAI sí ha liberado algún modelo menor, gpt-oss—: se usan a través de internet, pagando o con límites. En el capítulo 4 veremos cómo elegir entre los descargables y qué licencia tiene cada uno.
 
 
 
