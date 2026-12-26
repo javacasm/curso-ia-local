@@ -295,6 +295,24 @@ La lectura honesta: con 32 GB unificados, un Mac mini M6 carga entero un modelo 
 
 Para este curso no hace falta comprar nada: el Legion basta para todo lo que montaremos. Pero si algún día el asistente debe vivir encendido en un rincón, silencioso y con modelos grandes, el mini es el candidato natural a servidor doméstico del capítulo 12.
 
+### Apéndice: comparativa de hardware para IA local, con precios · Profundiza
+
+*Nota de diario del 26 de diciembre de 2026. Precios comprobados ese día en tiendas de España; caducan rápido y sirven como foto de un momento, no como recomendación de compra. Ningún equipo de esta tabla se ha probado en el curso salvo nuestro Legion.*
+
+Si algún día queremos dar el salto desde el equipo de referencia —8 GB de VRAM—, hay cuatro caminos, y cada uno gana en una cosa distinta.
+
+**Mac mini: el precio y el silencio.** El M4 de 24 GB/512 GB se encontraba a 1.299 € en K-tuin —últimas unidades, PVP 1.409 €— y el de 16/512 a 1.039 €; su ancho de banda es 120 GB/s. El actual, M6 de 24/512, cuesta 1.509 € en K-tuin y en Apple España, con 170 GB/s, Wi-Fi 7 y Ethernet de 2,5 Gb; el M6 base de 16/256 bajaba a 956,90 € en PcComponentes. El M5 Pro parte de 2.019 € con 307 GB/s. Con 24 GB unificados cabe entero un modelo de unos 27B en Q4: eso, en un equipo silencioso del tamaño de una fiambrera, no lo da ningún PC de ese precio.
+
+**Strix Halo: qué cabe por euro.** Los mini-PC con AMD Ryzen AI Max+ 395 llevan memoria unificada LPDDR5X —soldada, no ampliable— con 256 GB/s de ancho de banda. El GMKtec EVO-X2 de 64 GB/1 TB costaba 2.099,99 € y el de 128 GB, 3.449,99 €; en 64 GB caben modelos de unos 70B cuantizados a 4 bits. El Framework Desktop con Ryzen AI Max 385 y 32 GB salía por 1.724 € sin sistema operativo. Frente a eso, el NVIDIA DGX Spark de 128 GB costaba 7.999 €: misma idea, otro precio.
+
+**PC con NVIDIA: velocidad si cabe.** Un premontado con RTX 5070 Ti de 16 GB partía de 2.609,99 € —con procesador antiguo, ojo— y uno con RTX 5080, de 3.399 €; la RTX 5090 de 32 GB suelta costaba 8.185 €. La 5070 Ti mueve unos 896 GB/s: con un modelo que quepa en sus 16 GB de VRAM, escribe mucho más rápido que cualquier memoria unificada y tiene CUDA, el camino fácil del capítulo 2.2. Pero 16 GB es el techo: lo que no cabe, no cabe.
+
+**La RTX 3090 de segunda mano ya no es ganga.** Era el truco clásico —24 GB de VRAM por poco dinero—, pero el 26 de diciembre de 2026 en Wallapop se pedían 1.250–1.490 € solo con recogida en persona y en eBay España 1.500–1.690 € más envío, con vendedores recientes y sin envío protegido. Por 1.400 € solo la tarjeta, sin equipo, frente a un Mac mini completo de 24 GB por menos: ya no compensa.
+
+La lectura en una frase: **Mac para precio y silencio con 24 GB, Strix Halo para que quepa mucho por euro, NVIDIA para velocidad si el modelo cabe en la VRAM**. Y nuestro Legion, con sus 8 GB, sigue bastando para todo este curso.
+
+Referencias de precios, consultadas el 26 de diciembre de 2026: K-tuin (Mac mini M4 y M6), Apple España, PcComponentes, GMKtec España, Alternate, Wallapop y eBay España.
+
 ## 2.7. Errores frecuentes al interpretar el hardware
 
 - **Confundir RAM con VRAM**: 32 GB de RAM no equivalen a 32 GB de VRAM.
