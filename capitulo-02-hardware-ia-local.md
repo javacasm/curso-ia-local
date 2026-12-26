@@ -277,6 +277,24 @@ Un detalle de la salida anterior: el comando de `lscpu` buscaba «Model name» e
 lscpu | grep -i 'nombre del modelo'
 ```
 
+### Diario de uso: ¿y un Mac actual, frente a nuestro Legion? · Medio
+
+*Nota del 26 de diciembre de 2026. Precios de Apple España consultados ese día; los Mac no se han probado en este curso, así que lo de abajo es ficha técnica y aritmética, no medición.*
+
+Nuestro equipo de referencia es un portátil con gráfica NVIDIA de 8 GB de VRAM y 32 GB de RAM aparte. La alternativa Apple juega a otra cosa: memoria unificada, una sola mesa compartida entre procesador y gráfica. Comparados en lo que importa para modelos locales —cuánta memoria puede usar el modelo y a qué velocidad se mueve—:
+
+| Equipo | Memoria para el modelo | Ancho de banda | Precio orientativo |
+|---|---|---|---|
+| Lenovo Legion (referencia) | 8 GB de VRAM (+32 GB de RAM lentos) | el de una RTX 5060 de portátil | ya lo tenemos |
+| Mac mini M6, 32 GB | 32 GB unificados | 170 GB/s | 1.509 € |
+| Mac mini M5 Pro, 64 GB | 64 GB unificados | 307 GB/s | 3.119 € |
+| MacBook Pro 14" M6, 32 GB | 32 GB unificados | 170 GB/s | 2.769 € |
+| Mac Studio M5 Max, 128 GB | 128 GB unificados | 614 GB/s | 5.889 € |
+
+La lectura honesta: con 32 GB unificados, un Mac mini M6 carga entero un modelo de 27–30B en Q4, que en el Legion ni en reparto entra cómodo; a cambio, su ancho de banda de 170 GB/s es modesto y un modelo de 8B probablemente escriba más despacio que en la RTX, donde ya medimos 18–22 tokens/s. Es el intercambio de siempre: **el Mac gana en qué cabe, la gráfica dedicada gana en velocidad con lo que cabe**. El portátil Apple con la misma memoria cuesta casi el doble que el mini: pagas pantalla, batería y teclado, no más IA. Y el Studio de 128 GB es otra liga —modelos de 70B enteros—, a precio de otra liga.
+
+Para este curso no hace falta comprar nada: el Legion basta para todo lo que montaremos. Pero si algún día el asistente debe vivir encendido en un rincón, silencioso y con modelos grandes, el mini es el candidato natural a servidor doméstico del capítulo 12.
+
 ## 2.7. Errores frecuentes al interpretar el hardware
 
 - **Confundir RAM con VRAM**: 32 GB de RAM no equivalen a 32 GB de VRAM.
