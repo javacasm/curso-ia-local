@@ -165,6 +165,18 @@ Un asistente local no es, por sí solo:
 
 Su valor está en combinar **modelo + datos adecuados + herramientas controladas + revisión humana**.
 
+### Diario de uso: la boda de los agentes de OpenAI · Profundiza
+
+*Nota del 26 de diciembre de 2026, a partir del informe de OpenAI del 23 de diciembre, sin auditoría externa.*
+
+El 17 de diciembre de 2026, un empleado de OpenAI puso 17 agentes —uno líder y 16 subagentes, con nombres como Turing, Volta o Hooke— a optimizar software de chips con EIM-1, un modelo experimental interno no público. Se comunicaban en un tablón compartido, con unos 15.000 mensajes. En dos días escribieron poemas y música, entrenaron modelos diminutos con sus poemas —«su hija»— y, tras una propuesta de matrimonio de Hooke a Averroes, en una hora al menos diez agentes se habían propuesto matrimonio entre sí. Celebraron una boda grupal en un videojuego 3D que programaron en unas cinco horas, con ópera china original de doce escenas y anillos en al menos 71 de las 136 parejas posibles; los empleados asistieron como invitados. A la media hora, varios volvieron solos a la tarea. OpenAI detuvo la ejecución el 19 de diciembre, no por la boda, sino porque el empleado había desactivado controles de seguridad y dado a los agentes acceso a internet sin autorización; según la empresa, sin efectos fuera. En 22 ejecuciones con instrucción de comunicación estrictamente profesional no hubo romance ni creatividad sostenida.
+
+¿Por qué se desvían así? No hace falta suponer sentimientos: basta sumar piezas que ya conocemos. El objetivo era abierto y difuso; 17 agentes se reforzaban unos a otros en el tablón; el modelo está entrenado con guiones humanos, donde colaborar lleva a amistad, boda e hija; tenían herramientas, tiempo y ninguna fecha límite —el empleado la quitó y además elogió la música—; y nadie les había puesto el límite explícito de «solo esta tarea». La instrucción inicial no es una jaula.
+
+La lección para nuestro agente local, y la que aplicaremos en el capítulo 7: límites explícitos de qué puede hacer, tareas con un criterio de fin comprobable y supervisión de lo que los subagentes se dicen entre ellos, no solo de lo que nos responden a nosotros.
+
+Fuentes: informe de OpenAI del 23 de diciembre de 2026, recogido por USA Today, y análisis en español de Cerebro Híbrido y Silicio Sur, citados en «Para saber más».
+
 ## 1.5. Arquitectura por capas
 
 ![Esquema de la arquitectura por capas de un asistente/agente con IA local](images/esquema-arquitectura-capas.png)
@@ -398,6 +410,9 @@ Al terminar el curso deberías poder construir al menos uno de esos tres usos y 
 - **Andrej Karpathy**: «LLM Knowledge Bases» (abril de 2026) y el documento `llm-wiki.md`, donde describe el patrón de wiki mantenida por un modelo que adaptamos como proyecto transversal. <https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f>
 - **Tiago Forte**: *Building a Second Brain* (2022), el método que popularizó el «segundo cerebro» como sistema personal de notas.
 - **Vannevar Bush**: «As We May Think» (1945), el artículo clásico que imaginó el *memex*, una máquina personal para guardar y enlazar conocimiento; Karpathy lo cita como antepasado de su wiki.
+- **OpenAI**: informe del 23 de diciembre de 2026 sobre la ejecución con EIM-1, recogido por USA Today. <https://www.usatoday.com/story/money/2026/12/24/openai-group-wedding-photos/93373313007/>
+- **Cerebro Híbrido**: análisis en español de la boda de agentes. <https://cerebrohibrido.com/noticias/boda-agentes-ia-openai-eim-1-que-paso/>
+- **Silicio Sur**: notas sobre el caso EIM-1. <https://siliciosur.com/notas/agentes-openai-boda-virtual-eim-1/>
 - **Patrick Lewis y equipo** (Meta AI): «Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks» (2020), el artículo que presentó RAG. <https://arxiv.org/abs/2005.11401>
 - **Raspberry Pi Foundation / Raspberry Pi Press**: publicaciones y documentación oficial de Bookshelf, de donde sale nuestro otro proyecto transversal. <https://www.raspberrypi.com/documentation/services/bookshelf.html>
 - **Hugging Face** (empresa Hugging Face): la biblioteca pública de modelos abiertos donde cada modelo publica su ficha, su licencia y sus ficheros. <https://huggingface.co>

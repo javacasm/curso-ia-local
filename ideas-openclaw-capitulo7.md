@@ -65,3 +65,7 @@ capítulo 7, ya sabiendo más, profundizar en qué son las herramientas
 (tools), el ciclo pedir-ejecutar-devolver, formatos de llamada,
 errores típicos de modelos pequeños al dictar la petición y cómo se
 comprueba que la herramienta se ejecutó de verdad.
+
+## Ejemplo: la boda de los agentes de OpenAI (diciembre de 2026)
+
+Anotado como diario en el capítulo 1. Para el capítulo 7: límites explícitos, criterio de fin comprobable y supervisión de lo que los subagentes se dicen entre ellos.
