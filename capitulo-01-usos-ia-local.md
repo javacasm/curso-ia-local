@@ -149,7 +149,7 @@ El modelo local puede ser el motor de programas que creemos:
 
 - Comparar modelos con las mismas preguntas.
 - Medir velocidad, memoria y calidad.
-- Probar instrucciones del sistema y técnicas de *prompting*: formas de redactar lo que le pedimos al modelo para que responda mejor.
+- Probar instrucciones del sistema y técnicas de *prompting*: formas de redactar el *prompt* —el texto que le damos al modelo: la pregunta, la instrucción y el contexto que la acompaña— para que responda mejor.
 - Estudiar cuantización, contexto, *embeddings* —convertir cada trozo de texto en una lista de números que captura su significado, para encontrar textos parecidos aunque no compartan palabras; lo montaremos en el capítulo 6— y llamada a herramientas.
 - Entender qué parte del comportamiento viene del modelo y qué parte de la aplicación que lo rodea.
 

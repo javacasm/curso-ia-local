@@ -79,7 +79,7 @@ Este glosario crece con el curso. Cada vez que aparezca un término nuevo en un 
 | **Perplejidad** | Medida de cuánto se sorprende un modelo ante un texto: cuanto menor, mejor lo predice. Se usa para comprobar si una cuantización ha dañado el modelo. [↗](https://es.wikipedia.org/wiki/Perplejidad) | 4 |
 | **Plagio** | Presentar como propio el trabajo o las ideas de otra persona sin citarla. La similitud alta entre trabajos es un indicio, no una prueba automática. [↗](https://es.wikipedia.org/wiki/Plagio) | 1 |
 | **PowerShell** | Terminal moderna de Windows, donde se ejecutan comandos como los de Linux. [↗](https://es.wikipedia.org/wiki/PowerShell) | 3 |
-| **Prompt** | El texto que le damos al modelo: la pregunta, la instrucción y el contexto que la acompaña. [↗](https://es.wikipedia.org/wiki/Prompt) | 5 |
+| **Prompt** | El texto que le damos al modelo: la pregunta, la instrucción y el contexto que la acompaña. [↗](https://es.wikipedia.org/wiki/Prompt) | 1 |
 | **Prompting** | Formas de redactar lo que le pedimos al modelo —el *prompt*— para que responda mejor: dar ejemplos, pedir pasos, fijar formato. [↗](https://es.wikipedia.org/wiki/Ingenier%C3%ADa_de_prompts) | 1 |
 | **Q4_K_M** | Nivel de cuantización muy usado en local: ocupa unos 0,6 GB por cada 1.000 millones de parámetros. [↗](https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/README.md) | 2 |
 | **RAG** | *Retrieval-Augmented Generation*: buscar primero los fragmentos relevantes de nuestros documentos y pasárselos al modelo para que responda basándose en ellos. [↗](https://es.wikipedia.org/wiki/Generaci%C3%B3n_aumentada_por_recuperaci%C3%B3n) | 1, 6 |
