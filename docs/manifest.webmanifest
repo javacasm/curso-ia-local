@@ -9,9 +9,9 @@
  "lang": "es",
  "icons": [
   {
-   "src": "https://raw.githubusercontent.com/javacasm/curso-ia-local/main/images/portada-curso-ia-local.webp",
-   "sizes": "1408x1760",
-   "type": "image/webp",
+   "src": "https://raw.githubusercontent.com/javacasm/curso-ia-local/main/images/esquema-arquitectura-capas.png",
+   "sizes": "1400x980",
+   "type": "image/png",
    "purpose": "any"
   }
  ]
