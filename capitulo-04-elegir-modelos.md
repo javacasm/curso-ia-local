@@ -26,6 +26,8 @@ Antes de elegir, conviene situar lo que descargamos en el mapa completo, porque 
 - **Versiones gratuitas**: la misma casa, con el grifo más cerrado: modelos menores o el grande con límites estrictos, a veces con anuncios. Sirven para probar y para uso ocasional, pero el límite llega justo cuando el trabajo se pone interesante.
 - **Modelos descargables**, los de este curso: pesos que bajas y ejecutas en tu equipo, de 1B a 70B según la memoria que tengas. Son de una a dos generaciones por detrás de la frontera en capacidad —un 8B local no razona como un modelo frontera—, pero a cambio no tienen cuotas, no caducan, funcionan sin internet y tus datos no salen de casa. Además, cada año la distancia se acorta: lo que hoy hace un 70B en casa se parecía a la frontera de hace dos años.
 
+¿Y cuánto miden los de la nube? No lo sabemos: Anthropic, OpenAI y Google no publican el número de parámetros de sus modelos frontera, y todo lo que circula son estimaciones externas con márgenes enormes —de cientos de miles de millones a varios billones según el método—. Lo que sí se puede decir sin inventar: son órdenes de magnitud mayores que lo que cabe en casa —nuestro 8B frente a, como mínimo, decenas o cientos de veces más— y por eso viven repartidos entre muchas gráficas de centro de datos. Cuando veas una cifra exacta de parámetros de un modelo cerrado, trátala como rumor, no como dato.
+
 La forma sensata de combinarlos, y la que practicaremos: lo local para el día a día, lo privado y lo repetitivo; la nube, si se usa, para la tarea difícil puntual que el modelo de casa no resuelve.
 
 ## 4.2. Anatomía del nombre de un modelo
