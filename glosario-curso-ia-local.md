@@ -70,6 +70,7 @@ Este glosario crece con el curso. Cada vez que aparezca un término nuevo en un 
 | **Modelo abierto** | Modelo cuyos pesos están publicados y podemos descargar y ejecutar en nuestro equipo, con las condiciones de su licencia. Son los que usa este curso. [↗](https://en.wikipedia.org/wiki/Open-weight_model) | 1 |
 | **Modelo de lenguaje / LLM** | Archivo grande entrenado con muchísimo texto que genera respuestas prediciendo palabras. LLM es *large language model*, modelo de lenguaje grande. Es el «cerebro» del asistente. [↗](https://es.wikipedia.org/wiki/Modelo_de_lenguaje) | 0 |
 | **Modelo denso** | Modelo en el que todos sus parámetros trabajan en cada token, al contrario que un MoE, donde solo se activa una parte. [↗](https://en.wikipedia.org/wiki/Mixture_of_experts) | 2 |
+| **Modelo frontera** | El modelo más capaz del momento, solo disponible en la nube de su empresa por suscripción o pago por uso; no se puede descargar. |
 | **Motor de inferencia** | Programa que carga el modelo y lo ejecuta en nuestro hardware, por ejemplo Ollama o llama.cpp. [↗](https://en.wikipedia.org/wiki/Inference_engine) | 0 |
 | **MoE (mezcla de expertos)** | *Mixture of Experts*: modelo con muchos parámetros del que solo se activa una parte —los «expertos» adecuados— en cada token. Rápido como uno pequeño, pero ocupa memoria como uno grande. [↗](https://en.wikipedia.org/wiki/Mixture_of_experts) | 2 |
 | **MQTT** | Protocolo ligero con el que los aparatos IoT se pasan mensajes cortos, del tipo «la temperatura es 21,5». [↗](https://es.wikipedia.org/wiki/MQTT) | 1 |

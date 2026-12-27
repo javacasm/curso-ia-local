@@ -16,6 +16,18 @@ En este capítulo aprenderemos a leer la ficha de un modelo, a decidir si cabe e
 
 > Idea clave: elegir modelo es equilibrar cuatro cosas: calidad, velocidad, memoria y capacidades. Mejorar una suele empeorar otra. El arte está en saber cuál importa en cada tarea.
 
+
+### Los modelos que descargamos frente a los de la nube
+
+Antes de elegir, conviene situar lo que descargamos en el mapa completo, porque hay cuatro ligas y se confunden:
+
+- **Modelos frontera**: los más capaces del momento —los Claude, GPT o Gemini de gama alta—. Viven solo en los centros de datos de sus empresas, con cientos de miles de millones de parámetros o más, y no se pueden descargar: se usan por suscripción o pagando por uso. Son la referencia de lo que la IA sabe hacer hoy, y también lo que más cuesta y menos privacidad ofrece.
+- **Suscripciones**: no compras un modelo, alquilas acceso con límites —mensajes por horas, contexto máximo, funciones—. El plan normal ronda los 22–23 €/mes y el intensivo, los 103–109 €/mes en España a finales de 2026; el cálculo frente a comprar equipo está en el capítulo 2.
+- **Versiones gratuitas**: la misma casa, con el grifo más cerrado: modelos menores o el grande con límites estrictos, a veces con anuncios. Sirven para probar y para uso ocasional, pero el límite llega justo cuando el trabajo se pone interesante.
+- **Modelos descargables**, los de este curso: pesos que bajas y ejecutas en tu equipo, de 1B a 70B según la memoria que tengas. Son de una a dos generaciones por detrás de la frontera en capacidad —un 8B local no razona como un modelo frontera—, pero a cambio no tienen cuotas, no caducan, funcionan sin internet y tus datos no salen de casa. Además, cada año la distancia se acorta: lo que hoy hace un 70B en casa se parecía a la frontera de hace dos años.
+
+La forma sensata de combinarlos, y la que practicaremos: lo local para el día a día, lo privado y lo repetitivo; la nube, si se usa, para la tarea difícil puntual que el modelo de casa no resuelve.
+
 ## 4.2. Anatomía del nombre de un modelo
 
 Los nombres parecen códigos, pero cada pieza significa algo. Ejemplo: `qwen3:8b`.
