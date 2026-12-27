@@ -315,6 +315,24 @@ La lectura en una frase: **Mac para precio y silencio con 24 GB, Strix Halo para
 
 Referencias de precios, consultadas el 26 de diciembre de 2026: K-tuin (Mac mini M4 y M6), Apple España, PcComponentes, GMKtec España, Alternate, Wallapop y eBay España.
 
+
+### Diario de uso: ¿equipo propio o suscripción? · Profundiza
+
+*Nota del 27 de diciembre de 2026. Precios de suscripción en España consultados ese día; caducan como los del apéndice.*
+
+La comparación que todo el mundo hace: ¿cuántos meses de suscripción cuesta el equipo? Con Claude Pro a 21,78 €/mes, Claude Max a 108,90 €/mes y Claude Ultra a 217,80 €/mes —ChatGPT Plus, 23 €, y Pro, desde 103 €, juegan en la misma liga—:
+
+| Equipo | Precio | = meses de Pro | = meses de Max |
+|---|---|---|---|
+| Mac mini M4 24/512 | 1.299 € | 60 (5,0 años) | 12 (1,0 año) |
+| Mac mini M6 24/512 | 1.509 € | 69 (5,8 años) | 14 (1,2 años) |
+| Strix Halo 64 GB | 2.100 € | 96 (8,0 años) | 19 (1,6 años) |
+| PC con RTX 5070 Ti | 2.610 € | 120 (10 años) | 24 (2,0 años) |
+
+En cinco años, Pro suma unos 1.307 € y Max unos 6.534 €. La luz apenas mueve la cuenta: un equipo de 100 W trabajando 8 horas al día gasta unos 292 kWh al año.
+
+Pero la comparación es tramposa en los dos sentidos. A favor de la suscripción: el modelo de la nube es mucho más capaz que cualquier cosa que quepa en casa, se actualiza solo y no hay que mantener nada; el equipo, en cambio, envejece y su modelo se queda donde estaba. A favor del equipo: no hay cuotas ni límites de uso, los datos no salen de casa, funciona sin internet y el equipo sirve para todo lo demás —y se puede vender—. La lectura honesta: **si tu uso cabe en un plan Pro, comprar equipo para «ahorrar la suscripción» no sale a cuenta en menos de cinco años; si vives en los límites de un Max, el equipo se paga en poco más de un año**. Y la opción que sigue este curso es la tercera: equipo que ya tienes, coste cero, y suscripción solo si un mes la necesitas.
+
 ## 2.7. Errores frecuentes al interpretar el hardware
 
 - **Confundir RAM con VRAM**: 32 GB de RAM no equivalen a 32 GB de VRAM.
