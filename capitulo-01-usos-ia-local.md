@@ -11,7 +11,7 @@ Un sistema de IA local no es solo «un ChatGPT sin internet». Es un conjunto de
 
     Conviene entender de dónde salen los modelos que usaremos: las empresas entrenan modelos enormes y, de vez en cuando, **liberan** algunos —publican sus pesos para que cualquiera los descargue y los ejecute en su equipo—. Esos modelos liberados son los que usamos en este curso: sin ellos no habría IA local. Investigadores particulares modifican y adaptan estos modelos. Liberar no siempre significa «sin condiciones»: cada uno lleva una licencia que dice qué se puede hacer con él, y la revisaremos al elegir. A esos modelos descargables los llamaremos **modelos abiertos**: sus pesos están publicados y podemos ejecutarlos en nuestro equipo, con las condiciones de su licencia.
 
-    Para situar los tamaños de los que hablaremos en el curso:
+    Para situar los tamaños de los que hablaremos en el curso, un apunte previo: la columna de memoria supone el modelo **cuantizado** en Q4, es decir, comprimido guardando cada parámetro con unos 4 bits en vez de los 16 originales, como una foto en JPEG frente a la foto en bruto. Sin esa compresión, un 8B ocuparía unos 16 GB y no cabría en una gráfica doméstica; con ella, unos 5 GB y apenas se nota la pérdida. Lo detallamos en los capítulos 2 y 4.
 
     | Tamaño | Memoria aprox. en Q4 | Dónde vive |
     |---|---|---|
@@ -22,10 +22,10 @@ Un sistema de IA local no es solo «un ChatGPT sin internet». Es un conjunto de
 
     ¿Y de dónde se descargan los modelos abiertos? El sitio de referencia es **Hugging Face** (<https://huggingface.co>), una plataforma de la empresa del mismo nombre que funciona como la gran biblioteca pública de modelos de IA: cada modelo tiene su ficha, con su licencia, su tamaño y sus ficheros para descargar. Cuando en el curso digamos «la ficha del modelo», casi siempre será esa página.
 
-2. **El motor de inferencia**: el programa que carga el modelo y lo ejecuta en nuestro hardware, por ejemplo Ollama o llama.cpp.
-3. **La interfaz**: la ventana desde la que hablamos con él, por ejemplo una terminal, una web local o VS Code.
-4. **El contexto y la memoria**: documentos, notas o datos que le damos para que responda sobre nuestro caso concreto.
-5. **Las herramientas**: acciones que puede pedir que se ejecuten, como buscar en archivos, consultar Home Assistant o lanzar un programa.
+2. **El motor de inferencia**: el programa que carga el modelo y lo ejecuta en nuestro hardware, por ejemplo Ollama o llama.cpp. «Inferencia» es eso: el momento en que el modelo ya entrenado genera una respuesta; entrenar fue enseñarle, inferir es usarlo.
+3. **La interfaz**: la ventana desde la que hablamos con él, por ejemplo una terminal, una web local o VS Code —un editor de código muy extendido, donde escribiremos programas con su ayuda—.
+4. **El contexto y la memoria**: documentos, notas o datos que le damos para que responda sobre nuestro caso concreto. El contexto es todo el texto que el modelo puede tener «en la cabeza» a la vez en una conversación.
+5. **Las herramientas**: acciones que puede pedir que se ejecuten, como buscar en archivos, consultar Home Assistant —la plataforma de domótica local que controla luces, sensores y aparatos de casa— o lanzar un programa.
 6. **El agente**: la lógica que decide qué pasos dar, qué herramienta usar, comprueba el resultado y continúa hasta terminar una tarea.
 
 Conviene distinguir tres niveles:
@@ -47,7 +47,7 @@ La diferencia importante no está solo en el modelo: está en **qué informació
 - **Coste predecible**: no se paga por cada pregunta; el coste principal es el hardware y la electricidad.
 - **Control**: elegimos modelo, versión, instrucciones, datos y herramientas.
 - **Experimentación**: podemos probar modelos y agentes sin límites de una cuenta externa.
-- **Sin cuotas ni límites diarios**: en la nube, al alcanzar el límite de peticiones hay que esperar. En local, el único límite es nuestro hardware: podemos repetir preguntas y experimentos las veces que haga falta. Si además descargamos los datos —por ejemplo, el correo mediante IMAP—, el asistente trabaja sobre la copia local sin gastar cuota.
+- **Sin cuotas ni límites diarios**: en la nube, al alcanzar el límite de peticiones hay que esperar. En local, el único límite es nuestro hardware: podemos repetir preguntas y experimentos las veces que haga falta. Si además descargamos los datos —por ejemplo, el correo mediante IMAP, el protocolo que sincroniza los mensajes entre el servidor de correo y un programa en nuestro equipo, dejando una copia local—, el asistente trabaja sobre la copia local sin gastar cuota.
 - **Integración doméstica**: puede convivir con Home Assistant, un servidor casero o equipos maker.
 
 ### Inconvenientes
@@ -108,7 +108,7 @@ RAG —*retrieval-augmented generation*, generación aumentada por recuperación
 
 **Ejemplo de proyecto:** «¿Qué dice el manual de la impresora 3D sobre cambiar la boquilla?» respondido desde el PDF guardado en el equipo.
 
-**Y un paso más: el «second brain».** En vez de limitarse a buscar fragmentos cada vez que preguntamos, el modelo puede ir construyendo y manteniendo una wiki personal en Markdown a partir de nuestras fuentes: notas enlazadas entre sí que crecen con cada documento nuevo. Es el patrón que Andrej Karpathy —investigador muy conocido en IA— describió en abril de 2026 como su base de conocimiento con LLM, y será nuestro segundo proyecto transversal, explicado en la sección 1.7.
+**Y un paso más: el «second brain».** En vez de limitarse a buscar fragmentos cada vez que preguntamos, el modelo puede ir construyendo y manteniendo una wiki personal —un conjunto de páginas enlazadas entre sí, como la Wikipedia pero nuestra— en Markdown —un formato de texto plano con marcas sencillas para títulos, listas y enlaces, legible tal cual y con cualquier editor— a partir de nuestras fuentes: notas enlazadas entre sí que crecen con cada documento nuevo. Es el patrón que Andrej Karpathy —investigador muy conocido en IA— describió en abril de 2026 como su base de conocimiento con LLM —*large language model*, modelo de lenguaje grande, el nombre técnico de los modelos que usamos—, y será nuestro segundo proyecto transversal, explicado en la sección 1.7.
 
 ### E. Domótica
 
@@ -122,9 +122,11 @@ RAG —*retrieval-augmented generation*, generación aumentada por recuperación
 
 ### F. Maker, robótica e IoT
 
+IoT —*internet of things*, internet de las cosas— es el nombre de los aparatos pequeños conectados: sensores, enchufes, placas con wifi que miden y actúan.
+
 - Ayudar a diseñar proyectos con ESP32, Arduino, Raspberry Pi o micro:bit.
 - Interpretar datos de sensores y explicar tendencias.
-- Generar código de control y ejemplos de comunicación MQTT.
+- Generar código de control y ejemplos de comunicación MQTT —un protocolo ligero con el que esos aparatos se pasan mensajes cortos, del tipo «la temperatura es 21,5»—.
 - Documentar un proyecto a partir de notas y fotos descritas.
 - Crear una interfaz conversacional para un robot o una maqueta.
 - Clasificar piezas, resumir registros de una impresora 3D o preparar listas de materiales.
@@ -136,7 +138,7 @@ RAG —*retrieval-augmented generation*, generación aumentada por recuperación
 El modelo local puede ser el motor de programas que creemos:
 
 - clasificar textos, correos o incidencias;
-- extraer datos estructurados en JSON;
+- extraer datos estructurados en JSON —un formato de texto con llaves y comillas que los programas leen sin ambigüedad, como `{"fecha": "2026-12-26", "total": 42.10}`—;
 - resumir y etiquetar documentos;
 - crear *chatbots* —programas que conversan por texto con quien visita una página, respondiendo preguntas— para una web de la red local;
 - generar descripciones de productos;
@@ -149,7 +151,7 @@ El modelo local puede ser el motor de programas que creemos:
 
 - Comparar modelos con las mismas preguntas.
 - Medir velocidad, memoria y calidad.
-- Probar instrucciones del sistema y técnicas de *prompting*: formas de redactar el *prompt* —el texto que le damos al modelo: la pregunta, la instrucción y el contexto que la acompaña— para que responda mejor.
+- Probar instrucciones del sistema —el texto fijo que el modelo lee antes de cada conversación y define su papel, tono y límites; lo montaremos en el capítulo 5— y técnicas de *prompting*: formas de redactar el *prompt* —el texto que le damos al modelo: la pregunta, la instrucción y el contexto que la acompaña— para que responda mejor.
 - Estudiar cuantización, contexto, *embeddings* —convertir cada trozo de texto en una lista de números que captura su significado, para encontrar textos parecidos aunque no compartan palabras; lo montaremos en el capítulo 6— y llamada a herramientas.
 - Entender qué parte del comportamiento viene del modelo y qué parte de la aplicación que lo rodea.
 
@@ -185,7 +187,7 @@ Fuentes: informe de OpenAI del 23 de diciembre de 2026, recogido por USA Today, 
 
 En el curso iremos añadiendo capas de una en una. Primero comprobaremos que el modelo responde; después le daremos una buena interfaz, documentos, herramientas y, por último, capacidad de actuar como agente.
 
-## 1.6. Caso práctico transversal: descargar automáticamente las publicaciones gratuitas de una revista · Medio
+## 1.6. Primer proyecto transversal: descargar automáticamente las publicaciones gratuitas de Raspberry Pi Press · Medio
 
 Un buen proyecto para recorrer todo el curso es automatizar una tarea real y repetitiva: **comprobar si Raspberry Pi Press ha publicado algo nuevo, descargar su PDF cuando sea gratuito para todo el mundo, archivarlo ordenado y avisar**.
 
@@ -205,7 +207,7 @@ La disponibilidad del PDF gratuito puede no coincidir exactamente con la salida 
 1. **Comprobar periódicamente** el catálogo oficial de Raspberry Pi Press, por ejemplo una vez por semana.
 2. **Detectar novedades** comparando las publicaciones encontradas con un registro local de las ya descargadas o pendientes.
 3. **Descargar solo desde dominios oficiales permitidos** y solo el PDF gratuito; nunca saltarse un muro de pago, un inicio de sesión o una condición de acceso.
-4. **Verificar el archivo**: que realmente sea un PDF, que no esté vacío ni corrupto, cuántas páginas tiene y cuál es su huella SHA-256.
+4. **Verificar el archivo**: que realmente sea un PDF, que no esté vacío ni corrupto, cuántas páginas tiene y cuál es su huella SHA-256 —una huella digital calculada del contenido: si el archivo cambia, la huella cambia, y sirve para detectar duplicados y copias dañadas—.
 5. **Archivarlo con un nombre sistemático**, en carpetas por tipo de publicación:
 
 ```text
@@ -218,7 +220,7 @@ Raspberry Pi Press/
   Anuarios y handbooks/
 ```
 
-6. **Registrar el resultado** en un archivo de estado o una pequeña base de datos: tipo de publicación, título, número o edición, fecha, URL oficial, tamaño, huella y fecha de descarga.
+6. **Registrar el resultado** en un archivo de estado o una pequeña base de datos: tipo de publicación, título, número o edición, fecha, URL oficial —la dirección web de donde se descargó—, tamaño, huella y fecha de descarga.
 7. **Avisar** de que hay una publicación nueva y, opcionalmente, generar un resumen de su índice y de los proyectos que contiene.
 8. **Indexarlo para RAG**, de modo que después podamos preguntar: «¿En qué número salía un proyecto con sensores de calidad del aire?».
 
@@ -243,7 +245,7 @@ Además:
 
 ### La lección importante: no todo necesita un modelo de lenguaje
 
-La parte crítica —comprobar, descargar, verificar y archivar— debe hacerla un **programa determinista**, por ejemplo un script en Python lanzado por un temporizador de systemd o por cron. Es más fiable, más barato y más fácil de auditar que pedirle a un modelo que «navegue y se las apañe». Pero ojo, la IA también nos ayudará a crear y probar el script.
+La parte crítica —comprobar, descargar, verificar y archivar— debe hacerla un **programa determinista**: uno que, con los mismos datos, hace siempre exactamente lo mismo, sin improvisar. Por ejemplo, un **script** —un programa pequeño que automatiza una tarea paso a paso— en Python, lanzado por un temporizador de systemd —el sistema de Linux que arranca servicios y tareas programadas— o por cron —el programador clásico de tareas de Linux—. El reparto de papeles queda así: el script actúa, siempre igual y auditable; el agente, cuando lo montemos en el capítulo 7, será quien lo vigile, interprete resultados y nos avise. Es más fiable, más barato y más fácil de auditar que pedirle a un modelo que «navegue y se las apañe». Pero ojo, la IA también nos ayudará a crear y probar el script.
 
 El modelo local aporta valor en la parte flexible:
 
@@ -298,7 +300,7 @@ El patrón se apoya en tres piezas muy simples, que son carpetas y ficheros norm
 | `wiki/` — conocimiento | Páginas en Markdown por concepto, resumidas y enlazadas entre sí, con un índice general | El modelo; nosotros leemos y corregimos |
 | Esquema | Un fichero de instrucciones que dice cómo se organiza la wiki: nombres, enlaces, qué va en cada página | Nosotros, y lo vamos afinando con el uso |
 
-Que todo sea Markdown en carpetas normales no es un detalle menor: no dependemos de ninguna aplicación cerrada, podemos leerlo con cualquier editor, hacer copias de seguridad como cualquier carpeta y llevar un historial de cambios con Git, igual que con el código.
+Que todo sea Markdown en carpetas normales no es un detalle menor: no dependemos de ninguna aplicación cerrada, podemos leerlo con cualquier editor, hacer copias de seguridad como cualquier carpeta y llevar un historial de cambios con Git —el sistema que guarda el historial de versiones de una carpeta, muy usado en programación—, igual que con el código. Obsidian, por cierto, es solo una ventana cómoda sobre esas carpetas: si mañana desaparece, las notas siguen siendo ficheros de texto normales.
 
 ### Las tres operaciones
 
@@ -333,8 +335,8 @@ Este curso quiere ser muy práctico, y pocos proyectos lo son tanto como este: u
 
 1. **Descarga e inventario**: los trabajos llegan a una carpeta —descargados a mano del aula virtual o, más adelante, con un script— y se registra qué se ha recibido, de quién y cuándo, sin modificar los originales.
 2. **Extracción de texto**: cada trabajo (PDF, documento de texto, código, presentación) se convierte a texto plano para poder compararlo y analizarlo, conservando la correspondencia con el original.
-3. **Comparación entre trabajos**: se mide la similitud entre cada pareja —fragmentos idénticos, estructura, código equivalente aunque cambien los nombres— y se señalan los pares sospechosos con los pasajes coincidentes a la vista. Es la idea clásica de herramientas como MOSS, de Alex Aiken en Stanford (1994), o JPlag, del Instituto Tecnológico de Karlsruhe: medir similitud, no adivinar intenciones.
-4. **Indicios de uso de IA**: se buscan señales —estilo genérico, referencias inventadas, respuestas que no encajan con el enunciado, metadatos, saltos de nivel respecto a trabajos anteriores del mismo alumno— y se presentan como indicios con su evidencia, nunca como un veredicto.
+3. **Comparación entre trabajos**: se mide la similitud entre cada pareja —fragmentos idénticos, estructura, código equivalente aunque cambien los nombres— y se señalan los pares sospechosos con los pasajes coincidentes a la vista. Es la idea clásica de herramientas como MOSS, de Alex Aiken en Stanford (1994), o JPlag, del Instituto Tecnológico de Karlsruhe: medir similitud, no adivinar intenciones. Ojo, que esas herramientas clásicas están pensadas sobre todo para código; para texto en español habrá que comprobar qué tal funcionan antes de fiarse, y en cualquier caso la similitud es un indicio a revisar, no una prueba.
+4. **Indicios de uso de IA**: se buscan señales —estilo genérico, referencias inventadas, respuestas que no encajan con el enunciado, metadatos —los datos que describen un fichero: autor, fechas, programa que lo creó—, saltos de nivel respecto a trabajos anteriores del mismo alumno— y se presentan como indicios con su evidencia, nunca como un veredicto.
 5. **Primera valoración con rúbrica**: el modelo local lee el enunciado y la rúbrica detallada —criterios, pesos y descriptores de cada nivel— y propone para cada criterio un nivel, citando los pasajes del trabajo que lo justifican y señalando lo que falta o no se puede comprobar.
 6. **Informe para el docente**: una ficha por alumno y un resumen del grupo: similitudes detectadas, indicios, valoración propuesta por criterio y dudas. Todo queda en el equipo del docente.
 
@@ -348,7 +350,7 @@ Los trabajos de los alumnos son datos personales y, a menudo, de menores: subirl
 
 - Capítulo 6: extracción de texto y embeddings para comparar trabajos por similitud de significado, no solo por palabras idénticas.
 - Capítulo 7 (Herramientas y agentes) y capítulo 11 (Desarrollo de aplicaciones): la cadena completa descarga → extracción → comparación → valoración → informe, con permisos limitados a la carpeta de trabajos.
-- Capítulo 13 (Seguridad, privacidad y mantenimiento): datos de menores, anonimización cuando sea posible, copias y borrado al terminar el curso.
+- Capítulo 13 (Seguridad, privacidad y mantenimiento): datos de menores, anonimización cuando sea posible —quitar nombres y datos que identifiquen a cada alumno antes de analizar—, copias y borrado al terminar el curso.
 
 ## 1.9. Cuarto proyecto transversal: un ciclo de cine clásico en dominio público · Medio
 
@@ -373,7 +375,7 @@ Un proyecto pequeño para estrenar el agente con algo útil desde la primera sem
 
 La pieza central es extraer texto de una imagen, y ahí hay dos caminos que conviene conocer porque enseñan la lección más importante del curso: **no todo necesita un modelo de IA**.
 
-- **OCR clásico** —*optical character recognition*, reconocimiento óptico de caracteres—: un programa como **Tesseract**, creado en HP en los años ochenta y hoy mantenido por Google y la comunidad, lee las letras de la imagen y devuelve texto plano. Es rapidísimo, ocupa poco, funciona sin gráfica y no «entiende» nada: si el ticket está torcido o borroso, devuelve lo que ve, errores incluidos.
+- **OCR clásico** —*optical character recognition*, reconocimiento óptico de caracteres—: un programa como **Tesseract**, creado en HP en los años ochenta, liberado después como código abierto y mantenido hoy por su comunidad —con una etapa de desarrollo en Google—, lee las letras de la imagen y devuelve texto plano. Es rapidísimo, ocupa poco, funciona sin gráfica y no «entiende» nada: si el ticket está torcido o borroso, devuelve lo que ve, errores incluidos.
 - **Modelo de visión**: un modelo que además de texto acepta imágenes, como los que veremos en el capítulo 4. No solo lee: interpreta. Sabe que el número grande al final es el total y que «2 x 1,25» es una cantidad por un precio, aunque el ticket sea de otra tienda con otro formato. A cambio pide gráfica, tarda más y puede inventarse un precio con total seguridad.
 
 El microproyecto consiste en montar los dos caminos y compararlos con tickets reales midiendo lo que importa: tiempo por ticket, memoria y disco que ocupa cada procedimiento, dificultad de instalación y, sobre todo, cuántos datos salen bien. Esa comparativa, con números de nuestro equipo, es el diario de uso de este microproyecto.
@@ -403,7 +405,7 @@ Al terminar el curso deberías poder construir al menos uno de esos tres usos y 
 - Los usos van desde un asistente personal hasta docencia, programación, domótica y aplicaciones.
 - La seguridad depende tanto de los permisos que concedamos como de dónde se ejecute el modelo.
 - El caso de las publicaciones gratuitas de Raspberry Pi Press muestra el patrón recomendado: un script determinista descarga y archiva; el modelo local resume, etiqueta e indexa.
-- Cuatro proyectos transversales nos acompañarán: la colección de Raspberry Pi Press, el *second brain* al estilo Karpathy, el revisor automático de trabajos de alumnos y el ciclo de cine clásico en dominio público. Comparten piezas —carpetas, extracción de texto, embeddings, rúbricas e instrucciones estables— y se alimentan entre sí.
+- · Medio: cuatro proyectos transversales nos acompañarán —la colección de Raspberry Pi Press, el *second brain* al estilo Karpathy, el revisor automático de trabajos de alumnos y el ciclo de cine clásico en dominio público—, más el microproyecto del escaneador de tickets. Comparten piezas —carpetas, extracción de texto, embeddings, rúbricas e instrucciones estables— y se alimentan entre sí.
 
 ## Para saber más · Profundiza
 
@@ -418,7 +420,7 @@ Al terminar el curso deberías poder construir al menos uno de esos tres usos y 
 - **Hugging Face** (empresa Hugging Face): la biblioteca pública de modelos abiertos donde cada modelo publica su ficha, su licencia y sus ficheros. <https://huggingface.co>
 - **Obsidian** (equipo de Dynalist Inc.): el programa de notas en Markdown que usaremos como ventana del second brain. <https://obsidian.md>
 - **Alex Aiken** (Stanford): MOSS, *Measure of Software Similarity* (1994), la herramienta clásica para detectar similitud entre programas; y **Saul Schleimer, Daniel Wilkerson y Alex Aiken**: «Winnowing» (2003), el método de huellas que usa por dentro.
-- **Equipo JPlag** (Instituto Tecnológico de Karlsruhe): detector de similitud de código de código abierto, mantenido por su comunidad.
+- **Equipo JPlag** (Instituto Tecnológico de Karlsruhe): detector de similitud de código, de código abierto, mantenido por su comunidad.
 - **Weixin Liang y equipo** (Stanford): «GPT detectors are biased against non-native English writers» (2023), la evidencia de los falsos positivos que nos obliga a tratar la detección de IA como indicio, no como prueba.
 - **Internet Archive** (organización sin ánimo de lucro fundada por Brewster Kahle): archivo público con colecciones de películas clásicas en dominio público. <https://archive.org>
 - **Wikimedia Commons** (Fundación Wikimedia y su comunidad): repositorio de ficheros con licencia libre o en dominio público, incluidas películas. <https://commons.wikimedia.org>
@@ -430,8 +432,8 @@ Al terminar el curso deberías poder construir al menos uno de esos tres usos y 
 - [ ] He elegido al menos un uso principal para mi caso y sé por qué lo quiero en local.
 - [ ] Conozco las ventajas que me importan —privacidad, sin conexión, sin cuotas ni límites diarios— y los inconvenientes que asumo.
 - [ ] Sé qué no debo prometer ni esperar de un modelo local de este tamaño.
-- [ ] He reunido en una carpeta los números de Raspberry Pi Press que ya tengo, para que el agente los inventaríe y no los vuelva a descargar.
-- [ ] He decidido si seguiré los cuatro proyectos transversales —Raspberry Pi Press, *second brain*, revisor de trabajos y ciclo de cine clásico— o solo alguno, y en qué orden.
-- [ ] Si sigo el ciclo de cine, he elegido los criterios de la lista —género, época, directores— y sé que solo se descargan películas en dominio público o con licencia libre verificada.
+- [ ] · Medio: he reunido en una carpeta los números de Raspberry Pi Press que ya tengo, para que el agente los inventaríe y no los vuelva a descargar.
+- [ ] · Medio: he decidido si seguiré los cuatro proyectos transversales —Raspberry Pi Press, *second brain*, revisor de trabajos y ciclo de cine clásico— y el microproyecto del escaneador de tickets, o solo alguno, y en qué orden.
+- [ ] · Medio: si sigo el ciclo de cine, he elegido los criterios de la lista —género, época, directores— y sé que solo se descargan películas en dominio público o con licencia libre verificada.
 - [ ] Tengo claro qué datos podrán ver el asistente y el agente, y cuáles no, antes de darles acceso a nada.
 - [ ] Sé en qué capítulos se construye cada pieza de lo que quiero montar.

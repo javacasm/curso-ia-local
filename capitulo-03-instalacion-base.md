@@ -11,7 +11,7 @@ En este capítulo:
 3. Lo instalaremos desde cero en Linux, Windows y macOS.
 4. Descargaremos el primer modelo, `qwen3:8b`.
 5. Comprobaremos que responde y que usa la tarjeta gráfica.
-6. Veremos cómo hablar con él desde otros programas mediante su API local.
+6. Veremos cómo hablar con él desde otros programas mediante su API local —una API es la forma ordenada en que un programa pide cosas a otro: en vez de teclear en una ventana, le manda peticiones escritas con un formato acordado y recibe respuestas en ese formato—.
 
 > Idea clave: el motor y el modelo son cosas distintas. El motor es el reproductor; el modelo es la película. Podemos cambiar de modelo sin cambiar de motor, y casi todo lo que aprendamos servirá si algún día cambiamos de motor.
 
@@ -31,13 +31,13 @@ Ventajas:
 
 - Instalación muy sencilla en Linux, Windows y macOS.
 - Descargar, actualizar y borrar modelos es trivial: `ollama pull`, `ollama list`, `ollama rm`.
-- Detecta la GPU y reparte el trabajo entre GPU y CPU sin que tengamos que ajustar capas a mano.
+- Detecta la GPU y reparte el trabajo entre GPU y CPU sin que tengamos que ajustar capas a mano —las capas son los pisos internos del modelo; repartirlas es decidir cuántos pisos viven en la tarjeta y cuántos en el procesador—.
 - Queda funcionando como servicio en segundo plano, listo para que otros programas lo usen.
 - Su API local es la que usan Open WebUI, Home Assistant, muchas extensiones de VS Code y las herramientas de agentes que veremos en capítulos posteriores.
 
 Inconvenientes:
 
-- Esconde parte de los ajustes finos: contexto, capas en GPU o muestreo se configuran, pero con menos detalle que en llama.cpp.
+- Esconde parte de los ajustes finos: contexto, capas en GPU o muestreo —cómo elige el modelo la siguiente palabra entre las probables; de ahí sale la «temperatura» del capítulo 4— se configuran, pero con menos detalle que en llama.cpp.
 - Los modelos se guardan en su propio almacén, no como archivos sueltos que podamos mover a mano con facilidad.
 
 ### llama.cpp: el motor de fondo, con control total
@@ -100,7 +100,7 @@ Inconvenientes:
 | API local | Sí, puerto 11434 | Sí, compatible OpenAI | Sí, puerto 1234 |
 | Código abierto | Sí | Sí | No |
 | Reparto CPU/GPU | Lo decide él | Lo decides tú, capa a capa | Deslizadores |
-| Modelos MoE grandes | Carga el modelo entero: si no cabe, no cabe | Puede dejar expertos en RAM o disco y subirlos al usarlos | Carga el modelo entero |
+| Modelos MoE grandes | Reparte por capas, pero sin reparto fino de expertos: un MoE grande no encaja en poca VRAM | Puede dejar expertos en RAM o disco y subirlos al usarlos | Reparte por capas con deslizadores, sin reparto fino de expertos |
 | Contexto | Se configura, con menos detalle | Exacto, token a token | Deslizadores |
 | Ideal para | Aprender y construir el asistente | Exprimir y entender el motor | Probar modelos con clics |
 
@@ -267,6 +267,8 @@ La misma comprobación con `nvidia-smi` mostró dónde estaba el resto de la VRA
 | Otro programa gráfico | 108 MiB |
 | **Total** | **6.435 MiB de 8.151 MiB** |
 
+> [!todo] Verificar contra la salida original de `nvidia-smi`: las filas de la tabla suman 6.352 MiB y el total anotado es 6.435 MiB; falta un proceso o sobra una cifra.
+
 Es decir: el escritorio y los programas abiertos ocupaban unos 1,4 GB de VRAM antes de contar el modelo. Por eso un modelo de 6 GB no entra entero en una tarjeta de 8 GB: la tarjeta no está vacía cuando el modelo llega. La GPU trabajaba al 90 %, a 58 °C y con un límite de potencia de 30 W, propio del modo de energía de un portátil.
 
 > Idea clave: la VRAM útil para el modelo no es la VRAM total de la ficha técnica. Es la que queda libre después del escritorio y los programas abiertos. Cerrar el navegador y las aplicaciones gráficas pesadas antes de cargar el modelo puede cambiar el reparto CPU/GPU.
@@ -296,7 +298,7 @@ Cómo se lee:
 
 - **eval rate, 15,13 tokens/s:** la velocidad a la que escribe la respuesta. Como un token viene a ser unas tres cuartas partes de una palabra, son unas 11 palabras por segundo: más rápido de lo que leemos, así que para conversar es cómodo.
 - **eval count, 1.382 tokens:** la respuesta fue larga, unas mil palabras. Por eso tardó minuto y medio: no es lentitud, es longitud.
-- **prompt eval rate, 1,60 tokens/s:** la velocidad a la que procesó la pregunta antes de empezar a responder. Es la cifra débil: con parte del modelo en CPU, «leer» la pregunta cuesta. Con documentos largos —lo veremos en el capítulo de RAG— este número importa mucho.
+- **prompt eval rate, 1,60 tokens/s:** la velocidad a la que procesó la pregunta antes de empezar a responder. Es la cifra débil: con parte del modelo en CPU, «leer» la pregunta cuesta. Con documentos largos —lo veremos en el capítulo 6, el de RAG: buscar fragmentos de nuestros documentos y pasárselos al modelo para que responda desde ellos— este número importa mucho.
 - **load duration, casi cero:** el modelo ya estaba cargado en memoria. La primera pregunta tras encender tarda más, porque hay que cargarlo.
 
 > Idea clave: hay dos velocidades distintas, la de leer la pregunta (*prompt eval*) y la de escribir la respuesta (*eval*). Un modelo repartido entre CPU y GPU puede escribir a velocidad aceptable y aun así tardar en empezar. Medir ambas es la forma de comparar modelos y ajustes sin dejarse llevar por impresiones.
@@ -326,7 +328,7 @@ La escritura mejora un 22 %, que se nota, pero lo espectacular es la lectura: la
 
 ## 3.8. Hablar con el modelo desde otros programas: la API local · Medio
 
-Ollama no solo sirve para conversar en la terminal. Queda escuchando en tu propio equipo, en la dirección `http://localhost:11434`. «Localhost» significa «este mismo ordenador»: esa dirección no sale a internet.
+Ollama no solo sirve para conversar en la terminal. Queda escuchando en tu propio equipo, en la dirección `http://localhost:11434`. «Localhost» significa «este mismo ordenador»: esa dirección no sale a internet; también se escribe como `127.0.0.1`, que es la misma dirección en números. El `11434` final es el **puerto**: dentro de un ordenador, cada programa que escucha usa una «puerta» numerada distinta, para que las peticiones lleguen al programa correcto. Y recuerda qué es una API, de 3.1: la forma ordenada en que un programa pide cosas a otro. Aquí, otros programas le pedirán respuestas al modelo mandando peticiones a esa dirección, en un formato de texto llamado JSON —llaves, comillas y pares nombre-valor, como en el ejemplo de abajo—.
 
 Podemos comprobarlo con un comando que pide la lista de modelos:
 
@@ -356,6 +358,7 @@ Esta API es la puerta por la que entrarán, en capítulos posteriores, la interf
 | `ollama pull nombre` | Descargar un modelo |
 | `ollama run nombre` | Conversar con un modelo en la terminal |
 | `ollama ps` | Ver qué modelo está cargado y dónde |
+| `ollama stop nombre` | Descargar el modelo de la memoria y liberar la VRAM sin esperar a que caduque solo |
 | `ollama show nombre` | Ver la ficha de un modelo |
 | `ollama rm nombre` | Borrar un modelo y liberar su espacio |
 | `ollama --version` | Ver la versión de Ollama |
@@ -420,12 +423,12 @@ En **Windows** el equivalente al modo híbrido se llama **Optimus**: en Lenovo V
 
 ## Lista de comprobación del capítulo
 
-- [ ] He decidido el motor —Ollama en este curso— sabiendo qué ofrecen llama.cpp y LM Studio y por qué no los elegimos ahora.
+- [ ] · Medio: he decidido el motor —Ollama en este curso— sabiendo qué ofrecen llama.cpp y LM Studio y por qué no los elegimos ahora. (En el itinerario básico basta saber que el motor elegido es Ollama.)
 - [ ] Ollama está instalado y responde a `ollama --version` en una terminal nueva.
 - [ ] El primer modelo está descargado y aparece en `ollama list`.
 - [ ] El modelo responde en el chat de terminal con una pregunta en español.
 - [ ] He comprobado con `ollama ps` qué parte del modelo va en GPU y cuánto ocupa cargado.
 - [ ] He medido la velocidad con `--verbose` y he anotado lectura y escritura en tokens por segundo.
 - [ ] Sé cerrar los programas que ocupan VRAM si el modelo no entra entero en la GPU.
-- [ ] La API local responde en `http://localhost:11434` y sé para qué servirá.
-- [ ] Sé parar el modelo y liberar la memoria cuando termino.
+- [ ] · Medio: la API local responde en `http://localhost:11434` y sé para qué servirá.
+- [ ] Sé parar el modelo con `ollama stop` y liberar la memoria cuando termino.

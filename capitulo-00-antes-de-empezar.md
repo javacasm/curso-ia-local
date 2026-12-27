@@ -4,7 +4,8 @@
 
 En este curso queremos aprender a montar un agente de IA local, algo de lo que todo el mundo habla. Vamos a explicarlo despacio:
 
-- **Un agente**, es un asistente que utiliza IA para resolver tareas que le proponemos
+- **Un asistente de IA** es un programa con el que conversamos en lenguaje normal y que responde usando un modelo de IA (lo definiremos en 0.9).
+- **Un agente** va un paso más allá: además de responder, puede ejecutar pasos con herramientas —leer ficheros, descargar algo, encender una luz— para completar una tarea, con los permisos que le demos.
 - **Local**: sin necesidad de que nuestros datos o ficheros salgan de nuestro ordenador. También el procesamiento y hasta el cerebro de la IA estará en nuestro ordenador, usando recursos de procesamiento locales.
 
 Para ello necesitaremos aprender muchas cosas, ... pero no te preocupes, lo hemos diseñado para comenzar desde 0.
@@ -20,17 +21,15 @@ Como todo lo relacionado con la tecnología es algo que cambia muy rápido, tan 
 
 ¿Quieres verlo funcionando esta tarde y entenderlo después? Este es tu camino: una sola receta completa, sin buscar nada en internet. Al final tendrás un asistente de IA en tu propio ordenador, sin pagar cuota y sin que tus preguntas salgan de casa. Cada paso apunta al capítulo del itinerario básico que lo explica con calma, por si te engancha.
 
-> Ojo: antes de empezar, el hardware. Esta receta pide un ordenador con **16 GB de RAM como mínimo —32 GB, cómodo— y, a ser posible, tarjeta gráfica con 8 GB de memoria propia**; en un Mac con chip Apple, 16 GB de memoria total valen para empezar. Con menos, el modelo irá muy lento o no cabrá. Cómo saber qué tienes y qué modelo te conviene según tu equipo: capítulo 2.
+> Ojo: antes de empezar, el **hardware** —las piezas físicas del ordenador—. Esta receta pide un ordenador con **16 GB de RAM como mínimo —32 GB, cómodo— y, a ser posible, tarjeta gráfica con 8 GB de memoria propia**. La RAM es la memoria de trabajo: lo que está abierto ocupa sitio en ella. La tarjeta gráfica es la pieza especializada en muchos cálculos a la vez, y su memoria propia es donde mejor vive el modelo. En un Mac con chip Apple —el procesador que Apple diseña para sus Mac—, 16 GB de memoria total valen para empezar, porque procesador y gráfica la comparten. Con menos, el modelo irá muy lento o no cabrá. Cómo saber qué tienes y qué modelo te conviene según tu equipo: capítulo 2. (En el itinerario básico, todo esto se explica con calma en 0.3; el exprés lo resume en esta caja.)
 
-**Paso 1. Instala Ollama**, el programa que ejecuta el modelo. En Linux, un comando en la terminal —la aplicación de texto negro; en Mint se abre con Ctrl+Alt+T—:
+**Paso 1. Instala Ollama**, el **motor**: el programa que carga el modelo y lo ejecuta. En Linux se instala con un comando en la terminal —la aplicación de texto negro; en Mint se abre con Ctrl+Alt+T—. Antes de pegarlo, qué hace: `curl` es una herramienta que descarga cosas de internet desde la terminal, como un navegador sin ventana; aquí trae el instalador oficial de Ollama y la barra `|` se lo entrega a `sh`, el programa que ejecuta órdenes en Linux, para que lo instale. Es la forma habitual de instalar en Linux, pero ejecutar algo descargado es una decisión de confianza: hazlo solo desde la dirección oficial, como esta. Puede que te pida tu contraseña de administrador —la de tu usuario—: es normal al instalar, y al teclearla no se ven ni letras ni asteriscos. En el capítulo 3 lo desarmamos pieza a pieza.
 
 ```bash
 curl -fsSL https://ollama.com/install.sh | sh
 ```
 
-¿Qué hace ese comando? `curl` es una herramienta que descarga cosas de internet desde la terminal, como un navegador sin ventana: aquí trae el instalador oficial de Ollama y la barra `|` se lo entrega a `sh`, que lo ejecuta. Es la forma habitual de instalar en Linux; en el capítulo 3 lo desarmamos pieza a pieza y hablamos de la precaución de ejecutar solo instaladores de sitios oficiales.
-
-En Windows y macOS, descarga el instalador de [ollama.com](https://ollama.com/download) y ábrelo como cualquier programa. Para comprobar que quedó instalado, escribe `ollama --version`: debe responder con un número. *¿Por qué Ollama y no otro motor? Capítulo 3.*
+En Windows y macOS, descarga el instalador de [ollama.com/download](https://ollama.com/download) y ábrelo como cualquier programa. Para comprobar que quedó instalado, escribe `ollama --version` en una terminal —en Windows, PowerShell o el Símbolo del sistema; en macOS, la aplicación Terminal—: debe responder con un número. *¿Por qué Ollama y no otro motor? Capítulo 3.*
 
 **Paso 2. Descarga el modelo y haz tu primera pregunta.** El modelo es el «cerebro»; elegimos qwen3:8b porque entiende bien el español y cabe en una gráfica doméstica —la elección completa, con alternativas según tu hardware, está en el capítulo 4—. Son unos 5 GB de descarga, paciencia:
 
@@ -40,7 +39,7 @@ ollama run qwen3:8b
 
 Cuando aparezca el símbolo `>>>`, ya estás hablando con él: escribe «Hola, ¿quién eres y qué sabes hacer?» y pulsa Enter. Para salir, escribe `/bye`. Si tu equipo es justo de memoria, prueba en su lugar `ollama run qwen3:4b`, más ligero.
 
-**Paso 3. Úsalo de verdad, sin instalar nada más.** Vuelve a entrar con `ollama run qwen3:8b` y pídele algo tuyo: resumir un texto que pegues, explicar un tema de clase, redactar un correo. Y la prueba que lo cambia todo: desconecta el wifi y vuelve a preguntar. Sigue respondiendo, porque vive en tu ordenador. *¿Qué más puede hacer un asistente local? Capítulo 1.*
+**Paso 3. Úsalo de verdad, sin instalar nada más.** Vuelve a entrar con `ollama run qwen3:8b` y pídele algo tuyo: resumir un texto que pegues, explicar un tema de clase, redactar un correo. Y la prueba que lo cambia todo: desconecta el wifi —la conexión inalámbrica a internet— y vuelve a preguntar. Sigue respondiendo, porque vive en tu ordenador. *¿Qué más puede hacer un asistente local? Capítulo 1.*
 
 **Paso 4. ¿Quieres una cara bonita tipo ChatGPT?** Se llama Open WebUI y se abre en el navegador, pero en este curso lo instalaremos con Docker, otro programa que hay que instalar y configurar: no cabe en esta receta sin convertirla en un curso. El paso a paso completo, sin buscar nada fuera, está en el capítulo 5; déjalo para cuando la terminal se te quede pequeña.
 
@@ -179,7 +178,7 @@ home/
             └── raspberry-pi_172.pdf
 ```
 
-Esas carpetas serán, más adelante, el taller de nuestros tres proyectos: la colección de Raspberry Pi Press, el *second brain* y la carpeta de trabajos de alumnos del revisor automático. Se lee de izquierda a derecha: dentro de `home`, dentro de `ana`, dentro de `Documentos`, dentro de `revistas`, está el archivo `raspberry-pi_172.pdf`.
+Esas carpetas serán, más adelante, el taller de nuestros proyectos transversales —cuatro, más un microproyecto, presentados en el capítulo 1—: la colección de Raspberry Pi Press, el *second brain*, la carpeta de trabajos de alumnos del revisor automático, el ciclo de cine clásico y la carpeta de fotos del escaneador de tickets. Se lee de izquierda a derecha: dentro de `home`, dentro de `ana`, dentro de `Documentos`, dentro de `revistas`, está el archivo `raspberry-pi_172.pdf`.
 
 En Windows las rutas suelen empezar por una letra de unidad:
 
@@ -235,7 +234,7 @@ Vamos a ver las diferencias entre los distintos tipos de redes:
 * La **red local** es la red de tu casa o tu aula: tu ordenador, tu móvil, la impresora y el router conectados entre sí.
 * Decimos que algo funciona **en local** cuando se ejecuta en tu propio equipo, sin enviar los datos a un servidor de una empresa en internet. Nuestro asistente será local: el modelo de IA vivirá en tu ordenador.
 
-Un **servidor** no es otra cosa que otro ordenador que está conectado a una red —internet o la de tu casa— y al que accedes de alguna forma para que realice un trabajo por ti: guardar tu correo, servir una página web o ejecutar un modelo de IA. Cuando usas un asistente «en la nube», quien piensa es un servidor de esa empresa. En este curso, el servidor será tu propio ordenador.
+Un **servidor** no es una clase especial de máquina: es un papel. Es cualquier ordenador conectado a una red —internet o la de tu casa— que hace un trabajo para otros que se lo piden: guardar tu correo, servir una página web o ejecutar un modelo de IA. Cuando usas un asistente «en la nube», quien piensa es un ordenador de esa empresa haciendo de servidor. En este curso, el servidor será tu propio ordenador haciendo ese papel para ti.
 
 Ojo: descargar el modelo la primera vez sí necesita internet, igual que descargar un programa. Después podrá trabajar sin conexión.
 
@@ -245,7 +244,7 @@ Cuando decimos **modelo de IA** o **modelo de lenguaje**, nos referimos a un arc
 
 Como ya vimos, su tamaño se mide en **parámetros**, los números internos que el entrenamiento fue ajustando hasta que el modelo aprendió a predecir bien. Más parámetros suele significar más capacidad, pero también más memoria para guardarlo y más trabajo para ejecutarlo. Para hacernos una idea: los modelos que usaremos en este curso tienen unos 8.000 millones (8B), que es lo que cabe en una tarjeta gráfica doméstica; y los modelos gigantes de las empresas llegan a cientos de miles de millones, por eso viven en sus servidores y no en casa. En el capítulo 4 veremos cómo elegir tamaño según el equipo.
 
-Conviene recordar que un modelo de IA no es una persona, no tiene conciencia y no «sabe» como sabemos nosotros. Puede equivocarse e inventarse datos con total seguridad aparente. Por eso aprenderemos también a comprobar sus respuestas.
+Conviene recordar que un modelo de IA no es una persona, no tiene conciencia y no «sabe» como sabemos nosotros. Puede equivocarse e inventarse datos con total seguridad aparente: a eso se le llama **alucinación**, y es la razón de aprender también a comprobar sus respuestas. Y un apunte de tamaño: un modelo de 8.000 millones de parámetros ocuparía unos 16 GB guardado tal cual; los que descargaremos ocupan unos 5 GB porque vienen **cuantizados**, es decir, comprimidos guardando cada parámetro con menos precisión, como una foto en JPEG frente a la foto en bruto. La compresión habitual se llama Q4; lo veremos con detalle en los capítulos 2 y 4.
 
 Un **asistente** es ese modelo rodeado de una interfaz cómoda y de instrucciones para una tarea. Un **agente** es un asistente al que además le damos herramientas para actuar: buscar en archivos, descargar una revista o encender una luz, siempre con los permisos que decidamos.
 
@@ -284,7 +283,7 @@ Este curso se centra en modelos de lenguaje, los que trabajan con texto. Pero ha
 
 1. Abre el explorador de archivos de tu equipo y localiza tu carpeta personal y la carpeta de Descargas.
 2. Crea dentro de tu carpeta personal una carpeta llamada `curso-ia-local`.
-3. Abre una terminal y déjala abierta: la usaremos en el capítulo 2 para identificar tu hardware.
+3. Abre una terminal, comprueba que sabes cerrarla y vuelve a abrirla: la usaremos en los capítulos siguientes, empezando por identificar tu hardware en el 2.
 
 No hace falta que sepas hacer nada más por ahora. De eso se encarga el curso.
 
@@ -294,8 +293,8 @@ No hace falta que sepas hacer nada más por ahora. De eso se encarga el curso.
 - Archivo, carpeta y ruta son las direcciones con las que nos moveremos por el disco.
 - La terminal es una ventana para dar órdenes escritas; cada orden es un comando.
 - «En local» significa que el modelo de IA trabaja en tu equipo, sin enviar tus datos fuera.
-- Un modelo no guarda los libros que leyó: guarda patrones en sus parámetros, puede alucinar y su conocimiento tiene fecha de caducidad.
-- Razonar es pensar en voz alta: el borrador escrito le sirve para predecir mejor. Y las herramientas las ejecuta el programa que lo envuelve; el modelo solo dicta la petición.
+- Un modelo no guarda los libros que leyó: guarda patrones en sus parámetros, puede alucinar —inventarse datos con seguridad aparente— y su conocimiento tiene fecha de caducidad.
+- · Medio: razonar es pensar en voz alta: el borrador escrito le sirve para predecir mejor. Y las herramientas las ejecuta el programa que lo envuelve; el modelo solo dicta la petición.
 - El glosario y las cajas de colores te acompañarán durante todo el curso.
 
 ## Para saber más · Profundiza

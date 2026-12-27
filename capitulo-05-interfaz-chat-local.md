@@ -12,12 +12,12 @@ Una **interfaz de chat** es la ventana con la que conversamos: guarda el histori
 
 Como en el capítulo 3 con los motores, hay varias opciones razonables:
 
-- **Open WebUI**: aplicación web de código abierto, pensada para modelos locales. Historial, varios usuarios con permisos, perfiles con instrucciones del sistema, documentos adjuntos y conexión con Ollama. Se instala con Docker y se abre en el navegador. Es la elegida como interfaz principal del curso.
+- **Open WebUI**: aplicación web de código abierto —con matices de licencia en sus versiones recientes, que conviene leer si se usa más allá de casa—, pensada para modelos locales. Historial, varios usuarios con permisos, perfiles con instrucciones del sistema, documentos adjuntos y conexión con Ollama. Se instala con Docker y se abre en el navegador. Es la elegida como interfaz principal del curso.
 - **La ventana de LM Studio**: cómoda para probar modelos sueltos, pero es una aplicación cerrada y su chat no está pensado como asistente de diario con usuarios e historial serio.
 - **Aplicaciones de escritorio tipo Jan o Msty**: sencillas y bonitas para uso personal en un solo equipo; menos adecuadas si luego queremos compartir el asistente en casa o en el aula, que es hacia donde va el curso.
 - **Seguir en la terminal**: cero instalación, pero sin historial ni perfiles. Seguirá siendo útil para pruebas rápidas y scripts.
 
-Elegimos Open WebUI porque es abierta, funciona en el navegador de cualquier equipo de la red local, guarda las conversaciones en nuestro disco y nos servirá de base para los capítulos de documentos y agentes.
+Elegimos Open WebUI porque su código es abierto —con los matices de licencia ya dichos—, funciona en el navegador de cualquier equipo de la red local, guarda las conversaciones en nuestro disco y nos servirá de base para los capítulos de documentos y agentes.
 
 ## 5.3. Qué es Docker, en dos frases
 
@@ -30,7 +30,7 @@ docker --version
 docker ps
 ```
 
-Si el segundo comando da error de permisos en Linux, tu usuario aún no está en el grupo `docker`; la guía oficial de instalación lo explica. No uses `sudo` delante de cada comando como arreglo permanente.
+Si el segundo comando da error de permisos en Linux, tu usuario aún no está en el grupo `docker` —en Linux, los grupos reparten permisos: pertenecer al grupo `docker` es lo que autoriza a usar Docker sin ser administrador—; la guía oficial de instalación explica cómo añadirse. No uses `sudo` —la palabra que se pone delante de un comando para ejecutarlo como administrador, pidiendo tu contraseña— delante de cada comando como arreglo permanente.
 
 ## 5.4. Instalar Open WebUI
 
@@ -60,14 +60,14 @@ docker run -d -p 3000:8080 \
 Qué hace cada pieza:
 
 - `-d`: se ejecuta en segundo plano.
-- `-p 3000:8080`: la puerta 3000 de nuestro ordenador lleva a la 8080 del contenedor. Por eso abriremos `http://localhost:3000`.
+- `-p 3000:8080`: el **puerto** 3000 de nuestro ordenador —la «puerta» numerada por la que escucha un programa, como el 11434 de Ollama— lleva al puerto 8080 del contenedor. Por eso abriremos `http://localhost:3000`.
 - `--add-host=...`: permite que el contenedor encuentre a Ollama, que vive fuera, en el ordenador anfitrión.
 - `-v open-webui:/app/backend/data`: los datos —usuarios, conversaciones, ajustes— quedan en el volumen `open-webui`, a salvo de recreaciones.
 - `--restart always`: si el equipo se reinicia, la interfaz vuelve sola.
 
-La primera vez, Docker descargará la imagen; tardará unos minutos según la conexión.
+La primera vez, Docker descargará la **imagen**; tardará unos minutos según la conexión. Imagen y contenedor no son lo mismo: la imagen es la plantilla guardada en disco —la aplicación empaquetada— y el contenedor es esa plantilla puesta en marcha. De una imagen pueden salir varios contenedores, y borrar el contenedor no borra ni la imagen ni el volumen con los datos.
 
-> Ojo: en Linux hay un tropiezo frecuente. Ollama escucha solo en `127.0.0.1`, la dirección interna del propio equipo, y el contenedor no puede llegar hasta ahí: Open WebUI se abre pero la lista de modelos sale vacía. El arreglo es decirle a Ollama que escuche también en las demás interfaces, con `OLLAMA_HOST=0.0.0.0` en su servicio, y reiniciarlo. Pero la API de Ollama no pide contraseña: al abrirla, cualquiera en tu red local podría usarla. En casa, con red de confianza, es aceptable; nunca la expongas a internet ni abras ese puerto en el router. Lo trataremos en serio en el capítulo de seguridad.
+> Ojo: en Linux hay un tropiezo frecuente. Ollama escucha solo en `127.0.0.1`, la dirección interna del propio equipo, y el contenedor no puede llegar hasta ahí: Open WebUI se abre pero la lista de modelos sale vacía. El arreglo es decirle a Ollama que escuche también en las demás interfaces, con `OLLAMA_HOST=0.0.0.0` en su servicio, y reiniciarlo. Pero la API de Ollama no pide contraseña: al abrirla, cualquiera en tu red local podría usarla. En casa, con red de confianza, es aceptable; nunca la expongas a internet ni abras ese puerto en el router. Lo trataremos en serio en el capítulo 13, el de seguridad.
 
 ## 5.5. Primer arranque: la cuenta administradora
 
@@ -99,7 +99,7 @@ Si no sabes algo, dilo en vez de inventarlo.
 Cuando expliques un término técnico, defínelo en lenguaje normal la primera vez.
 ```
 
-En Open WebUI, las instrucciones se guardan en **perfiles de modelo** —también llamados *presets* o modelos personalizados—: un perfil combina un modelo base, su instrucción del sistema y ajustes como la temperatura. Así podemos tener «Asistente general», «Corrector de textos» o «Ayudante de programación» sin reescribir nada cada vez, todos sobre el mismo `qwen3:8b`.
+En Open WebUI, las instrucciones se guardan en **perfiles de modelo** —también llamados *presets*, ajustes guardados, o modelos personalizados—: un perfil combina un modelo base —el modelo tal cual, sin nuestro papel añadido—, su instrucción del sistema y ajustes como la temperatura —cuánto se arriesga el modelo al elegir la siguiente palabra: baja, respuestas previsibles; alta, más variedad—. Así podemos tener «Asistente general», «Corrector de textos» o «Ayudante de programación» sin reescribir nada cada vez, todos sobre el mismo `qwen3:8b`.
 
 > Idea clave: gran parte de «programar» un asistente es escribir bien sus instrucciones del sistema. Antes de buscar un modelo más grande, prueba a mejorar el papel que le das al que ya tienes.
 
@@ -124,14 +124,21 @@ Este capítulo es donde los proyectos empiezan a tocarse con la persona:
 
 ## 5.9. Actualizar y respaldar · Medio
 
-Actualizar Open WebUI es descargar la imagen nueva y recrear el contenedor con el mismo volumen y la misma clave secreta; los datos no se pierden. Antes de actualizar, respalda el volumen: es un archivo con todas tus conversaciones y usuarios.
+Actualizar Open WebUI es descargar la imagen nueva y recrear el contenedor con el mismo volumen y la misma clave secreta; los datos no se pierden. Los pasos, en orden:
+
+1. Respalda el volumen (abajo), con el contenedor parado para que la copia no pille ficheros a medio escribir: `docker stop open-webui`.
+2. Descarga la imagen nueva: `docker pull ghcr.io/open-webui/open-webui:main`.
+3. Borra el contenedor viejo —no el volumen—: `docker rm open-webui`.
+4. Vuelve a arrancar con el mismo comando de 5.4, con la misma clave secreta y el mismo volumen. Los datos reaparecen tal cual.
+
+La copia del volumen se hace con un contenedor auxiliar diminuto:
 
 ```bash
 docker run --rm -v open-webui:/data -v "$(pwd)":/backup alpine \
   tar czf /backup/open-webui-copia.tar.gz /data
 ```
 
-Guarda esa copia con tus demás respaldos. La regla de siempre: lo que no está respaldado, no existe.
+Qué hace: `alpine` es una imagen mínima de Linux, de pocos megabytes, que solo usamos como caja de herramientas desechable (`--rm` la borra al terminar); dentro, `tar czf` empaqueta la carpeta `/data` —nuestro volumen, montado ahí— en un único fichero comprimido, `open-webui-copia.tar.gz`, en la carpeta actual. Es un archivo con todas tus conversaciones y usuarios: guárdalo con tus demás respaldos. La regla de siempre: lo que no está respaldado, no existe.
 
 ## 5.10. Errores frecuentes
 

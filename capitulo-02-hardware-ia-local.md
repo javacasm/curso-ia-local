@@ -19,7 +19,7 @@ Como ya vimos, la **VRAM** es la memoria propia de la tarjeta gráfica. Si el mo
 Importan dos cosas:
 
 - **Cantidad de VRAM**: decide qué tamaño de modelo cabe.
-- **Ancho de banda de memoria**: influye en cuántos tokens por segundo puede generar.
+- **Ancho de banda de memoria**: cuántos datos puede mover la memoria por segundo; influye en la velocidad de generación, que se mide en **tokens por segundo**. Un token es el trocito de texto con el que trabaja el modelo —a veces una palabra entera, a veces media palabra o un signo—; lo detallamos en 2.3.
 
 En portátiles con gráfica NVIDIA hay que mirar el modelo exacto: dos portátiles «con RTX» pueden tener VRAM y límites de potencia muy distintos.
 
@@ -35,7 +35,7 @@ Orientación práctica:
 
 - **8 GB**: solo modelos pequeños y con paciencia.
 - **16 GB**: mínimo razonable para empezar.
-- **32 GB**: cómodo para trabajar con modelos medianos, Docker, VS Code y documentos a la vez.
+- **32 GB**: cómodo para trabajar con modelos medianos, Docker —el sistema de contenedores del capítulo 5—, VS Code —el editor de código— y documentos a la vez.
 - **64 GB o más**: útil para modelos grandes en CPU, varias herramientas o un servidor doméstico.
 
 ### CPU
@@ -44,7 +44,7 @@ La CPU importa para cargar el modelo, procesar documentos, ejecutar herramientas
 
 ### Disco
 
-Cada modelo descargado ocupa varios gigabytes. Conviene tener un SSD y dejar espacio libre:
+Cada modelo descargado ocupa varios gigabytes. Conviene tener un SSD —el disco rápido moderno, sin piezas móviles, frente al disco duro clásico— y dejar espacio libre:
 
 - modelos pequeños: unos 2–5 GB cada uno;
 - modelos de 7–8 mil millones de parámetros cuantizados: alrededor de 5 GB;
@@ -77,7 +77,7 @@ Memoria de los pesos ≈ parámetros en miles de millones × 0,6 GB
 
 A eso hay que añadir memoria para la conversación, el programa y un margen de seguridad. Para entenderlo hay que conocer dos palabras:
 
-- Un **token** es el trocito de texto con el que trabaja el modelo: a veces una palabra entera, a veces media palabra o un signo. En español, una página de texto son unos 400–500 tokens. La velocidad del modelo se mide en tokens por segundo, como ya vimos al hablar del ancho de banda.
+- Un **token**, como adelantamos en 2.2, es el trocito de texto con el que trabaja el modelo: a veces una palabra entera, a veces media palabra o un signo. En español, una página de texto son unos 400–500 tokens. La velocidad del modelo se mide en tokens por segundo.
 - El **contexto**, o ventana de contexto, es todo el texto que el modelo puede tener «en la cabeza» a la vez: nuestra pregunta, la conversación anterior y los documentos que le pasemos. Se mide en tokens: un contexto de 4.096 tokens es como unas ocho páginas; uno de 128.000, un libro corto. Cuando la conversación supera la ventana, lo más antiguo se cae y el modelo lo «olvida».
 
 Ese contexto ocupa memoria mientras se usa: es la llamada **KV cache**, que crece con la ventana de contexto. Una ventana muy larga puede consumir varios gigabytes extra, y por eso un modelo que cabe con contexto corto puede dejar de caber si alargamos mucho la conversación.
@@ -255,7 +255,7 @@ RAM total: 30 GiB (32 GB comerciales)
 Tarjeta gráfica dedicada: NVIDIA GeForce RTX 5060 Laptop GPU
 VRAM: 8.151 MiB (8 GB comerciales)
 Gráfica integrada: AMD Radeon 780M (Phoenix3)
-Disco: NVMe de 468 GB, con 119 GB libres
+Disco: SSD NVMe de 468 GB, con 119 GB libres (NVMe es el tipo de conexión rápida de los SSD modernos)
 Controlador NVIDIA: 595.112.07
 Software ya instalado: Ollama, VS Code, Docker y Home Assistant
 ```
@@ -291,6 +291,8 @@ Nuestro equipo de referencia es un portátil con gráfica NVIDIA de 8 GB de VRAM
 | MacBook Pro 14" M6, 32 GB | 32 GB unificados | 170 GB/s | 2.769 € |
 | Mac Studio M5 Max, 128 GB | 128 GB unificados | 614 GB/s | 5.889 € |
 
+> [!todo] Verificar: en el apéndice de precios, el Mac mini M6 de 1.509 € figura como 24 GB/512 GB, no 32 GB. Dejar la configuración correcta en ambos sitios contra la ficha de la tienda. Y la memoria para modelos de 24–32B: la tabla de 2.3 pide Mac de 32–36 GB y el apéndice dice que un 27B cabe en 24 GB; reconciliar con margen de contexto incluido.
+
 La lectura honesta: con 32 GB unificados, un Mac mini M6 carga entero un modelo de 27–30B en Q4, que en el Legion ni en reparto entra cómodo; a cambio, su ancho de banda de 170 GB/s es modesto y un modelo de 8B probablemente escriba más despacio que en la RTX, donde ya medimos 18–22 tokens/s. Es el intercambio de siempre: **el Mac gana en qué cabe, la gráfica dedicada gana en velocidad con lo que cabe**. El portátil Apple con la misma memoria cuesta casi el doble que el mini: pagas pantalla, batería y teclado, no más IA. Y el Studio de 128 GB es otra liga —modelos de 70B enteros—, a precio de otra liga.
 
 Para este curso no hace falta comprar nada: el Legion basta para todo lo que montaremos. Pero si algún día el asistente debe vivir encendido en un rincón, silencioso y con modelos grandes, el mini es el candidato natural a servidor doméstico del capítulo 12.
@@ -301,9 +303,9 @@ Para este curso no hace falta comprar nada: el Legion basta para todo lo que mon
 
 Si algún día queremos dar el salto desde el equipo de referencia —8 GB de VRAM—, hay cuatro caminos, y cada uno gana en una cosa distinta.
 
-**Mac mini: el precio y el silencio.** El M4 de 24 GB/512 GB se encontraba a 1.299 € en K-tuin —últimas unidades, PVP 1.409 €— y el de 16/512 a 1.039 €; su ancho de banda es 120 GB/s. El actual, M6 de 24/512, cuesta 1.509 € en K-tuin y en Apple España, con 170 GB/s, Wi-Fi 7 y Ethernet de 2,5 Gb; el M6 base de 16/256 bajaba a 956,90 € en PcComponentes. El M5 Pro parte de 2.019 € con 307 GB/s. Con 24 GB unificados cabe entero un modelo de unos 27B en Q4: eso, en un equipo silencioso del tamaño de una fiambrera, no lo da ningún PC de ese precio.
+**Mac mini: el precio y el silencio.** El M4 de 24 GB/512 GB se encontraba a 1.299 € en K-tuin —últimas unidades, PVP 1.409 €— y el de 16/512 a 1.039 €; su ancho de banda es 120 GB/s. El actual, M6 de 24/512, cuesta 1.509 € en K-tuin y en Apple España, con 170 GB/s, Wi-Fi 7 y Ethernet de 2,5 Gb/s —gigabits por segundo, la velocidad del cable de red—; el M6 base de 16/256 bajaba a 956,90 € en PcComponentes. El M5 Pro parte de 2.019 € con 307 GB/s. Con 24 GB unificados cabe entero un modelo de unos 27B en Q4: eso, en un equipo silencioso del tamaño de una fiambrera, no lo da ningún PC de ese precio.
 
-**Strix Halo: qué cabe por euro.** Los mini-PC con AMD Ryzen AI Max+ 395 llevan memoria unificada LPDDR5X —soldada, no ampliable— con 256 GB/s de ancho de banda. El GMKtec EVO-X2 de 64 GB/1 TB costaba 2.099,99 € y el de 128 GB, 3.449,99 €; en 64 GB caben modelos de unos 70B cuantizados a 4 bits. El Framework Desktop con Ryzen AI Max 385 y 32 GB salía por 1.724 € sin sistema operativo. Frente a eso, el NVIDIA DGX Spark de 128 GB costaba 7.999 €: misma idea, otro precio.
+**Strix Halo: qué cabe por euro.** Los mini-PC con AMD Ryzen AI Max+ 395 llevan memoria unificada LPDDR5X —un tipo de memoria rápida y de bajo consumo, la de los portátiles finos; aquí va soldada, no ampliable— con 256 GB/s de ancho de banda. El GMKtec EVO-X2 de 64 GB/1 TB costaba 2.099,99 € y el de 128 GB, 3.449,99 €; en 64 GB caben modelos de unos 70B cuantizados a 4 bits. El Framework Desktop con Ryzen AI Max 385 y 32 GB salía por 1.724 € sin sistema operativo. Frente a eso, el NVIDIA DGX Spark de 128 GB costaba 7.999 €: misma idea, otro precio.
 
 **PC con NVIDIA: velocidad si cabe.** Un premontado con RTX 5070 Ti de 16 GB partía de 2.609,99 € —con procesador antiguo, ojo— y uno con RTX 5080, de 3.399 €; la RTX 5090 de 32 GB suelta costaba 8.185 €. La 5070 Ti mueve unos 896 GB/s: con un modelo que quepa en sus 16 GB de VRAM, escribe mucho más rápido que cualquier memoria unificada y tiene CUDA, el camino fácil del capítulo 2.2. Pero 16 GB es el techo: lo que no cabe, no cabe.
 
@@ -339,7 +341,7 @@ La diferencia práctica se resume en tres líneas:
 Y entre «en casa» y «en la nube de una empresa» hay todo un **espectro**, no un interruptor. Tres escalones intermedios, con precios orientativos comprobados el 24 de diciembre de 2026:
 
 - **VPS sin GPU**: un **VPS** —servidor privado virtual, un ordenador simulado que alquilas por meses— desde unos 8–13 €/mes con 8–16 GB de RAM. Allí instalas Ollama y Open WebUI igual que en casa, con un modelo pequeño que irá lento por no tener gráfica. A cambio, asistente siempre encendido y accesible desde cualquier sitio. El modelo sigue siendo tuyo y abierto, pero la máquina y tus datos viven en casa de otro.
-- **GPU alquilada por horas**: tarjetas como una RTX 4090 de 24 GB desde unos 0,26–0,39 $/hora, o una A100 de 80 GB desde unos 0,75–1,51 €/hora, con plantillas de Ollama y Open WebUI listas para arrancar. Con 24 GB caben modelos de 27B que en el equipo de referencia no entran. Se paga mientras esté encendida, se use o no: ideal para una tarde de pruebas grandes, caro como asistente permanente.
+- **GPU alquilada por horas**: tarjetas como una RTX 4090 de 24 GB desde unos 0,26–0,39 $/hora, o una A100 de 80 GB desde unos 0,75–1,51 €/hora —precios tal como los anunciaba cada proveedor, unos en dólares y otros en euros; compáralos convertidos antes de decidir—, con plantillas de Ollama y Open WebUI listas para arrancar. Con 24 GB caben modelos de 27B que en el equipo de referencia no entran. Se paga mientras esté encendida, se use o no: ideal para una tarde de pruebas grandes, caro como asistente permanente.
 - **Google Colab**: un cuaderno de programación en la nube de Google que presta GPU; en el nivel gratuito suele tocar una NVIDIA T4 de 16 GB. Sí se puede ejecutar un modelo: hay kits que instalan Ollama dentro y conversan con un Qwen de 14B a unos 17,7 tokens/s. La letra pequeña manda: sesiones de máximo 12 horas, cierre por inactividad, disco efímero que se borra al desconectar y límites que Google no publica. Vale para probar un modelo grande una tarde; como asistente permanente, no, porque ni la máquina es tuya ni dura.
 
 En casa mandas tú y no hay cuota;
@@ -382,4 +384,4 @@ En casa mandas tú y no hay cuota;
 - [ ] He completado mi ficha de hardware por escrito.
 - [ ] Sé estimar cuánto ocupa un modelo en Q4 —unos 0,6 GB por cada 1.000 millones de parámetros, más margen—.
 - [ ] He decidido qué tamaño de modelo es razonable para empezar en mi equipo y puedo justificarlo.
-- [ ] Sé qué programas ocupan VRAM en mi escritorio y que la VRAM útil es la que queda libre.
+- [ ] Entiendo que la VRAM útil para el modelo es la que queda libre tras el escritorio y los programas abiertos; en el capítulo 3 aprenderé a mirar qué la ocupa.
