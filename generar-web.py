@@ -249,6 +249,7 @@ button.termino{background:none;border:0;border-bottom:2px dotted var(--azul);col
 #popup h3{margin:.1rem 0 .4rem;color:var(--azul)}
 #popup .cerrar{float:right;border:0;background:none;font-size:1.3rem;cursor:pointer}
 img{max-width:100%;height:auto}
+main p img{background:#fff;padding:.6rem;border-radius:.6rem;box-sizing:border-box}
 footer{max-width:54rem;margin:0 auto;padding:1rem 1.4rem;color:var(--pie);font-size:.9rem}
 .pestanas-so{border:1px solid var(--borde,#ccc);border-radius:.6rem;padding:.8rem 1rem;margin:1rem 0}.barra-so{display:flex;gap:.4rem;margin-bottom:.6rem}.pestana-so{border:1px solid var(--borde,#ccc);background:transparent;color:inherit;border-radius:2rem;padding:.25rem .9rem;cursor:pointer}.pestana-so.activa{background:#123a6d;color:#fff}.panel-so{display:none}.panel-so.activa{display:block}
 </style>
