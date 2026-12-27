@@ -303,6 +303,7 @@ No hace falta que sepas hacer nada más por ahora. De eso se encarga el curso.
 
 ## Para saber más · Profundiza
 
+- santi (@santtiagom_), «Agentes de IA 101: qué son y cómo funcionan» (5 de diciembre de 2026): [x.com/santtiagom_/status/2129233504357507256](https://x.com/santtiagom_/status/2129233504357507256). Explicación sencilla y poco técnica de qué es un agente, de qué piezas se compone —modelo, instrucciones, herramientas, ciclo, contexto, memoria, permisos y harness— y de cuándo conviene frente a un workflow. Su serie «12 conceptos de IA» inspira además el formato de figura por concepto de este curso.
 - **Nivel del curso — Nate Gentile**: «ChatGPT explicado desde cero» (2023), vídeo en español que recorre qué es un modelo de lenguaje sin dar nada por supuesto. <https://www.youtube.com/watch?v=FdZ8LKiJBhQ>
 - **Para profundizar — 3Blue1Brown (Grant Sanderson)**: serie visual sobre redes neuronales y Transformers, ideal para ver las ideas antes de leer las fórmulas. <https://www.3blue1brown.com>
 - **Para profundizar — Andrej Karpathy**: sus vídeos y cursos gratuitos —como *Neural Networks: Zero to Hero*— son una de las mejores puertas de entrada a cómo funcionan las redes neuronales por dentro. <https://karpathy.ai>
@@ -321,4 +322,3 @@ Antes de seguir, marca cada punto solo cuando puedas demostrarlo, no cuando «te
 - [ ] Conozco las reglas de seguridad con comandos: leer antes de pegar y desconfiar de lo que no entiendo.
 - [ ] Sé dónde está el glosario y cómo se usan las cajas de colores del curso.
 - [ ] Entiendo que el modelo no guarda los libros, que puede alucinar y que hay que comprobar sus respuestas.
-- santi (@santtiagom_), «Agentes de IA 101: qué son y cómo funcionan» (5 de diciembre de 2026): [x.com/santtiagom_/status/2129233504357507256](https://x.com/santtiagom_/status/2129233504357507256). Explicación sencilla y poco técnica de qué es un agente, de qué piezas se compone —modelo, instrucciones, herramientas, ciclo, contexto, memoria, permisos y harness— y de cuándo conviene frente a un workflow. Su serie «12 conceptos de IA» inspira además el formato de figura por concepto de este curso.
