@@ -21,6 +21,10 @@ Importan dos cosas:
 - **Cantidad de VRAM**: decide qué tamaño de modelo cabe.
 - **Ancho de banda de memoria**: cuántos datos puede mover la memoria por segundo; influye en la velocidad de generación, que se mide en **tokens por segundo**. Un token es el trocito de texto con el que trabaja el modelo —a veces una palabra entera, a veces media palabra o un signo—; lo detallamos en 2.3.
 
+![Figura 2.1. Una frase troceada en tokens](images/figura-token.svg)
+
+*Figura 2.1. El modelo lee trozos, no palabras.*
+
 En portátiles con gráfica NVIDIA hay que mirar el modelo exacto: dos portátiles «con RTX» pueden tener VRAM y límites de potencia muy distintos.
 
 ¿Por qué en este curso verás casi siempre NVIDIA? No es solo la tarjeta: es **CUDA**, la tecnología de NVIDIA para usar la gráfica como calculadora, para la que casi todo el software de IA se escribe primero. Ollama y llama.cpp funcionan también con gráficas de otras marcas, pero el camino con menos tropiezos hoy es NVIDIA. Por eso el equipo de referencia lleva una RTX.

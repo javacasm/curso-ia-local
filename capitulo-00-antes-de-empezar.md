@@ -6,6 +6,10 @@ En este curso queremos aprender a montar un agente de IA local, algo de lo que t
 
 - **Un asistente de IA** es un programa con el que conversamos en lenguaje normal y que responde usando un modelo de IA (lo definiremos en 0.9).
 - **Un agente** va un paso más allá: además de responder, puede ejecutar pasos con herramientas —leer ficheros, descargar algo, encender una luz— para completar una tarea, con los permisos que le demos.
+
+![Figura 0.1. El bucle del agente: decide, ejecuta y mira el resultado](images/figura-agente.svg)
+
+*Figura 0.1. El bucle del agente. Formato de figura por concepto inspirado en la serie «12 conceptos de IA» de santi (@santtiagom_).*
 - **Local**: sin necesidad de que nuestros datos o ficheros salgan de nuestro ordenador. También el procesamiento y hasta el cerebro de la IA estará en nuestro ordenador, usando recursos de procesamiento locales.
 
 Para ello necesitaremos aprender muchas cosas, ... pero no te preocupes, lo hemos diseñado para comenzar desde 0.
