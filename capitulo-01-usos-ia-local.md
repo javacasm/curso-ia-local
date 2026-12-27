@@ -181,7 +181,7 @@ Fuentes: informe de OpenAI del 23 de diciembre de 2026, recogido por USA Today, 
 
 ## 1.5. Arquitectura por capas
 
-![Esquema de la arquitectura por capas de un asistente/agente con IA local](images/esquema-arquitectura-capas.png)
+![Esquema de la arquitectura por capas de un asistente/agente con IA local](images/esquema-arquitectura-capas.svg)
 
 *Figura 1.1. Arquitectura por capas: la persona habla con la interfaz; el asistente/agente consulta documentos y usa herramientas con permisos, y el motor de inferencia ejecuta el modelo local sobre la CPU, la GPU y la memoria del equipo.*
 
