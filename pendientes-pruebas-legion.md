@@ -31,3 +31,8 @@ Curso IA local — lista del 26 de diciembre de 2026. Marca cada casilla al reso
 - [ ] Revisar visualmente selector de niveles y pastillas en iPad y Legion.
 - [ ] Confirmar que el vídeo de Nate Gentile del capítulo 0 es el esperado.
 - [ ] Configurar el pull automático en Obsidian Git.
+
+## TinyASR: voz a texto diminuta en local (28/12/2026)
+
+- [] Probar TinyASR en el Legion con audio en español antes de recomendarlo. Anunciado por Álvaro (@alvarombt) el 27/12/2026: reconocimiento de voz abierto, sin conexión, unos 34 MB por paquete, 75 idiomas, en móvil, Mac y navegador; según las pruebas citadas supera la media de Whisper Large v3 pesando casi cien veces menos. Cifras del anuncio, sin verificar. Candidato a nota de diario del capítulo 4 y a la voz del capítulo 8.
+  Resultado:
