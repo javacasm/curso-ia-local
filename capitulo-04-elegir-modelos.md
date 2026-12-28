@@ -108,6 +108,16 @@ Dos nombres más que saldrán en fichas y foros. **LoRA**: un adaptador pequeño
 
 Y un detalle que no es técnico: la **licencia**. Qwen y Mistral usan licencias permisivas tipo Apache 2.0; Llama y Gemma tienen condiciones propias. Para uso personal y educativo no suele importar; si algún día vendemos una aplicación, habrá que leerla.
 
+### Modelos multimodales: más que texto · Medio
+
+Hasta aquí, el modelo solo leía y escribía texto. Un modelo **multimodal** acepta más de un tipo de entrada —una foto, un audio, un vídeo— además del texto, y responde en texto. La imagen no entra tal cual: una pieza compañera, a veces un fichero aparte como el `mmproj` de llama.cpp, la convierte en algo que el modelo de texto entiende, parecido a como el token trocea las palabras.
+
+Qué modalidades hay en local, de más a menos maduras: **imagen** —describir una foto, leer una captura, sacar la tabla de un ticket, como en el microproyecto del capítulo 1—; **audio** —pasar voz a texto con modelos diminutos como TinyASR, anunciado en diciembre de 2026 con unos 34 MB por paquete y 75 idiomas, cifras de su anuncio sin verificar por nosotros—; y **vídeo**, que en local aún pide equipos grandes, como Muse Glimmer 1.5.
+
+En nuestros 8 GB de VRAM, el multimodal de la caja de herramientas es `gemma3:4b`: 3,4 GB de descarga y visión incluida. La práctica de visión en el Legion —describir una imagen propia y leer un ticket— queda pendiente de medir en tiempo y aciertos antes de recomendarlo para el escaneador de tickets.
+
+> [!todo] Práctica de visión con gemma3:4b en el Legion: describir una imagen y leer un ticket, con tiempo y aciertos.
+
 ## 4.7. Candidatos para 8 GB de VRAM
 
 Con la ficha del equipo de referencia —RTX 5060 Laptop de 8 GB, 32 GB de RAM—, estos son los modelos que merece la pena conocer. Tamaños de descarga en Q4_K_M, comprobados en diciembre de 2026:
