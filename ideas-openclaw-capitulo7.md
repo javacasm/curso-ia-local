@@ -69,3 +69,12 @@ comprueba que la herramienta se ejecutó de verdad.
 ## Ejemplo: la boda de los agentes de OpenAI (diciembre de 2026)
 
 Anotado como diario en el capítulo 1. Para el capítulo 7: límites explícitos, criterio de fin comprobable y supervisión de lo que los subagentes se dicen entre ellos.
+
+## Complemento: los artículos de santi sobre harness engineering (28/12/2026)
+
+A petición del autor, como complemento del capítulo de agentes. Crédito a santi (@santtiagom_):
+
+- «Harness Engineering: explicado desde cero» (12/09/2026, artículo largo): https://x.com/santtiagom_/status/2098782814837543075
+- «Harness engineering en 5 páginas» (27/12/2026, versión visual): https://x.com/santtiagom_/status/2137208118866043232
+
+Idea a desarrollar con palabras propias: el modelo solo recibe y devuelve texto, decide y pide; el harness —el envoltorio, todo lo que rodea al modelo y ejecuta por él— hace el resto. Nueve piezas: seis que da al modelo (herramientas, bucle, memoria, contexto, un lugar donde trabajar y objetivo con verificación) y tres que da a la persona (permisos y límites, observabilidad y evaluaciones). Dato de su resumen visual: mejorando solo el harness, un agente pasó del 52,8 % al 66,5 % en 89 tareas; de 13 pasos, el harness hace 8, el modelo 3 y la persona 2. Casos que cita: producto interno de OpenAI sin código humano, LangChain del puesto 30 al top 5 de Terminal Bench 2.0 sin cambiar el modelo y Anthropic con el mismo modelo rindiendo distinto según la configuración. Fuentes originales que enlaza: openai.com/index/harness-engineering, langchain.com/blog/improving-deep-agents-with-harness-engineering, langchain.com/blog/the-anatomy-of-an-agent-harness, anthropic.com/engineering/harness-design-long-running-apps, anthropic.com/engineering/effective-harnesses-for-long-running-agents y anthropic.com/engineering/effective-context-engineering-for-ai-agents. Al redactar el capítulo: presentar «harness» en llano antes de usar el término y citar a santi en «Para saber más».
