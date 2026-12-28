@@ -40,3 +40,7 @@ Curso IA local — revisión del 26 de diciembre de 2026. La primera pasada ya e
 - [ ] Tesseract «mantenido por Google» inexacto; MOSS/JPlag sobreprometidos.
 - [ ] Open WebUI «de código abierto» sin matiz de licencia; actualización y copia con el contenedor en marcha.
 - [ ] Errata «código de código abierto» (cap. 1); «Ethernet de 2,5 Gb» sin /s; precios $/h y €/h mezclados.
+
+## Términos de glosario pendientes (28/12/2026)
+
+Del glosario visual de Dean W. Perkins (@deanwperkins), «50 AI words everyone uses and nobody explains» (27/12/2026), con crédito por el formato: adoptar la frase de ejemplo de uso («escucharás…») en las entradas del glosario e ir metiendo, cada uno con su capítulo, los términos que aún no tenemos: sicofancia, grounding, destilación, compactación, computer use, sandbox, latencia y horizonte temporal.
