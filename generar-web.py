@@ -213,7 +213,9 @@ header .titulo{font-family:system-ui,sans-serif;font-weight:700}
 .control-letra{display:flex;align-items:center;gap:.25rem;background:#fff;border-radius:.5rem;padding:.15rem .3rem}
 .control-letra .boton-letra{padding:.2rem .55rem}
 .control-letra .a{color:#14508c;font-weight:700;font-family:system-ui,sans-serif}
-.cabecera-botones{display:flex;gap:.5rem}
+.cabecera-botones{display:flex;gap:.4rem;flex-wrap:wrap;justify-content:flex-end}
+html[data-tema="oscuro"] header{background:#101724}
+@media(max-width:640px){header{padding:.5rem .6rem}#boton-indice,#boton-tema,.boton-letra{padding:.35rem .55rem;font-size:.9rem}#selector-nivel{padding:.35rem .3rem;font-size:.9rem}header .titulo{font-size:.95rem}}
 .portada{text-align:center;margin:1rem 0 2rem}
 .portada img{width:100%;height:min(46vh,24rem);object-fit:cover;object-position:center 80%;border-radius:.8rem;box-shadow:0 6px 24px rgba(0,0,0,.18)}
 html[data-tema="oscuro"] .portada-clara{display:none}
@@ -256,12 +258,12 @@ footer{max-width:54rem;margin:0 auto;padding:1rem 1.4rem;color:var(--pie);font-s
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#123a6d"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Agente local">
 </head>
 <body>
-<header><span class="titulo">Crea tu agente local · v0.4.64</span>
-<span class="cabecera-botones"><select id="selector-nivel" aria-label="Nivel de lectura"><option value="expres">Exprés</option><option value="basico">Básico</option><option value="medio">Medio</option><option value="todo" selected>Todo</option></select><button id="boton-acerca" aria-label="Acerca de este curso">v0.4.64 ⓘ</button><span class="control-letra"><button class="boton-letra" id="letra-menos" aria-label="Reducir tamaño de letra">−</button><span class="a">A</span><button class="boton-letra" id="letra-mas" aria-label="Aumentar tamaño de letra">+</button></span><button id="boton-tema" aria-label="Cambiar tema claro u oscuro">🌙</button><button id="boton-indice" aria-label="Abrir índice">☰ Índice</button></span></header>
+<header><span class="titulo">Crea tu agente local · v0.4.71</span>
+<span class="cabecera-botones"><select id="selector-nivel" aria-label="Nivel de lectura"><option value="expres">Exprés</option><option value="basico">Básico</option><option value="medio">Medio</option><option value="todo" selected>Todo</option></select><button id="boton-acerca" aria-label="Acerca de este curso">v0.4.71 ⓘ</button><span class="control-letra"><button class="boton-letra" id="letra-menos" aria-label="Reducir tamaño de letra">−</button><span class="a">A</span><button class="boton-letra" id="letra-mas" aria-label="Aumentar tamaño de letra">+</button></span><button id="boton-tema" aria-label="Cambiar tema claro u oscuro">🌙</button><button id="boton-indice" aria-label="Abrir índice">☰ Índice</button></span></header>
 <div id="velo"></div>
 <nav id="indice"><button id="cerrar-indice" aria-label="Cerrar índice">✕</button><h2>Contenidos</h2>{{NAV}}</nav>
 <main><div class="portada"><img class="portada-clara" src="https://raw.githubusercontent.com/javacasm/curso-ia-local/main/images/portada-casa-chip.webp" alt="Portada del curso: adolescente con su ordenador, un robot a medio montar y una impresora 3D"><img class="portada-oscura" src="https://raw.githubusercontent.com/javacasm/curso-ia-local/main/images/portada-alternativa-hacker.webp" alt="Portada oscura del curso: puesto de trabajo con pantallas de terminal y código"></div>{{CUERPO}}</main>
-<footer>Versión 0.4.64, documento en construcción (6 de 16 capítulos). Será 0.9 con todos los capítulos redactados y 1.0 tras la revisión completa. Curso de Jose Antonio Vacas (@javacasm), licencia CC BY-SA 4.0.
+<footer>Versión 0.4.71, documento en construcción (6 de 16 capítulos). Será 0.9 con todos los capítulos redactados y 1.0 tras la revisión completa. Curso de Jose Antonio Vacas (@javacasm), licencia CC BY-SA 4.0.
 Fuentes en <a href="https://github.com/javacasm/curso-ia-local">github.com/javacasm/curso-ia-local</a>.</footer>
 <div id="popup" role="dialog" aria-live="polite">
 <button class="cerrar" aria-label="Cerrar">×</button>
@@ -354,12 +356,12 @@ document.addEventListener('click',e=>{
 });
 </script>
 <script>
-(function(){var actual='0.4.64';try{fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(h){var m=h.match(/Crea tu agente local · v([0-9.]+)/);if(m&&m[1]!==actual){var d=document.createElement('div');d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:1rem;z-index:99;background:#123a6d;color:#fff;padding:.6rem 1rem;border-radius:2rem;box-shadow:0 4px 16px rgba(0,0,0,.3);font-size:.95rem';d.innerHTML='Hay una versión nueva del curso (v'+m[1]+'). <a href="" onclick="location.reload(true);return false" style="color:#ffd166;font-weight:bold">Actualizar</a>';document.body.appendChild(d);}}).catch(function(){});}catch(e){}})();
+(function(){var actual='0.4.71';try{fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(h){var m=h.match(/Crea tu agente local · v([0-9.]+)/);if(m&&m[1]!==actual){var d=document.createElement('div');d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:1rem;z-index:99;background:#123a6d;color:#fff;padding:.6rem 1rem;border-radius:2rem;box-shadow:0 4px 16px rgba(0,0,0,.3);font-size:.95rem';d.innerHTML='Hay una versión nueva del curso (v'+m[1]+'). <a href="" onclick="location.reload(true);return false" style="color:#ffd166;font-weight:bold">Actualizar</a>';document.body.appendChild(d);}}).catch(function(){});}catch(e){}})();
 </script>
 <script>
 document.getElementById('boton-acerca').addEventListener('click',function(){
  document.getElementById('popup-titulo').textContent='Acerca de este curso';
- document.getElementById('popup-texto').innerHTML='<p><strong>Crea tu agente local</strong>, versión 0.4.64 (6 de 16 capítulos; será 0.9 con todos redactados y 1.0 tras la revisión completa).</p><p>Curso de Jose Antonio Vacas (@javacasm), licencia CC BY-SA 4.0. Fuentes en <a href="https://github.com/javacasm/curso-ia-local">github.com/javacasm/curso-ia-local</a>.</p>';
+ document.getElementById('popup-texto').innerHTML='<p><strong>Crea tu agente local</strong>, versión 0.4.71 (6 de 16 capítulos; será 0.9 con todos redactados y 1.0 tras la revisión completa).</p><p>Curso de Jose Antonio Vacas (@javacasm), licencia CC BY-SA 4.0. Fuentes en <a href="https://github.com/javacasm/curso-ia-local">github.com/javacasm/curso-ia-local</a>.</p>';
  document.getElementById('popup-enlace').innerHTML='';
  document.getElementById('popup').classList.add('visible');
 });
