@@ -5,32 +5,47 @@ Curso IA local — lista del 26 de diciembre de 2026. Marca cada casilla al reso
 ## En el Legion
 
 - [ ] Comparativa OCR del escaneador de tickets: correr Tesseract frente a qwen2.5vl:7b (`workspace/comparativa-ocr/`) y pasar tiempos y aciertos.
+> [!todo] Comparativa OCR del escaneador de tickets: correr Tesseract frente a qwen2.5vl:7b (`workspace/comparativa-ocr/`) y pasar tiempos y aciertos.
   - Resultado:
 - [ ] Probar Nemotron-3.5-Bolt-E4B con las cuatro preguntas de qwen3:8b.
+> [!todo] Probar Nemotron-3.5-Bolt-E4B con las cuatro preguntas de qwen3:8b.
   - Resultado:
 - [ ] Probar Magnitude con la receta `practica-magnitude-legion.md` del repo y pasar las salidas.
+> [!todo] Probar Magnitude con la receta `practica-magnitude-legion.md` del repo y pasar las salidas.
   - Resultado:
 - [ ] Instalar Open WebUI (capítulo 5): cuenta administradora, dos perfiles, comprobar GPU y copia del volumen, captura.
+> [!todo] Instalar Open WebUI (capítulo 5): cuenta administradora, dos perfiles, comprobar GPU y copia del volumen, captura.
   - Resultado:
 - [ ] Probar `gemma3:4b` con una imagen.
+> [!todo] Probar `gemma3:4b` con una imagen.
   - Resultado:
 - [ ] Ejecutar `inventariar-raspberry-pi.py` sobre la carpeta de revistas y pasar el informe.
+> [!todo] Ejecutar `inventariar-raspberry-pi.py` sobre la carpeta de revistas y pasar el informe.
   - Resultado:
 - [ ] Captura de terminal de Mint para la Figura 0.1 (`images/terminal-mint.png`, subir al repo).
+> [!todo] Captura de terminal de Mint para la Figura 0.1 (`images/terminal-mint.png`, subir al repo).
 - [ ] Opcional: repetir la comparativa de modelos en GPU con modo `on-demand`.
+> [!todo] Opcional: repetir la comparativa de modelos en GPU con modo `on-demand`.
   - Resultado:
 - [ ] Opcional: probar Muse Glimmer 1.5 en reparto CPU/GPU y su IQ2_XXS de 7,96 GB.
+> [!todo] Opcional: probar Muse Glimmer 1.5 en reparto CPU/GPU y su IQ2_XXS de 7,96 GB.
   - Resultado:
 
 ## En otros equipos
 
 - [ ] Captura de Windows para el capítulo 3.
+> [!todo] Captura de Windows para el capítulo 3.
 - [ ] Instalar la PWA del curso en el Redmi y en el iPad: ¿deja instalar? ¿icono provisional válido?
+> [!todo] Instalar la PWA del curso en el Redmi y en el iPad: ¿deja instalar? ¿icono provisional válido?
   - Resultado:
 - [ ] Subir al repo `portada-casa-chip.webp` a `images/` e `icon-192.png` e `icon-512.png` a `docs/`.
+> [!todo] Subir al repo `portada-casa-chip.webp` a `images/` e `icon-192.png` e `icon-512.png` a `docs/`.
 - [ ] Revisar visualmente selector de niveles y pastillas en iPad y Legion.
+> [!todo] Revisar visualmente selector de niveles y pastillas en iPad y Legion.
 - [ ] Confirmar que el vídeo de Nate Gentile del capítulo 0 es el esperado.
+> [!todo] Confirmar que el vídeo de Nate Gentile del capítulo 0 es el esperado.
 - [ ] Configurar el pull automático en Obsidian Git.
+> [!todo] Configurar el pull automático en Obsidian Git.
 
 ## TinyASR: voz a texto diminuta en local (28/12/2026)
 
