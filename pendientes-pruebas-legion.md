@@ -51,3 +51,6 @@ Curso IA local — lista del 26 de diciembre de 2026. Marca cada casilla al reso
 
 - [] Probar TinyASR en el Legion con audio en español antes de recomendarlo. Anunciado por Álvaro (@alvarombt) el 27/12/2026: reconocimiento de voz abierto, sin conexión, unos 34 MB por paquete, 75 idiomas, en móvil, Mac y navegador; según las pruebas citadas supera la media de Whisper Large v3 pesando casi cien veces menos. Cifras del anuncio, sin verificar. Candidato a nota de diario del capítulo 4 y a la voz del capítulo 8.
   Resultado:
+
+- [ ] Probar Basalt v0.7.0 con Qwen4-35B-A3B NVFP4 en el Legion (RTX 5060 8 GB, 32 GB RAM): post de lemon (@lemonDefi1, 29/12/2026) cita 70 tokens/s sostenidos y picos de 93 frente a 11,45 de llama.cpp, sin verificar y con comparación no equivalente.
+> [!todo] Probar Basalt v0.7.0 con Qwen4-35B-A3B NVFP4 en el Legion y anotar tokens/s reales.
