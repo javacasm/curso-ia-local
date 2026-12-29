@@ -232,7 +232,12 @@ nav#indice li{padding:.22rem 0}
 nav#indice details.sub summary{font-weight:400;padding:.1rem 0}
 nav#indice details.sub ul{font-size:.9rem;margin:.1rem 0 .3rem;padding-left:1.1rem}
 nav#indice a{color:var(--azul);text-decoration:none}
+#buscador{width:100%;padding:.55rem .7rem;border:1px solid var(--borde);border-radius:.6rem;background:var(--fondo);color:var(--texto);font-size:1rem;margin:.4rem 0 .8rem}
+#resultados-busqueda{list-style:none;margin:0 0 1rem;padding:0}
+#resultados-busqueda li{padding:.35rem 0;border-bottom:1px solid var(--borde)}
+#resultados-busqueda .donde{display:block;font-size:.8rem;color:var(--pie)}
 main{max-width:54rem;margin:0 auto;padding:1rem 1.4rem 4rem}
+@media(min-width:1100px){main,footer{margin-left:19rem}}
 h1{color:var(--azul);font-size:1.7rem;line-height:1.25}h2{color:var(--azul);margin-top:2.2rem}
 section.capitulo{border-top:3px solid var(--azul-claro);padding-top:1rem;margin-top:2.5rem}
 table{border-collapse:collapse;width:100%;font-size:.92rem;display:block;overflow-x:auto}
@@ -258,12 +263,12 @@ footer{max-width:54rem;margin:0 auto;padding:1rem 1.4rem;color:var(--pie);font-s
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#123a6d"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Agente local">
 </head>
 <body>
-<header><span class="titulo">Crea tu agente local · v0.4.72</span>
-<span class="cabecera-botones"><select id="selector-nivel" aria-label="Nivel de lectura"><option value="expres">Exprés</option><option value="basico">Básico</option><option value="medio">Medio</option><option value="todo" selected>Todo</option></select><button id="boton-acerca" aria-label="Acerca de este curso">v0.4.72 ⓘ</button><span class="control-letra"><button class="boton-letra" id="letra-menos" aria-label="Reducir tamaño de letra">−</button><span class="a">A</span><button class="boton-letra" id="letra-mas" aria-label="Aumentar tamaño de letra">+</button></span><button id="boton-tema" aria-label="Cambiar tema claro u oscuro">🌙</button><button id="boton-indice" aria-label="Abrir índice">☰</button></span></header>
+<header><span class="titulo">Crea tu agente local · v0.4.78</span>
+<span class="cabecera-botones"><select id="selector-nivel" aria-label="Nivel de lectura"><option value="expres">Exprés</option><option value="basico">Básico</option><option value="medio">Medio</option><option value="todo" selected>Todo</option></select><button id="boton-acerca" aria-label="Acerca de este curso">v0.4.78 ⓘ</button><span class="control-letra"><button class="boton-letra" id="letra-menos" aria-label="Reducir tamaño de letra">−</button><span class="a">A</span><button class="boton-letra" id="letra-mas" aria-label="Aumentar tamaño de letra">+</button></span><button id="boton-tema" aria-label="Cambiar tema claro u oscuro">🌙</button><button id="boton-indice" aria-label="Abrir índice">☰</button></span></header>
 <div id="velo"></div>
-<nav id="indice"><button id="cerrar-indice" aria-label="Cerrar índice">✕</button><h2>Contenidos</h2>{{NAV}}</nav>
+<nav id="indice"><button id="cerrar-indice" aria-label="Cerrar índice">✕</button><h2>Contenidos</h2><input id="buscador" type="search" placeholder="Buscar en el curso…" aria-label="Buscar en el curso"><ul id="resultados-busqueda" hidden></ul>{{NAV}}</nav>
 <main><div class="portada"><img class="portada-clara" src="https://raw.githubusercontent.com/javacasm/curso-ia-local/main/images/portada-casa-chip.webp" alt="Portada del curso: adolescente con su ordenador, un robot a medio montar y una impresora 3D"><img class="portada-oscura" src="https://raw.githubusercontent.com/javacasm/curso-ia-local/main/images/portada-alternativa-hacker.webp" alt="Portada oscura del curso: puesto de trabajo con pantallas de terminal y código"></div>{{CUERPO}}</main>
-<footer>Versión 0.4.72, documento en construcción (6 de 16 capítulos). Será 0.9 con todos los capítulos redactados y 1.0 tras la revisión completa. Curso de Jose Antonio Vacas (@javacasm), licencia CC BY-SA 4.0.
+<footer>Versión 0.4.78, documento en construcción (6 de 16 capítulos). Será 0.9 con todos los capítulos redactados y 1.0 tras la revisión completa. Curso de Jose Antonio Vacas (@javacasm), licencia CC BY-SA 4.0.
 Fuentes en <a href="https://github.com/javacasm/curso-ia-local">github.com/javacasm/curso-ia-local</a>.</footer>
 <div id="popup" role="dialog" aria-live="polite">
 <button class="cerrar" aria-label="Cerrar">×</button>
@@ -338,6 +343,35 @@ const cerrar=()=>{indice.classList.remove('abierto');velo.classList.remove('visi
 document.getElementById('boton-indice').addEventListener('click',()=>{indice.classList.toggle('abierto');velo.classList.toggle('visible',indice.classList.contains('abierto'))});
 document.getElementById('cerrar-indice').addEventListener('click',cerrar);
 velo.addEventListener('click',cerrar);
+// Buscador: sobre el índice en pantalla ancha y dentro del desplegable en móvil.
+const buscador=document.getElementById('buscador'),resultados=document.getElementById('resultados-busqueda');
+const sinAcentos=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+buscador.addEventListener('input',()=>{
+  const q=sinAcentos(buscador.value.trim());
+  resultados.innerHTML='';
+  if(q.length<3){resultados.hidden=true;return}
+  let encontrados=0;
+  document.querySelectorAll('main section.capitulo').forEach(sec=>{
+    if(encontrados>=20)return;
+    let titulo=sec.querySelector('h1')?.textContent||'',tituloId=sec.id;
+    sec.querySelectorAll('h2,h3,p,li').forEach(el=>{
+      if(encontrados>=20)return;
+      if(/^H[23]$/.test(el.tagName)){titulo=el.textContent;tituloId=el.id||sec.id}
+      const texto=el.textContent.trim();
+      if(texto&&sinAcentos(texto).includes(q)){
+        const li=document.createElement('li');
+        const a=document.createElement('a');a.href='#'+(el.id||tituloId);
+        a.textContent=texto.length>90?texto.slice(0,90)+'…':texto;
+        const donde=document.createElement('span');donde.className='donde';donde.textContent=titulo;
+        li.append(a,donde);resultados.appendChild(li);encontrados++;
+      }
+    });
+  });
+  if(!encontrados)resultados.innerHTML='<li>Sin resultados</li>';
+  resultados.hidden=false;
+});
+resultados.addEventListener('click',()=>cerrar());
+
 document.addEventListener('keydown',e=>{if(e.key==='Escape')cerrar()});
 indice.addEventListener('click',e=>{if(e.target.tagName==='A')cerrar()});
 const popup=document.getElementById('popup');
