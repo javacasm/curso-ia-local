@@ -94,6 +94,18 @@ Dos trampas importantes:
 
 Por eso elegir modelo y elegir contexto van juntos: en 8 GB de VRAM, un modelo de 4B deja sitio para contextos largos; uno de 8B obliga a contextos cortos o a cerrar todo lo demás.
 
+### La temperatura: cuánto se arriesga al elegir · Medio
+
+El modelo no elige siempre la palabra más probable: sortea entre las probables, y la **temperatura** regula cuánto se arriesga en ese sorteo.
+
+- **0**: casi siempre la más probable. Respuestas previsibles y repetibles; para clasificar, extraer datos de un ticket o responder siempre igual.
+- **0,7**: el equilibrio habitual para conversar, resumir o redactar.
+- **1 o más**: más variedad y más riesgo de desvarío; para inventar nombres, cuentos o ideas, aceptando que a veces se salga del carril.
+
+La temperatura no hace al modelo más listo ni más tonto: cambia el reparto entre repetir lo seguro y probar lo raro. Por eso, al comparar modelos en este capítulo usamos temperatura baja: queremos medir el modelo, no su suerte en el sorteo.
+
+> [!todo] Experimento en el Legion: la misma pregunta a qwen3:8b con temperatura 0, 0,7 y 1,2, tres veces cada una, y anotar cuánto se repiten las respuestas.
+
 ## 4.6. Capacidades: no todos saben hacer lo mismo · Medio
 
 Al leer una ficha, además de tamaño y contexto, hay que mirar las capacidades:
