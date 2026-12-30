@@ -396,6 +396,7 @@ En casa mandas tú y no hay cuota;
 - **DebugBar**: comparativa de VPS para IA, precios de proveedores comprobados el 7 de diciembre de 2026. <https://debugbar.com/es/mejor-vps-para-ia>
 - **Pulsar y Hostinger**: GPU alquilada por horas con Ollama y Open WebUI. <https://pulsar.host/es/articles/ollama-and-open-webui-on-a-gpu> · <https://www.hostinger.com/es/gpu-hosting>
 - **Guías de Google Colab** (inematds y Binmage): GPU gratuita, Ollama dentro de Colab y límites de sesión según las FAQ de Colab leídas el 22 de diciembre de 2026. <https://inematds.github.io/google-free/guia/es> · <https://binmage.com/es/google-colab-gpu-gratis>
+- **llmfit**, conocido por jasiel (@kobjas, 30/12/2026): herramienta gratuita y de código abierto que detecta el hardware del equipo y muestra qué modelos encajan, con puntuación, velocidad estimada y nivel de ajuste. <https://x.com/kobjas/status/2138148513330679961>
 - **Proyecto llama.cpp / ggml** (Georgi Gerganov y comunidad): su documentación de cuantización explica con detalle cuánto ocupa cada formato Q4, Q5 u Q8. <https://github.com/ggml-org/llama.cpp>
 
 ## Lista de comprobación del capítulo

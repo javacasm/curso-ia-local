@@ -68,3 +68,6 @@ Curso IA local — revisión del 26 de diciembre de 2026. La primera pasada ya e
 ## Términos de glosario pendientes (28/12/2026)
 
 Del glosario visual de Dean W. Perkins (@deanwperkins), «50 AI words everyone uses and nobody explains» (27/12/2026), con crédito por el formato: adoptar la frase de ejemplo de uso («escucharás…») en las entradas del glosario e ir metiendo, cada uno con su capítulo, los términos que aún no tenemos: sicofancia, grounding, destilación, compactación, computer use, sandbox, latencia y horizonte temporal.
+
+- [ ] Conceptos de Roberto Z (@RobertoZqmsk, 28/12/2026): de sus 10, faltan en el glosario fine-tuning y aprendizaje por refuerzo; prompt de sistema consta como instrucción del sistema. Formato ficha por concepto con «Prueba esto».
+> [!todo] Añadir fine-tuning y aprendizaje por refuerzo al glosario con su capítulo.

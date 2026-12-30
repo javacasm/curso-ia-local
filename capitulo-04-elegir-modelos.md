@@ -268,6 +268,12 @@ Anotada el 19 de diciembre de 2026, el mismo día en que el modelo apareció mie
 
 Si la velocidad queda muy por debajo de los 10 tokens por segundo, la conclusión también es útil: este modelo queda para equipos con más VRAM, y nuestro curso sigue con la caja de herramientas de 4–8B.
 
+### Diario de uso: Glimmer 1.5 en 7 GB con Magnitude Elastic · Profundiza
+
+El 29 de diciembre de 2026, Tom Greenwald (@tomgreenwald), del equipo de Magnitude, anunció las cuantizaciones Elastic de Muse Glimmer 1.5: Compact, unos 2 bits y 7,0 GB para GPU de 8 GB; Balanced, unos 3 bits y 10,5 GB; y Precise, unos 4 bits y 14,0 GB. Según sus cifras, aún sin verificar en el curso, conservan el 93 %, 98 % y 99 % del rendimiento en código del modelo completo. La idea de fondo es la precisión mixta continua: en vez de un tamaño fijo por capa, una curva de 1 a 8 bits de la que salen los niveles, con destilación para que el modelo cuantizado se recupere de sus errores. Para nuestro Legion, Compact es el primer Glimmer que cabría entero en VRAM.
+
+> [!todo] Probar Glimmer 1.5 Compact de Magnitude en el Legion y anotar velocidad y aciertos frente a qwen3:8b.
+
 ## 4.10. Errores frecuentes
 
 - **Descargar el modelo más grande «por si acaso».** Ocupará disco, tardará en bajar y, si no cabe en GPU, irá lento. Empieza por el que cabe entero.
@@ -340,6 +346,7 @@ Por dentro, el script no hace magia: habla con la API local de Ollama que vimos 
 - **OpenEvals y Hugging Face**: *Local LLM Leaderboard*, clasificación independiente de cuantizaciones y versiones ajustadas de modelos abiertos en pruebas de agente. <https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard>
 - **@HBDS791095**: post del 22 de diciembre de 2026 que difundió esa clasificación y el dato de Muse Glimmer 1.5 NVFP4. <https://x.com/hbds791095/status/2135404700656889866>
 - **Niels Rogge (Hugging Face)**: anuncio del *Local LLM Leaderboard* el 22 de diciembre de 2026, con la metodología del índice. <https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard>
+- **Arif (@arifcreationai)**: lista del 29 de diciembre de 2026 de modelos «sin censura» gratuitos por tamaño de equipo, de 1,27 GB para portátil de 8 GB a 16,55 GB para GPU de 24 GB, todos ediciones de la comunidad. Propuesta del curso: comparar sus resultados con los modelos elegidos en nuestra caja de herramientas, con las mismas cuatro preguntas, antes de recomendar ninguno. <https://x.com/arifcreationai/status/2137885536836866283>
 - **Comunidad de cuantizadores** —como TheBloke o bartowski en Hugging Face—: su trabajo paciente de convertir y cuantizar modelos es lo que permite que quepan en nuestras tarjetas. <https://huggingface.co>
 
 ## Lista de comprobación del capítulo

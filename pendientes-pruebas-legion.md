@@ -54,3 +54,6 @@ Curso IA local — lista del 26 de diciembre de 2026. Marca cada casilla al reso
 
 - [ ] Probar Basalt v0.7.0 con Qwen4-35B-A3B NVFP4 en el Legion (RTX 5060 8 GB, 32 GB RAM): post de lemon (@lemonDefi1, 29/12/2026) cita 70 tokens/s sostenidos y picos de 93 frente a 11,45 de llama.cpp, sin verificar y con comparación no equivalente.
 > [!todo] Probar Basalt v0.7.0 con Qwen4-35B-A3B NVFP4 en el Legion y anotar tokens/s reales.
+
+- [ ] Probar llmfit en el Legion: qué detecta de la RTX 5060 y los 32 GB, y si su lista de modelos que encajan coincide con lo medido en el curso.
+> [!todo] Probar llmfit en el Legion y anotar qué recomienda para nuestro hardware.
