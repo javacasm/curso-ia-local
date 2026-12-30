@@ -12,7 +12,7 @@ Una **interfaz de chat** es la ventana con la que conversamos: guarda el histori
 
 Como en el capítulo 3 con los motores, hay varias opciones razonables:
 
-- **Open WebUI**: aplicación web de código abierto —con matices de licencia en sus versiones recientes, que conviene leer si se usa más allá de casa—, pensada para modelos locales. Historial, varios usuarios con permisos, perfiles con instrucciones del sistema, documentos adjuntos y conexión con Ollama. Se instala con Docker y se abre en el navegador. Es la elegida como interfaz principal del curso.
+- **Open WebUI**: aplicación web de código abierto —con matices de licencia en sus versiones recientes, que conviene leer si se usa más allá de casa—, pensada para modelos locales. Historial, varios usuarios con permisos, perfiles con instrucciones del sistema, documentos adjuntos y conexión con Ollama. En este curso se instala con Docker y se abre en el navegador: es la vía estable, igual en los tres sistemas y lista para compartirla en casa. El propio proyecto ofrece también **Open WebUI Desktop**, aplicación de escritorio que instala y actualiza Open WebUI sin Docker; a finales de 2026 va por la 0.1.4 y se declara en alfa, así que la anotamos como alternativa a vigilar, no como vía principal. Es la elegida como interfaz principal del curso.
 - **La ventana de LM Studio**: cómoda para probar modelos sueltos, pero es una aplicación cerrada y su chat no está pensado como asistente de diario con usuarios e historial serio.
 - **Aplicaciones de escritorio tipo Jan o Msty**: sencillas y bonitas para uso personal en un solo equipo; menos adecuadas si luego queremos compartir el asistente en casa o en el aula, que es hacia donde va el curso.
 - **Seguir en la terminal**: cero instalación, pero sin historial ni perfiles. Seguirá siendo útil para pruebas rápidas y scripts.
@@ -171,6 +171,7 @@ Qué hace: `alpine` es una imagen mínima de Linux, de pocos megabytes, que solo
 ## Para saber más · Profundiza
 
 - **Equipo de Open WebUI**: documentación oficial, instalación con Docker y ajustes de conexión con Ollama. https://docs.openwebui.com
+- **Equipo de Open WebUI**: Open WebUI Desktop, aplicación de escritorio en alfa que instala Open WebUI sin Docker. https://github.com/open-webui/desktop
 - **Docker, Inc. y comunidad Docker**: documentación oficial de Docker Engine y Docker Desktop, contenedores y volúmenes. https://docs.docker.com
 - **Equipo de Ollama**: preguntas frecuentes sobre en qué dirección escucha el servicio y la variable `OLLAMA_HOST`. https://github.com/ollama/ollama/blob/main/docs/faq.md
 
