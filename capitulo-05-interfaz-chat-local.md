@@ -164,6 +164,10 @@ Qué hace: `alpine` es una imagen mínima de Linux, de pocos megabytes, que solo
 - La instrucción del sistema y los perfiles convierten un modelo genérico en nuestro asistente.
 - Historial con orden: una conversación por tema, títulos claros y copia de seguridad del volumen.
 
+
+> [!note] Diario · 30 de diciembre de 2026: instalado en el Legion
+> Open WebUI v0.14.3 quedó instalado con Docker en el equipo de referencia y la cuenta administradora creada, en `http://localhost:3000`, tal como cuenta este capítulo. Quedan por anotar los dos perfiles, la comprobación de GPU y la copia del volumen.
+
 ## Para saber más · Profundiza
 
 - **Equipo de Open WebUI**: documentación oficial, instalación con Docker y ajustes de conexión con Ollama. https://docs.openwebui.com
