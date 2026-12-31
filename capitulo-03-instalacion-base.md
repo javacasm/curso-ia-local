@@ -359,9 +359,11 @@ Esta API es la puerta por la que entrarán, en capítulos posteriores, la interf
 | `ollama run nombre` | Conversar con un modelo en la terminal |
 | `ollama ps` | Ver qué modelo está cargado y dónde |
 | `ollama stop nombre` | Descargar el modelo de la memoria y liberar la VRAM sin esperar a que caduque solo |
-| `ollama show nombre` | Ver la ficha de un modelo |
+| `ollama show nombre` | Ver la ficha de un modelo: parámetros, cuantización y ventana de contexto de fábrica |
 | `ollama rm nombre` | Borrar un modelo y liberar su espacio |
 | `ollama --version` | Ver la versión de Ollama |
+
+Con `ollama show qwen3:8b` se ve la ficha completa del modelo, y entre sus datos está la **ventana de contexto** de fábrica: cuántos tokens puede tener en cuenta a la vez entre tu pregunta, el historial y su respuesta. Es el dato que hay que mirar cuando una interfaz se queja de que el prompt es más largo que el contexto disponible, tropiezo que veremos en el capítulo 5.
 
 ## 3.10. Errores frecuentes
 

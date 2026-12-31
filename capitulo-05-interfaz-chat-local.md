@@ -146,6 +146,7 @@ Qué hace: `alpine` es una imagen mínima de Linux, de pocos megabytes, que solo
 - **Se abre pero no hay modelos.** Casi siempre es el tropiezo de Linux del apartado 5.4: Ollama escuchando solo en `127.0.0.1`. Revisa también la conexión en el panel de administración.
 - **Responde muy despacio.** No es la interfaz: es el modelo en CPU. Vuelve al capítulo 3 y comprueba el modo gráfico y `ollama ps`.
 - **Al recrear el contenedor, todos fuera.** Cambiaste la clave secreta. Vuelve a la original o asume que cada usuario entra de nuevo.
+- **«El prompt es más largo que el contexto disponible».** Nos pasó el 31 de diciembre de 2026 con una petición cortísima desde el móvil: el problema no era la pregunta, era la ventana de contexto con la que arrancaba el modelo. Tres sospechosos: un `num_ctx` —el tamaño de contexto que la interfaz pide al modelo— demasiado bajo en los parámetros del modelo en Open WebUI (Ajustes → Administración → Modelos → parámetros avanzados; 8192 es un buen valor para un modelo de 4B–8B en 8 GB de VRAM), un prompt de sistema muy largo que ocupa ventana en cada mensaje, o un historial de conversación ya crecido. La prueba rápida: chat nuevo; si ahí responde, era el historial. Y la ficha de fábrica del modelo se mira con `ollama show`, como vimos en el capítulo 3.
 - **Puerto ocupado.** Si el 3000 ya lo usa otro programa, publica otro, por ejemplo `-p 3001:8080`, y abre ese.
 
 ## 5.11. Actividad del capítulo
@@ -162,7 +163,7 @@ Qué hace: `alpine` es una imagen mínima de Linux, de pocos megabytes, que solo
 - Open WebUI, abierto y en el navegador, es la interfaz principal del curso; se instala con Docker y un volumen para los datos.
 - En Linux, si no aparecen modelos, revisa en qué dirección escucha Ollama, sin exponer su API fuera de la red de confianza.
 - La instrucción del sistema y los perfiles convierten un modelo genérico en nuestro asistente.
-- Historial con orden: una conversación por tema, títulos claros y copia de seguridad del volumen.
+- Historial con orden: una conversación por tema, títulos claros y copia de seguridad del volumen. Los chats se pueden fijar en la barra lateral y etiquetar, y los mensajes concretos marcarse como favoritos con el corazón en la vista general del chat, para volver a una respuesta sin buscar en todo el historial.
 
 
 > [!note] Diario · 30 de diciembre de 2026: instalado en el Legion
