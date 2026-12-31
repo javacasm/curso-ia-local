@@ -363,7 +363,16 @@ Esta API es la puerta por la que entrarán, en capítulos posteriores, la interf
 | `ollama rm nombre` | Borrar un modelo y liberar su espacio |
 | `ollama --version` | Ver la versión de Ollama |
 
-Con `ollama show qwen3:8b` se ve la ficha completa del modelo, y entre sus datos está la **ventana de contexto** de fábrica: cuántos tokens puede tener en cuenta a la vez entre tu pregunta, el historial y su respuesta. Es el dato que hay que mirar cuando una interfaz se queja de que el prompt es más largo que el contexto disponible, tropiezo que veremos en el capítulo 5.
+Con `ollama show qwen3:8b` se ve la ficha completa del modelo, y merece la pena saber leerla, porque responde de un vistazo a casi todo lo que decidimos en el capítulo 4:
+
+- **Arquitectura y parámetros**: de qué familia es y su tamaño real —8,2 mil millones en nuestro 8B, no los 8 redondos del nombre—.
+- **Cuantización**: en qué formato están guardados los pesos, normalmente Q4_K_M, la compresión que hace que quepa.
+- **Ventana de contexto** de fábrica: cuántos tokens puede tener en cuenta a la vez entre tu pregunta, el historial y su respuesta. Es el dato que hay que mirar cuando una interfaz se queja de que el prompt es más largo que el contexto disponible, tropiezo que veremos en el capítulo 5. Ojo: es el máximo del modelo, no el que se usa por defecto al ejecutarlo, que suele ser menor y se ajusta con `num_ctx`.
+- **Capacidades**: si sabe usar herramientas —*tool calling*—, si razona pensando en voz alta o si acepta imágenes. Es la forma rápida de comprobar si un modelo sirve para agentes antes de descargarlo entero.
+- **Plantilla de chat y parámetros por defecto**: el formato exacto con el que espera las conversaciones y valores como la temperatura que trae de fábrica. Si un modelo responde raro, con marcas extrañas o sin parar, la plantilla es la primera sospechosa.
+- **Licencia y prompt de sistema** que trae incorporado, si lo trae.
+
+Y dos variantes útiles: `ollama show --modelfile nombre` enseña la receta completa con la que se construyó el modelo —de ahí saldremos en el capítulo 5 para crear perfiles propios— y `ollama show --license nombre` muestra solo la licencia.
 
 ## 3.10. Errores frecuentes
 
