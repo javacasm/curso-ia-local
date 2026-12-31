@@ -328,6 +328,14 @@ Por dentro, el script no hace magia: habla con la API local de Ollama que vimos 
 
 > Ojo: el script mide velocidad, no calidad. El informe incluye las respuestas completas precisamente para leerlas y decidir con criterio: un modelo rápido que se inventa las respuestas no gana la comparación.
 
+
+> [!note] Diario · Profundiza · 31 de diciembre de 2026: Juan, un modelo que no charla, decide
+> Todos los modelos de este capítulo son de conversación. **Sergio Gimeno (@SergioGMN)** —el mismo de Tintero, en el capítulo 3— presentó «Juan», un modelo especializado solo en tomar decisiones: clasificar, elegir entre opciones, responder sí o no, miles de veces seguidas. Tres tamaños según el equipo, motor y harness propios, pesos abiertos en Hugging Face y API compatible con Jev, el modelo de decisiones de referencia. Según su vídeo, con una RTX 4070 toma 1.000 decisiones en unos 11 segundos, y corre en local incluso sin GPU, preguntándole en JSON. Cifras del anuncio, sin verificar en el curso.
+>
+> La idea que nos importa: en un agente no todo lo tiene que pensar el modelo grande. Un especialista diminuto y rápido puede decidir lo repetitivo —¿este correo es publicidad?, ¿esta foto es un ticket?— mientras el modelo de conversación se reserva para lo difícil. Lo retomaremos en el capítulo 7.
+>
+> > [!todo] Probar Juan en el Legion: decisiones por segundo sin GPU y con la RTX 5060, y aciertos en una clasificación sencilla, por ejemplo correos o tickets.
+
 ## Para saber más · Profundiza
 
 - **Equipo Qwen (Alibaba)**: «Qwen3 Technical Report» (2025), el informe técnico de la familia de nuestro modelo principal. <https://arxiv.org/abs/2505.09388>
@@ -346,6 +354,7 @@ Por dentro, el script no hace magia: habla con la API local de Ollama que vimos 
 - **OpenEvals y Hugging Face**: *Local LLM Leaderboard*, clasificación independiente de cuantizaciones y versiones ajustadas de modelos abiertos en pruebas de agente. <https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard>
 - **@HBDS791095**: post del 22 de diciembre de 2026 que difundió esa clasificación y el dato de Muse Glimmer 1.5 NVFP4. <https://x.com/hbds791095/status/2135404700656889866>
 - **Niels Rogge (Hugging Face)**: anuncio del *Local LLM Leaderboard* el 22 de diciembre de 2026, con la metodología del índice. <https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard>
+- **Sergio Gimeno (@SergioGMN)**: «Juan», modelo abierto especializado en tomar decisiones, presentado el 31 de diciembre de 2026. <https://x.com/SergioGMN/status/2138423597907497301> y <https://juan.gimeno.dev>
 - **Arif (@arifcreationai)**: lista del 29 de diciembre de 2026 de modelos «sin censura» gratuitos por tamaño de equipo, de 1,27 GB para portátil de 8 GB a 16,55 GB para GPU de 24 GB, todos ediciones de la comunidad. Propuesta del curso: comparar sus resultados con los modelos elegidos en nuestra caja de herramientas, con las mismas cuatro preguntas, antes de recomendar ninguno. <https://x.com/arifcreationai/status/2137885536836866283>
 - **Comunidad de cuantizadores** —como TheBloke o bartowski en Hugging Face—: su trabajo paciente de convertir y cuantizar modelos es lo que permite que quepan en nuestras tarjetas. <https://huggingface.co>
 
