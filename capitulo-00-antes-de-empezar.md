@@ -10,9 +10,10 @@ En este curso queremos aprender a montar un agente de IA local, algo de lo que t
 ![Figura 0.1. El bucle del agente: decide, ejecuta y mira el resultado](images/figura-agente.svg)
 
 *Figura 0.1. El bucle del agente. Formato de figura por concepto inspirado en la serie «12 conceptos de IA» de santi (@santtiagom_).*
+
 - **Local**: sin necesidad de que nuestros datos o ficheros salgan de nuestro ordenador. También el procesamiento y hasta el cerebro de la IA estará en nuestro ordenador, usando recursos de procesamiento locales.
 
-Para ello necesitaremos aprender muchas cosas, ... pero no te preocupes, lo hemos diseñado para comenzar desde 0.
+Para llegar a crear nuestro propio agente, vamos a necesitar aprender muchas cosas, ... pero no te preocupes, lo hemos diseñado para comenzar desde 0.
 
 Realmente este contenido es un diario cómo he ido aprendiendo y montando todo el sistema, paso a paso. Por eso es un camino personal, pero creo que puede ser útil a quien quiera intentarlo.
 
