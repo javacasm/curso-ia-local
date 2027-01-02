@@ -336,6 +336,13 @@ Por dentro, el script no hace magia: habla con la API local de Ollama que vimos 
 >
 > > [!todo] Probar Juan en el Legion: decisiones por segundo sin GPU y con la RTX 5060, y aciertos en una clasificación sencilla, por ejemplo correos o tickets.
 
+> [!note] Diario · Profundiza · 2 de enero de 2027: ZONOS3, la voz que habla —y el truco del apellido «Small»
+> **Sergio Gimeno (@SergioGMN)** enseñó el 1 de enero un vídeo con **ZONOS3-Small**, de **Zyphra**, como modelo de síntesis de voz —convertir texto en voz hablada— en local, gratis y sin límites. Investigado: es un modelo de audio completo, no solo de voz: habla, transcribe y traduce, en más de 100 idiomas, clona una voz desde una grabación de referencia y diseña voces desde una descripción, con pesos abiertos bajo licencia Apache 2.0. El truco está en el apellido: «Small» es pequeño solo para un centro de datos. Son 61.000 millones de parámetros en total —3.900 millones activos por paso, es un MoE— y pide una gráfica de servidor H100 de 80 GB: unos 73 GB de memoria en su versión recomendada y 40 GB en la más ligera. En nuestro Legion no cabe ni de lejos.
+>
+> El que sí nos toca es su hermano **ZONOS3-Mini**, el que la propia Zyphra recomienda para portátiles y móviles: 800 millones de parámetros en total y 100 millones activos, 43 idiomas incluido el español, clonación de voz desde una muestra y 27 voces de fábrica, también Apache 2.0, con motores para CPU, GPU y hasta el navegador. Es la otra mitad de TinyASR: aquel escucha y este habla; juntos son la voz del asistente del capítulo 8. Cifras del anuncio, sin verificar en el curso. Y una cautela que no es técnica: clonar la voz de alguien exige su consentimiento explícito; la licencia cubre el modelo, no las voces que le demos.
+>
+> > [!todo] Probar ZONOS3-Mini en el Legion: voz en español con una de fábrica y clonada con consentimiento, tiempo por frase y si corre en CPU o pide la RTX 5060.
+
 ## Para saber más · Profundiza
 
 - **Equipo Qwen (Alibaba)**: «Qwen3 Technical Report» (2025), el informe técnico de la familia de nuestro modelo principal. <https://arxiv.org/abs/2505.09388>
@@ -355,6 +362,7 @@ Por dentro, el script no hace magia: habla con la API local de Ollama que vimos 
 - **@HBDS791095**: post del 22 de diciembre de 2026 que difundió esa clasificación y el dato de Muse Glimmer 1.5 NVFP4. <https://x.com/hbds791095/status/2135404700656889866>
 - **Niels Rogge (Hugging Face)**: anuncio del *Local LLM Leaderboard* el 22 de diciembre de 2026, con la metodología del índice. <https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard>
 - **Sergio Gimeno (@SergioGMN)**: «Juan», modelo abierto especializado en tomar decisiones, presentado el 31 de diciembre de 2026. <https://x.com/SergioGMN/status/2138423597907497301> y <https://juan.gimeno.dev>
+- **Zyphra**: ZONOS3-Small, modelo de audio abierto —voz, transcripción y traducción— para gráficas de servidor, y ZONOS3-Mini, su hermano para portátil y móvil, ambos Apache 2.0. Conocidos por el vídeo de Sergio Gimeno (@SergioGMN) del 1 de enero de 2027. <https://github.com/Zyphra/ZONOS3-Small> y <https://x.com/SergioGMN/status/2139090047739593011>
 - **Arif (@arifcreationai)**: lista del 29 de diciembre de 2026 de modelos «sin censura» gratuitos por tamaño de equipo, de 1,27 GB para portátil de 8 GB a 16,55 GB para GPU de 24 GB, todos ediciones de la comunidad. Propuesta del curso: comparar sus resultados con los modelos elegidos en nuestra caja de herramientas, con las mismas cuatro preguntas, antes de recomendar ninguno. <https://x.com/arifcreationai/status/2137885536836866283>
 - **Comunidad de cuantizadores** —como TheBloke o bartowski en Hugging Face—: su trabajo paciente de convertir y cuantizar modelos es lo que permite que quepan en nuestras tarjetas. <https://huggingface.co>
 
