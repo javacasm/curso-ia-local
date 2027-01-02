@@ -57,3 +57,6 @@ Curso IA local — lista del 26 de diciembre de 2026. Marca cada casilla al reso
 
 - [ ] Probar llmfit en el Legion: qué detecta de la RTX 5060 y los 32 GB, y si su lista de modelos que encajan coincide con lo medido en el curso.
 > [!todo] Probar llmfit en el Legion y anotar qué recomienda para nuestro hardware.
+
+- [ ] Basalt-Ada con Muse Glimmer 1.5 30B en 8 GB (post de Magnus, @MagNornsX, 2/1/2027): 21 tok/s programando y hasta 118 con decodificación especulativa en RTX 4060 de portátil, según sus pruebas; solo Linux/WSL2, paquete precompilado para RTX 40 y serie 50 experimental. Resultado:
+> [!todo] Probar Basalt-Ada en el Legion si la serie 50 deja de ser experimental: velocidad real y aciertos frente a qwen3:8b y al Glimmer Compact de Magnitude.
