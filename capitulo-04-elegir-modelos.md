@@ -332,6 +332,8 @@ Por dentro, el script no hace magia: habla con la API local de Ollama que vimos 
 > [!note] Diario · Profundiza · 31 de diciembre de 2026: Juan, un modelo que no charla, decide
 > Todos los modelos de este capítulo son de conversación. **Sergio Gimeno (@SergioGMN)** —el mismo de Tintero, en el capítulo 3— presentó «Juan», un modelo especializado solo en tomar decisiones: clasificar, elegir entre opciones, responder sí o no, miles de veces seguidas. Tres tamaños según el equipo, motor y harness propios, pesos abiertos en Hugging Face y API compatible con Jev, el modelo de decisiones de referencia. Según su vídeo, con una RTX 4070 toma 1.000 decisiones en unos 11 segundos, y corre en local incluso sin GPU, preguntándole en JSON. Cifras del anuncio, sin verificar en el curso.
 >
+> El 1 de enero de 2027, **PolloScript (@Pollicox)** presentó «Juan Chiquito» —juan-nano—, una destilación de Juan de 4.000 a 600 millones de parámetros, con un 74,6 % «en el examen» según su anuncio, sin decir cuál, y pesos en Hugging Face. Un especialista así cabría hasta en el móvil.
+>
 > La idea que nos importa: en un agente no todo lo tiene que pensar el modelo grande. Un especialista diminuto y rápido puede decidir lo repetitivo —¿este correo es publicidad?, ¿esta foto es un ticket?— mientras el modelo de conversación se reserva para lo difícil. Lo retomaremos en el capítulo 7.
 >
 > > [!todo] Probar Juan en el Legion: decisiones por segundo sin GPU y con la RTX 5060, y aciertos en una clasificación sencilla, por ejemplo correos o tickets.
